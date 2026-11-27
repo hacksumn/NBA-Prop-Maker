@@ -282,15 +282,42 @@
     </div>`;
   }
   const legChips = (legs) => `<div class="legs">${(legs || []).map((l) => chip(`${l.player} ${l.dir || ''} ${l.line} ${l.prop}${l.price != null ? ' (' + F.odds(l.price) + ')' : ''}`, 'accent')).join('')}</div>`;
+  function twoSidedResearchHtml() {
+    const research = TODAY.two_sided || {};
+    const latest = research.latest || {};
+    const versions = research.versions || [];
+    const results = versions.map(v => `<div class="note">Model ${esc(v.model_sha256.slice(0, 12))} · separate research record</div><div class="tablewrap"><table><thead><tr><th>Side</th><th>Offers</th><th>Selected</th><th>Settled selections</th><th>Paper units</th><th>ROI</th><th>Pending offers</th></tr></thead><tbody>${v.sides.map(s => `<tr><td>${esc(s.direction)}</td><td>${s.offers}</td><td>${s.selected}</td><td>${s.selected_binary}</td><td>${F.u(s.units)}</td><td>${s.roi == null ? '–' : F.pct(s.roi)}</td><td>${s.pending}</td></tr>`).join('')}</tbody></table></div><details><summary>Calibration by direction · all graded offers</summary>${v.sides.map(s => `<p>${esc(s.direction)}: ${s.calibration.map(b => `${esc(b.range)}: ${b.n} offers, predicted ${F.pct(b.predicted)}, actual ${F.pct(b.actual)}`).join(' · ') || 'Awaiting grades'}</p>`).join('')}</details>`).join('');
+    const selections = latest.selections || [];
+    return `<div class="grid">${panel({title: 'Two-sided replacement · research only', cls:'c12',
+      sub: 'OVER and UNDER use the same price requirements. Paper selections are not betting recommendations.',
+      body: `<p>Latest research date: ${esc(latest.date || 'awaiting first run')} · OVER offers ${latest.offers?.OVER || 0} · UNDER offers ${latest.offers?.UNDER || 0}</p>
+      <p>${selections.length ? selections.map(r => `${esc(r.player)} ${esc(r.prop)} ${esc(r.direction)} ${esc(String(r.line))} at ${esc(String(r.side_price))} (estimated EV ${F.pct(r.ev_per_unit)})`).join('<br>') : 'No qualifying paper selections.'}</p>
+      <details><summary>Latest eligibility and rejection counts</summary>${Object.entries(latest.rejections || {}).map(([reason,n]) => `<p>${esc(reason)}: ${n}</p>`).join('') || 'Awaiting first run'}</details>${results}`})}</div>`;
+  }
+
+  function bettingPlanHtml() {
+    const p = TODAY.betting_plan || {};
+    if (p.suppressed) return `<div class="banner warn"><b>RESEARCH ONLY</b><span>${esc(p.reason)} Daily tracking and grading continue. No singles or parlay stakes are suggested.</span></div>`;
+    if (!p.configured) return '';
+    return `<div class="grid">${panel({ title: 'Your staking plan', cls: 'c12',
+      sub: 'Planned exposure only · actual bets are not recorded here',
+      body: `<div class="legend"><span><b>${p.singles}</b> singles × <b>${F.money(p.single_stake)}</b> = <b>${F.money(p.singles_total)}</b></span>
+        <span>${p.parlays ? `One parlay with all picks: <b>${F.money(p.parlay_min)}–${F.money(p.parlay_max)}</b>` : 'No additional parlay on a card with fewer than two picks'}</span>
+        <span>Total planned: <b>${F.money(p.total_min)}–${F.money(p.total_max)}</b></span>
+        <span>${p.daily_cap == null ? 'No daily total cap' : `Daily cap: ${F.money(p.daily_cap)}`}</span></div>
+        ${p.quote_required ? '<div class="note" style="margin-top:8px">Use FanDuel’s actual combined-parlay quote. Same-game legs affect the price; no parlay odds or payout are assumed here.</div>' : ''}` })}</div>`;
+  }
+
   function vToday(root) {
     const picks = TODAY.picks || [];
     const stat = TODAY.pending ? chip(`${TODAY.pending} awaiting grades`, 'info pulse') : chip('all graded', 'win');
     const w = picks.filter((p) => p.result === 'WIN').length, l = picks.filter((p) => p.result === 'LOSS').length;
     const order = { conf: (a, b) => (b.conf || 0) - (a.conf || 0), ev: (a, b) => (b.ev || 0) - (a.ev || 0), tip: (a, b) => String(a.tip || 'z').localeCompare(String(b.tip || 'z')) };
     root.innerHTML = `
+      ${twoSidedResearchHtml()}
       <div class="kpis stagger">
         ${kpi({ label: 'Card date', val: F.dateY(TODAY.card_date), tone: 'info', sub: `built ${esc((TODAY.build_date || '').slice(0, 10))} · ${stat.replace(/<[^>]+>/g, '')}` })}
-        ${kpi({ label: 'Picks on card', count: TODAY.n || 0, fmt: 'int', val: String(TODAY.n || 0), tone: 'violet', sub: `${picks.filter((p) => p.prop === 'AST').length} AST · ${picks.filter((p) => p.prop === 'STL').length} STL · ${picks.filter((p) => p.prop === 'BLK').length} BLK · 100% UNDER` })}
+        ${kpi({ label: TODAY.operating_status?.mode === 'research' ? 'Legacy research card' : 'Picks on card', count: TODAY.n || 0, fmt: 'int', val: String(TODAY.n || 0), tone: 'violet', sub: `${picks.filter((p) => p.dir === 'OVER').length} OVER · ${picks.filter((p) => p.dir === 'UNDER').length} UNDER` })}
         ${kpi({ label: 'Graded so far', valHtml: `<span class="t-win">${w}</span><span class="sep">–</span><span class="t-loss">${l}</span>`, tone: 'win', sub: `${TODAY.pending || 0} pending officially${TODAY.provisional && TODAY.provisional.n ? ` · <b>${TODAY.provisional.w}-${TODAY.provisional.l}</b> provisional (${TODAY.provisional.n} final box scores in)` : ''}` })}
         ${kpi({ label: 'Avg EV at price', val: F.pct(avg(picks.map((p) => p.ev))), tone: 'amber', sub: `avg model ${F.pct(avg(picks.map((p) => p.mp)), 0)} vs market ${F.pct(avg(picks.map((p) => p.nv)), 0)}` })}
       </div>
@@ -298,14 +325,15 @@
       <div class="grid stagger">
         ${panel({ title: 'Tonight\'s slate', cls: 'c12', sub: `${(TODAY.games || []).length} games on the card · picks per game and how they are settling`, body: gamesHtml() })}
       </div>
+      ${bettingPlanHtml()}
       <div class="grid stagger">
         ${panel({ title: 'Card by prop', cls: 'c4', body: '<div id="td-pie"></div>' })}
         ${panel({ title: 'Model vs market', cls: 'c4', sub: 'Average model probability on the card; amber tick = average FanDuel no-vig', body: `<div id="td-gauge"></div>` })}
         ${panel({ title: 'Settlement', cls: 'c4', sub: 'Official grades plus provisional box-score results', body: '<div id="td-ring" style="text-align:center"></div>' })}
       </div>
-      <div class="grid"><div class="panel c12">${`<div class="head"><div><h2><span class="dot"></span>The card</h2><div class="psub">${picks.length} UNDER picks · marker on the model bar = FanDuel no-vig market probability</div></div><div class="tools">${seg('csort', [['conf', 'Confidence'], ['ev', 'EV'], ['tip', 'Tip time']], 'conf')}</div></div><div class="cards" id="td-cards"></div>`}</div></div>
+      <div class="grid"><div class="panel c12">${`<div class="head"><div><h2><span class="dot"></span>The card</h2><div class="psub">${picks.length} ${TODAY.operating_status?.mode === 'research' ? 'legacy research picks' : 'picks'} · marker on the model bar = FanDuel no-vig market probability</div></div><div class="tools">${seg('csort', [['conf', 'Confidence'], ['ev', 'EV'], ['tip', 'Tip time']], 'conf')}</div></div><div class="cards" id="td-cards"></div>`}</div></div>
       <div class="grid stagger">
-        ${panel({ title: 'Betslips from the latest run', cls: 'c5', sub: 'Priced at logged FanDuel odds · joint probability vs break-even', body: (SLIPS.latest || []).length ? `<div style="display:grid;gap:10px">${SLIPS.latest.map((s) => `<div class="slip"><div class="top2"><b>${esc(s.type)}</b><span>${chip('$' + (s.wager || 0) + ' → $' + (s.potential || 0), 'accent')}</span></div>${legChips(s.legs)}<div class="note">Joint prob <b>${F.pct(s.joint)}</b> vs break-even <b>${F.pct(s.be)}</b> · EV <b class="${F.tone(s.ev)}">${F.pct(s.ev)}</b>/unit</div></div>`).join('')}</div>` : '<div class="empty">No betslips on the latest run.</div>' })}
+        ${panel({ title: 'Suggested slips from the latest run', cls: 'c5', sub: 'Examples only · not your one all-picks parlay', body: (SLIPS.latest || []).length ? `<div style="display:grid;gap:10px">${SLIPS.latest.map((s) => `<div class="slip"><div class="top2"><b>${esc(s.type)}</b><span>${chip('$' + (s.wager || 0) + ' → $' + (s.potential || 0), 'accent')}</span></div>${legChips(s.legs)}<div class="note">Joint prob <b>${F.pct(s.joint)}</b> vs break-even <b>${F.pct(s.be)}</b> · EV <b class="${F.tone(s.ev)}">${F.pct(s.ev)}</b>/unit</div></div>`).join('')}</div>` : '<div class="empty">No betslips on the latest run.</div>' })}
         ${panel({ title: 'Gate board', cls: 'c7', sub: 'Every candidate the latest run considered, and what stopped it', body: gateBoard() })}
       </div>`;
     const draw = (k) => { $('#td-cards').innerHTML = picks.slice().sort(order[k]).map(pickCard).join('') || '<div class="empty">No picks on file for this date.</div>'; };
@@ -560,11 +588,11 @@
     if (!state.feat || !featProps.includes(state.feat)) state.feat = featProps.includes('AST') ? 'AST' : featProps[0];
     root.innerHTML = `
       <div class="grid stagger">
-        ${panel({ title: 'Production models: what the evidence says', cls: 'c12', sub: 'Real-line out-of-fold accuracy, meta-classifier AUC, and the always-UNDER check. Live lanes are the props that actually published this season.', body: `<div class="tablewrap"><table><thead><tr><th>Prop</th><th>Live this season</th><th class="n">Real lines</th><th class="n">OOF hit rate</th><th class="n">Meta AUC</th><th class="n">Features</th><th class="n">MAE</th><th class="n">Audit n</th><th class="n">Model</th><th class="n">Always-UNDER</th><th class="n">Edge</th><th>Audit</th></tr></thead><tbody>${props.map((p) => `<tr><td class="pl">${esc(p.prop)}</td><td>${live.has(p.prop) ? chip('LIVE', 'win') : chip('off', '')}</td><td class="n">${F.n(p.n_real)}</td><td class="n">${hitBar({ hit: p.real_hit })}</td><td class="n ${p.meta_auc > 0.6 ? 't-win' : ''}">${p.meta_auc != null ? p.meta_auc.toFixed(3) : '–'}</td><td class="n">${p.n_feat ?? '–'}<span class="t-muted">/${p.n_feat_orig ?? '–'}</span></td><td class="n">${p.mae != null ? p.mae.toFixed(2) : '–'}</td><td class="n">${p.audit_n ?? '–'}</td><td class="n">${p.audit_model != null ? p.audit_model.toFixed(1) + '%' : '–'}</td><td class="n">${p.audit_under != null ? p.audit_under.toFixed(1) + '%' : '–'}</td><td class="n ${F.tone(p.audit_edge)}">${p.audit_edge != null ? (p.audit_edge >= 0 ? '+' : '−') + Math.abs(p.audit_edge).toFixed(1) + ' pts' : '–'}</td><td>${p.audit_status ? chip(p.audit_status, p.audit_status === 'PASS' ? 'win' : 'loss') : '<span class="t-muted">–</span>'}</td></tr>`).join('')}</tbody></table></div><div class="note" style="margin-top:10px">Meta AUC ≈ 0.50 means the classifier cannot rank winners from losers; only STL (${fmtAuc('STL')}) and BLK (${fmtAuc('BLK')}) clear 0.6, which matches the UNDER-only lane policy. The audit compares against always betting UNDER on pick history (as of ${esc(String(MODELS.audit_ts || '').slice(0, 10))}).</div>` })}
+        ${forwardPanel(live)}
       </div>
       ${shadowSection()}
       <div class="grid stagger">
-        ${panel({ title: 'Meta-classifier AUC dials', cls: 'c12', sub: 'How well each prop\'s meta-classifier ranks winners from losers. 0.50 (amber tick) is a coin flip; only STL and BLK clear 0.60, which is why the live card is limited to UNDER lanes.', body: `<div class="dial-sm">${props.map((p) => dial(p.prop + (live.has(p.prop) ? ' · LIVE' : ''), C.gauge({ size: 170, min: 0.45, max: 0.7, value: p.meta_auc, ref: 0.5, zones: [{ from: 0.45, to: 0.5, color: C.css('--loss') }, { from: 0.5, to: 0.6, color: C.css('--amber') }, { from: 0.6, to: 0.7, color: C.css('--win') }], text: p.meta_auc != null ? p.meta_auc.toFixed(3) : '–', minLabel: '.45', maxLabel: '.70' }), `${F.n(p.n_real)} real lines`)).join('')}</div>` })}
+        ${panel({ title: 'Meta-classifier AUC dials', cls: 'c12', sub: 'How well each prop\'s meta-classifier ranks winners from losers. 0.50 (amber tick) is a coin flip; only STL and BLK clear 0.60, these are legacy metrics, not evidence that the replacement is ready to bet.', body: `<div class="dial-sm">${props.map((p) => dial(p.prop + (live.has(p.prop) ? ' · LIVE' : ''), C.gauge({ size: 170, min: 0.45, max: 0.7, value: p.meta_auc, ref: 0.5, zones: [{ from: 0.45, to: 0.5, color: C.css('--loss') }, { from: 0.5, to: 0.6, color: C.css('--amber') }, { from: 0.6, to: 0.7, color: C.css('--win') }], text: p.meta_auc != null ? p.meta_auc.toFixed(3) : '–', minLabel: '.45', maxLabel: '.70' }), `${F.n(p.n_real)} real lines`)).join('')}</div>` })}
       </div>
       <div class="grid stagger">
         ${panel({ title: 'UNDER-lane selection lift', cls: 'c6', sub: lanes.caveat ? esc(lanes.caveat) : '', tools: seg('lane', [['development', 'Development'], ['holdout', 'Holdout']], state.lane), body: '<div id="ml-lane"></div><div class="note" id="ml-lane-note"></div>' })}
@@ -594,6 +622,23 @@
     };
     drawFeat(); $('#ml-feat', root).addEventListener('input', (e) => { state.feat = e.target.value; drawFeat(); });
     if (bt.tops) C.bars($('#ml-bt'), { height: 220, yFmt: (v) => (v * 100).toFixed(0) + '%', pos: C.css('--accent-2'), data: bt.tops.map((t) => ({ label: `Top ${t.k}`, value: t.hit, tip: tipRows(`Top ${t.k} per day`, [['Record', `${t.w}-${t.l}`], ['Hit', F.pct(t.hit)]]) })), xTicks: 4 });
+  }
+  // Season forward record (2026-11-26 review): production probability vs FanDuel no-vig, both sides, real prices.
+  function forwardPanel(live) {
+    const fw = MODELS.forward || {}, rows = fw.rows || [];
+    if (!rows.length) return panel({ title: 'Production models: this season vs the market', cls: 'c12', body: unavail('Season forward record') });
+    const sp = (x) => (x == null || !isFinite(x) ? '–' : (x >= 0 ? '+' : '−') + Math.abs(x * 100).toFixed(1) + '%');
+    const rng = (ci) => (ci && ci[0] != null ? `<span class="t-muted" style="font-size:.85em"> (${sp(ci[0])} to ${sp(ci[1])})</span>` : '');
+    const paper = new Set(['PRA', 'PR']);
+    const roiCell = (x, n) => (n >= 10 ? `<span class="${F.tone(x)}">${sp(x)}</span>` : `<span class="t-muted" data-tip="fewer than 10 picks">${sp(x)}</span>`);
+    const vsMkt = (r) => { const [lo, hi] = r.dll_ci || [];
+      if (hi != null && hi < 0) return chip('better', 'win');
+      if (lo != null && lo > 0) return chip('worse', 'loss');
+      return '<span class="t-muted">no clear difference</span>'; };
+    const status = (p) => (live.has(p) ? chip(TODAY.operating_status?.mode === 'research' ? 'research' : 'LIVE', TODAY.operating_status?.mode === 'research' ? '' : 'win') : paper.has(p) ? chip('paper lane', '') : chip('off', ''));
+    const body = `<div class="tablewrap"><table><thead><tr><th>Prop</th><th>Status</th><th class="n">Offers</th><th>Accuracy vs market</th><th class="n">UNDER picks</th><th class="n">UNDER hit</th><th class="n">UNDER ROI (95% range)</th><th class="n">OVER picks</th><th class="n">OVER ROI</th><th class="n">Always UNDER</th><th class="n">Published</th></tr></thead><tbody>${rows.map((r) => `<tr><td class="pl">${esc(r.prop)}</td><td>${status(r.prop)}</td><td class="n">${F.n(r.offers)}</td><td>${vsMkt(r)}</td><td class="n">${F.n(r.under_n)}</td><td class="n">${F.pct(r.under_hit)}</td><td class="n">${roiCell(r.under_roi, r.under_n)}${r.under_n >= 10 ? rng(r.under_ci) : ''}</td><td class="n">${F.n(r.over_n)}</td><td class="n">${roiCell(r.over_roi, r.over_n)}</td><td class="n ${F.tone(r.always_under_roi)}">${sp(r.always_under_roi)}</td><td class="n">${r.pub_n ? `${F.n(r.pub_n)} · <span class="${F.tone(r.pub_roi)}">${sp(r.pub_roi)}</span>` : '<span class="t-muted">–</span>'}</td></tr>`).join('')}</tbody></table></div>
+      <div class="note" style="margin-top:10px">Every half-point FanDuel offer from ${esc(F.dateY(fw.first))} to ${esc(F.dateY(fw.last))} (${F.n(fw.offers)} offers, ${F.n(fw.dates)} dates), scored by the production model. Picks use the live rule: EV at least +${(100 * (fw.min_ev || 0)).toFixed(0)}% at the real price and no more than ${(100 * (fw.max_gap || 0)).toFixed(0)} points above the market. Ranges resample whole dates. Through ${esc(F.dateY(fw.panel_end))} this re-scores games already studied (retrospective); later dates come from the daily log (${F.n(fw.live_offers)} offers so far). With 18 prop/side checks, one strong-looking result can be luck, so nothing here switches a prop on. PRA and PR UNDERs are tracked as paper lanes below (DEC-119). ROI from fewer than 10 picks is greyed out. Published = this season's priced picks.</div>`;
+    return panel({ title: 'Production models: this season vs the market', cls: 'c12', sub: 'Season forward record of the production model at real FanDuel prices, both sides. Updates every morning.', body });
   }
   function fmtAuc(p) { const r = (MODELS.props || []).find((x) => x.prop === p); return r && r.meta_auc != null ? r.meta_auc.toFixed(2) : '–'; }
   function candidatePanel(c) {
@@ -671,7 +716,7 @@
 
   function shadowSection() {
     const S = MODELS.shadow || {};
-    return `<div class="grid stagger">${shadowMarketPanel(S.market)}${shadowProspectivePanel(S.market)}</div>
+    return `${twoSidedResearchHtml()}<div class="grid stagger">${shadowMarketPanel(S.market)}${shadowProspectivePanel(S.market)}</div>
       <div class="grid stagger">${shadowLanesPanel(S.lanes)}</div>`;
   }
 
@@ -701,11 +746,11 @@
     if (!SLIPS.raw) { root.innerHTML = panel({ title: 'Betslips', cls: 'c12', body: unavail('Betslip history') }); return; }
     const s = SLIPS[state.slipMode];
     root.innerHTML = `
-      <div class="banner warn"><b>Double-count check</b><span>${SLIPS.duplicates} of ${SLIPS.raw.n} logged slips repeat the same legs under a second label (e.g. "Power Play" and "UNDER-Only"). <b>Unique</b> counts each leg set once. If both labels were really staked, switch to <b>All logged</b>.</span></div>
-      <div class="field" style="margin-bottom:12px">${seg('smode', [['unique', 'Unique slips'], ['raw', 'All logged rows']], state.slipMode)}<span class="note">$20 stake per slip · net = payout − stake on settled slips</span></div>
+      <div class="banner warn"><b>Suggested slips, not actual bet P&amp;L</b><span>${SLIPS.duplicates} of ${SLIPS.raw.n} logged slips repeat the same legs under a second label (e.g. "Power Play" and "UNDER-Only"). <b>Unique</b> counts each leg set once. Your strategy is a single on every pick plus one all-picks parlay. These older suggestions are not a record of those bets. <b>All logged</b> includes duplicate suggestions.</span></div>
+      <div class="field" style="margin-bottom:12px">${seg('smode', [['unique', 'Unique slips'], ['raw', 'All logged rows']], state.slipMode)}<span class="note">Uses each suggestion’s logged stake · paper payout minus paper stake</span></div>
       <div class="kpis stagger">
         ${kpi({ label: 'Slip record', valHtml: rec(s), tone: 'info', sub: `${F.pct(s.hit)} hit · ${s.pending} pending` })}
-        ${kpi({ label: 'Net P&L', count: s.net, fmt: 'money', val: F.sgnMoney(s.net), vcls: F.tone(s.net), tone: s.net >= 0 ? 'win' : 'loss', sub: `on ${F.money(s.staked)} staked` })}
+        ${kpi({ label: 'Paper P&L (suggestions)', count: s.net, fmt: 'money', val: F.sgnMoney(s.net), vcls: F.tone(s.net), tone: s.net >= 0 ? 'win' : 'loss', sub: `${F.money(s.staked)} logged stake basis` })}
         ${kpi({ label: 'ROI', count: s.roi, fmt: 'pct', dec: 0, val: F.pct(s.roi, 0), vcls: F.tone(s.roi), tone: 'violet', sub: 'dominated by PrizePicks multipliers' })}
         ${kpi({ label: 'Slips logged', val: F.n(s.n), tone: 'amber', sub: `${SLIPS.raw.n} raw · ${SLIPS.unique.n} unique` })}
       </div>
@@ -715,8 +760,8 @@
         ${panel({ title: 'ROI dial', cls: 'c4', sub: 'Net dollars over dollars staked on settled slips', body: '<div id="sl-gauge"></div>' })}
       </div>
       <div class="grid stagger">
-        ${panel({ title: 'Cumulative P&L', cls: 'c8', sub: 'Unique slips by slate date', body: '<div id="sl-cum"></div>' })}
-        ${panel({ title: 'By era', cls: 'c4', sub: 'Unique slips only', body: `<div class="tablewrap"><table><thead><tr><th>Era</th><th class="n">Rec.</th><th class="n">Net</th></tr></thead><tbody>${(SLIPS.by_era || []).map((e) => `<tr><td class="pl">${esc(ERA_LABEL[e.era] || e.era)}${lowN(e.n, 20)}</td><td class="n">${e.w}-${e.l}</td><td class="n ${F.tone(e.net)}">${F.sgnMoney(e.net)}</td></tr>`).join('')}</tbody></table></div><div class="note" style="margin-top:8px">PrizePicks pays fixed multipliers (e.g. 3× for a 2-pick Power Play), so a modest hit rate can still print a large ROI. The backfilled era is reconstructed, not live.</div>` })}
+        ${panel({ title: 'Cumulative paper P&L', cls: 'c8', sub: 'Unique slips by slate date', body: '<div id="sl-cum"></div>' })}
+        ${panel({ title: 'By era', cls: 'c4', sub: 'Unique slips only', body: `<div class="tablewrap"><table><thead><tr><th>Era</th><th class="n">Rec.</th><th class="n">Net</th></tr></thead><tbody>${(SLIPS.by_era || []).map((e) => `<tr><td class="pl">${esc(ERA_LABEL[e.era] || e.era)}${lowN(e.n, 20)}</td><td class="n">${e.w}-${e.l}</td><td class="n ${F.tone(e.net)}">${F.sgnMoney(e.net)}</td></tr>`).join('')}</tbody></table></div><div class="note" style="margin-top:8px">These modeled payouts describe saved suggestions, not your actual betting returns. The backfilled era is reconstructed, not live.</div>` })}
       </div>
       <div class="grid stagger">
         ${panel({ title: 'By slip type', cls: 'c5', body: `<div class="tablewrap"><table><thead><tr><th>Type</th><th class="n">n</th><th class="n">Record</th><th class="n">Hit</th><th class="n">Net</th></tr></thead><tbody>${(SLIPS.by_type || []).map((t) => `<tr><td class="pl">${esc(t.slip_type)}</td><td class="n">${t.n}</td><td class="n">${t.w}-${t.l}</td><td class="n">${F.pct(t.hit, 0)}</td><td class="n ${F.tone(t.net)}">${F.sgnMoney(t.net)}</td></tr>`).join('')}</tbody></table></div>` })}
@@ -853,7 +898,7 @@
     const titleHtml = BRAND ? `<h1 class="brandmark"><img src="${BRAND}" alt="Dime City Data" decoding="async"></h1>` : `<h1><span class="grad">Jake's NBA</span> Dashboard</h1>`;
     $('#top').innerHTML = `<div class="${BRAND ? 'titleblock' : ''}">${titleHtml}<div class="sub">Built ${esc((meta.generated_at || '').replace('T', ' '))}${ageTxt ? ' (' + ageTxt + ')' : ''} ·${F.n(meta.total_picks)} picks logged ${esc(F.dateY(meta.first_pick))} → ${esc(F.dateY(meta.last_pick))}${meta.git && meta.git.commit ? ' · ' + esc(meta.git.branch) + '@' + esc(meta.git.commit) : ''}</div></div><div class="grow"></div>
       <div id="scopeseg">${seg('scope', [['season', '2026-27 season'], ['live', 'All live'], ['all', 'Everything']], state.scope)}</div>
-      <span class="chip ${TODAY.pending ? 'info pulse' : 'win'}"><i class="pip"></i>${TODAY.pending ? TODAY.pending + ' picks live' : 'card settled'}</span>
+      <span class="chip ${TODAY.pending ? 'info pulse' : 'win'}"><i class="pip"></i>${TODAY.operating_status?.mode === 'research' ? 'RESEARCH ONLY' : (TODAY.pending ? TODAY.pending + ' picks live' : 'card settled')}</span>
       ${WALL ? `<button class="iconbtn" id="wallbtn" title="Show or hide the wallpaper" aria-label="Show or hide the wallpaper" aria-pressed="${wallOn}">${svgi('image')}</button>` : ''}
       <button class="iconbtn" id="themebtn" title="Toggle theme" aria-label="Toggle theme"></button>`;
     onSeg($('#top'), 'scope', (v) => { state.scope = v; store.set('nba.scope', v); VIEWS.forEach((x) => { if (x.scoped) dirty.add(x.id); }); show(state.view, true); });
@@ -864,7 +909,7 @@
     const w = (meta.warnings || []);
     const staleBanner = ageH != null && ageH >= STALE_HOURS
       ? `<div class="banner bad"><b>Out of date</b><span>This page was built ${esc(ageTxt)}, so results, tonight's card and injury context may have changed since. Rebuild it with run_dashboard.bat; if the daily rebuild keeps failing, check the pipeline log.</span></div>` : '';
-    $('#warnings').innerHTML = staleBanner + (w.length ? `<div class="banner warn"><b>${w.length} section${w.length > 1 ? 's' : ''} degraded</b><span>${w.map(esc).join(' · ')}</span></div>` : '');
+    $('#warnings').innerHTML = (TODAY.operating_status?.mode === 'research' ? '<div class="banner warn"><b>RESEARCH ONLY</b><span>Betting recommendations are paused while the two-sided replacement is validated. Existing cards are legacy research; daily tracking and grading continue.</span></div>' : '') + staleBanner + (w.length ? `<div class="banner warn"><b>${w.length} section${w.length > 1 ? 's' : ''} degraded</b><span>${w.map(esc).join(' · ')}</span></div>` : '');
   }
   function setTheme(t, init) {
     document.documentElement.dataset.theme = t; store.set('nba.theme', t);

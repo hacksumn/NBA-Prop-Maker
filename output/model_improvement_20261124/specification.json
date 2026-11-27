@@ -1,0 +1,54 @@
+{
+  "version": "market_residual_distribution_v2",
+  "train_end": "2026-04-19",
+  "tune_end": "2026-05-04",
+  "calibration_end": "2026-05-31",
+  "forward_start": "2026-10-21",
+  "data_end": "2026-11-23",
+  "candidates": {
+    "shallow": {
+      "max_depth": 2,
+      "min_child_weight": 50,
+      "reg_lambda": 30
+    },
+    "interactions": {
+      "max_depth": 3,
+      "min_child_weight": 75,
+      "reg_lambda": 50
+    }
+  },
+  "selection_metric": "tuning log loss",
+  "features": [
+    "line",
+    "market_logit",
+    "mean5_gap",
+    "mean10_gap",
+    "mean20_gap",
+    "median_gap",
+    "q20_gap",
+    "q80_gap",
+    "std10",
+    "std20",
+    "empirical_over",
+    "minutes5",
+    "minutes10",
+    "minutes20",
+    "minutes_std10",
+    "minutes_change",
+    "per_minute5",
+    "per_minute20",
+    "rest_days",
+    "prior_appearances",
+    "prop_pts",
+    "prop_trb",
+    "prop_ast",
+    "prop_pra",
+    "prop_pr",
+    "prop_pa",
+    "prop_stl",
+    "prop_blk"
+  ],
+  "max_rounds": 350,
+  "economic_diagnostic": "UNDER EV >= 0.01 at observed side odds, no threshold search",
+  "created_utc": "2026-11-24T18:08:15.178071+00:00"
+}

@@ -166,7 +166,7 @@ class PublishBehaviourTests(unittest.TestCase):
             if home_login:
                 (cfhome / ".wrangler" / "config").mkdir(parents=True)
                 (cfhome / ".wrangler" / "config" / "default.toml").write_text("oauth_token = \"x\"\n", encoding="ascii")
-            (binp / "npx.cmd").write_bytes(STAND_IN.replace("ESC", "\x1b").replace("ACCENTS", "â\u0095\u0090").encode("latin-1"))
+            (binp / "npx.cmd").write_bytes(STAND_IN.replace("\n", "\r\n").replace("ESC", "\x1b").replace("ACCENTS", "â\u0095\u0090").encode("latin-1"))
             if config is not None:
                 if isinstance(config, str):
                     text = config

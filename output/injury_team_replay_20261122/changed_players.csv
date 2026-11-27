@@ -1,0 +1,9 @@
+player,team,pts_pred_before,ast_pred_before,injury_adj_strength_before,pts_pred_after,ast_pred_after,injury_adj_strength_after
+Kennedy Chandler,UTA,13.2,5.0,0.0,13.735919999999998,5.1827000000000005,0.0406
+Yaxel Lendeborg,GSW,19.8,3.8,0.0,21.33252,4.064708,0.0774
+Brandin Podziemski,GSW,16.0,3.2,0.0,16.9664,3.373952,0.0604
+John Konchar,UTA,5.6,2.9,0.0,5.70976,2.951156,0.0196
+Draymond Green,GSW,3.8,5.9,0.0,3.9706199999999994,6.138419000000001,0.0449
+Darryn Peterson,UTA,17.6,4.0,0.0,18.56096,4.19656,0.0546
+Keyonte George,UTA,21.5,6.9,0.0,23.005000000000003,7.3347,0.07
+Bez Mbeng,UTA,8.5,3.4,0.0,8.7499,3.4899639999999996,0.0294

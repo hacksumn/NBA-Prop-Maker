@@ -44,21 +44,21 @@
     "minutes_label": "box-score mp if available, otherwise 0"
   },
   "data_quality": {
-    "source_rows": 86154,
+    "source_rows": 87098,
     "source_player_game_duplicates": 0,
     "source_date_min": "2023-10-24",
-    "source_date_max": "2026-11-19",
+    "source_date_max": "2026-11-25",
     "source_seasons": [
       "2023-24",
       "2024-25",
       "2025-26",
       "2026-27"
     ],
-    "candidate_rows": 102856,
-    "candidate_unique_dates": 534,
-    "candidate_unique_players": 809,
+    "candidate_rows": 104043,
+    "candidate_unique_dates": 540,
+    "candidate_unique_players": 812,
     "candidate_duplicate_keys": 0,
-    "candidate_availability_rate": 0.7324900832231469,
+    "candidate_availability_rate": 0.7327162807685283,
     "candidate_feature_null_cells": 0,
     "development_rows": 62773,
     "holdout_rows": 35444,
@@ -90,18 +90,18 @@
       },
       {
         "season": "2026-27",
-        "rows": 4639,
-        "unique_dates": 26,
+        "rows": 5826,
+        "unique_dates": 32,
         "start_date": "2026-10-24",
-        "end_date": "2026-11-19"
+        "end_date": "2026-11-25"
       }
     ],
-    "forward_rows": 4639,
+    "forward_rows": 5826,
     "forward_start": "2026-10-24",
-    "forward_end": "2026-11-19",
-    "oof_rows": 79604,
+    "forward_end": "2026-11-25",
+    "oof_rows": 80791,
     "oof_start": "2024-03-08",
-    "oof_end": "2026-11-19",
+    "oof_end": "2026-11-25",
     "oof_same_or_future_train_dates": 0
   },
   "validation_gate": {
@@ -160,33 +160,33 @@
     "expected_mae_improvement": 0.9834490699683274
   },
   "forward_current_season": {
-    "availability_brier": 0.09147208951943568,
-    "availability_log_loss": 0.31070902280755025,
-    "availability_auc": 0.8576694771129624,
-    "availability_accuracy": 0.8790687648200043,
-    "unavailable_average_precision": 0.6645755447101597,
-    "unavailable_precision_at_050": 0.7086092715231788,
-    "unavailable_recall_at_050": 0.5264452644526445,
-    "conditional_minutes_mae": 4.65236421913819,
-    "conditional_minutes_rmse": 6.086377286638677,
-    "conditional_baseline_mae": 4.833263634779578,
-    "expected_minutes_mae": 6.119532932125678,
-    "expected_minutes_rmse": 8.523308230737841,
-    "expected_baseline_mae": 6.795824110286494,
-    "expected_baseline_rmse": 9.299803323878272,
-    "expected_last_status_baseline_mae": 6.176790975066465,
-    "expected_last_status_baseline_rmse": 9.487674461290961,
-    "strongest_expected_baseline_mae": 6.176790975066465,
-    "strongest_expected_baseline_rmse": 9.299803323878272,
-    "hard_gated_minutes_mae": 5.915134783721704,
-    "hard_gated_minutes_rmse": 9.118729182496212,
-    "hard_gated_mae_improvement": 0.2616561913447617,
-    "soft_expected_rmse_improvement": 0.7764950931404311,
-    "conditional_within_3": 0.41688447464715106,
-    "conditional_within_5": 0.6309461578672243
+    "availability_brier": 0.09208620957231455,
+    "availability_log_loss": 0.31150018966581017,
+    "availability_auc": 0.8700877289199538,
+    "availability_accuracy": 0.8762444215585308,
+    "unavailable_average_precision": 0.7062641183262299,
+    "unavailable_precision_at_050": 0.7265258215962441,
+    "unavailable_recall_at_050": 0.5591689250225835,
+    "conditional_minutes_mae": 4.5627127791306625,
+    "conditional_minutes_rmse": 5.957252124625966,
+    "conditional_baseline_mae": 4.771918485554849,
+    "expected_minutes_mae": 5.995010555058702,
+    "expected_minutes_rmse": 8.37563812622283,
+    "expected_baseline_mae": 6.750618004130363,
+    "expected_baseline_rmse": 9.2455670323266,
+    "expected_last_status_baseline_mae": 6.025586451539078,
+    "expected_last_status_baseline_rmse": 9.372845276278879,
+    "strongest_expected_baseline_mae": 6.025586451539078,
+    "strongest_expected_baseline_rmse": 9.2455670323266,
+    "hard_gated_minutes_mae": 5.757539182276509,
+    "hard_gated_minutes_rmse": 8.984125097117852,
+    "hard_gated_mae_improvement": 0.26804726926256883,
+    "soft_expected_rmse_improvement": 0.8699289061037696,
+    "conditional_within_3": 0.42021614748887476,
+    "conditional_within_5": 0.6393303666030938
   },
   "source": {
     "path": "data/nba_data.csv",
-    "sha256": "66c936d20a87de4cb96e705cac0c7072db13ac3746f7e708f2cfcdae2c334a28"
+    "sha256": "979d9138632289db1339d7b05704dc3900d7d6becabf603810bb80fbbc12ef03"
   }
 }

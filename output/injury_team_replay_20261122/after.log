@@ -1,0 +1,26 @@
+  Loaded advanced models: 9 regression + 9 classifiers + 9 edge + 9 meta
+  Using minutes deviation model for adjustments
+
+Generating predictions...
+  732 players with sufficient history
+  Attaching point-in-time defense features (732 players)...
+    done in 0.2s
+  Scoring 335 players x 9 prop models...
+    scored 335 players in 73.2s
+  Injury adjustments applied to 26 players
+  Fetching game totals...
+  Game totals context: 0 fetched, 0 valid games; matched 0/335 player rows across 0 games; prediction scaling OFF (game_total_scale=1.0)
+  Game totals context unavailable for prediction teams; no totals attached
+  [Regression] 55 players flagged for mean-reversion UNDER (67 stat flags)
+
+  Sanity check removed 10 pick(s):
+    [REMOVED] Shai Gilgeous-Alexander STL UNDER 1.5 -- PLAYER DAY-TO-DAY on today's injury report -- skip uncertain pregame availability
+    [REMOVED] Kyrie Irving STL UNDER 1.5 -- HIGH VOLATILITY: L10 std dev 1.2 vs avg 1.2 (CV=1.02) -- stat is too unpredictable to bet
+    [REMOVED] Jalen Johnson STL UNDER 1.5 -- HIGH VOLATILITY: L10 std dev 1.3 vs avg 0.9 (CV=1.43) -- stat is too unpredictable to bet
+    [REMOVED] Cade Cunningham STL UNDER 1.5 -- VOLATILITY SPIKE: L10 max 5 vs avg 1.5 -- single huge outlier game inflates L10 avg, line may not be mispriced
+    [REMOVED] Giannis Antetokounmpo BLK UNDER 1.5 -- PLAYER DAY-TO-DAY on today's injury report -- skip uncertain pregame availability
+    [REMOVED] Neemias Queta BLK UNDER 1.5 -- HIGH VOLATILITY: L10 std dev 1.1 vs avg 1.1 (CV=1.00) -- stat is too unpredictable to bet
+    [REMOVED] Gui Santos AST UNDER 2.5 -- HIGH VOLATILITY: L10 std dev 1.9 vs avg 1.7 (CV=1.11) -- stat is too unpredictable to bet
+    [REMOVED] Giannis Antetokounmpo AST UNDER 6.5 -- PLAYER DAY-TO-DAY on today's injury report -- skip uncertain pregame availability
+    [REMOVED] Derrick White AST UNDER 5.5 -- PLAYER OUT on today's injury report -- never bet on players who may not play
+    [REMOVED] Jayson Tatum AST UNDER 7.5 -- PLAYER OUT on today's injury report -- never bet on players who may not play

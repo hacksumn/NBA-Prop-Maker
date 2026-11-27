@@ -1,0 +1,39 @@
+{
+  "train_end": "2026-04-19",
+  "tune_end": "2026-05-04",
+  "calibration_end": "2026-05-31",
+  "forward_start": "2026-10-21",
+  "penalties": [
+    0.02,
+    0.2,
+    2.0
+  ],
+  "features": [
+    "line",
+    "mean5_gap",
+    "mean10_gap",
+    "mean20_gap",
+    "median_gap",
+    "q20_gap",
+    "q80_gap",
+    "std10",
+    "std20",
+    "empirical_over",
+    "minutes5",
+    "minutes10",
+    "minutes20",
+    "minutes_std10",
+    "minutes_change",
+    "per_minute5",
+    "per_minute20",
+    "rest_days",
+    "prior_appearances"
+  ],
+  "selection": "prior-season tuning log loss; market, v1, shared linear; no November tuning",
+  "selector": {
+    "min_ev": 0.01,
+    "favorite_cap": -200,
+    "max_positive_gap_both_sides": 0.1
+  },
+  "prospective_start": "2026-11-25"
+}

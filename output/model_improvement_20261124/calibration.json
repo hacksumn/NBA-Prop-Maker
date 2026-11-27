@@ -1,0 +1,36 @@
+{
+  "coefficients": [
+    -0.0015895277468470127,
+    0.97193229146387
+  ],
+  "features": [
+    "line",
+    "market_logit",
+    "mean5_gap",
+    "mean10_gap",
+    "mean20_gap",
+    "median_gap",
+    "q20_gap",
+    "q80_gap",
+    "std10",
+    "std20",
+    "empirical_over",
+    "minutes5",
+    "minutes10",
+    "minutes20",
+    "minutes_std10",
+    "minutes_change",
+    "per_minute5",
+    "per_minute20",
+    "rest_days",
+    "prior_appearances",
+    "prop_pts",
+    "prop_trb",
+    "prop_ast",
+    "prop_pra",
+    "prop_pr",
+    "prop_pa",
+    "prop_stl",
+    "prop_blk"
+  ]
+}

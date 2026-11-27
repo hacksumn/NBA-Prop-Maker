@@ -35,6 +35,7 @@ import numpy as np
 import pandas as pd
 
 SCRIPT_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPT_DIR.parent))
 ASSET_DIR = SCRIPT_DIR / "dashboard_assets"
 LOGO_DIR = ASSET_DIR / "logos"       # committed <ABBR>.svg files, inlined into the page so it works offline
 MAX_LOGO_BYTES = 64 * 1024
@@ -510,6 +511,72 @@ def build_today(paths: Paths, p: pd.DataFrame, build_date: str) -> dict:
     }
 
 
+def build_two_sided_research(paths: Paths) -> dict:
+    """Version-separated research: calibration on all offers, returns on selected bets."""
+    path = paths.output/'two_sided_history.csv'
+    if not path.exists(): return {'versions': [], 'latest': {}}
+    hist = pd.read_csv(path,keep_default_na=False)
+    versions = []
+    for (version, runtime), frame in hist.groupby(['model_sha256', 'runtime_sha256']):
+        sides = []
+        for direction, group in frame.groupby('direction'):
+            binary = group[group.result.isin(['WIN','LOSS'])]
+            selected = binary[binary.selected.astype(str).str.lower().eq('true')]
+            profits = pd.to_numeric(selected.profit_units,errors='coerce')
+            p = pd.to_numeric(binary.model_side_prob,errors='coerce')
+            bins = []
+            for lower in range(0,100,10):
+                subset = binary[p.ge(lower/100) & p.lt((lower+10)/100)]
+                if len(subset): bins.append({'range':f'{lower}-{lower+10}%', 'n':len(subset),
+                    'predicted':float(pd.to_numeric(subset.model_side_prob).mean()),'actual':float(subset.result.eq('WIN').mean())})
+            sides.append({'direction':direction,'offers':len(group),'binary':len(binary),
+                          'selected':int(group.selected.astype(str).str.lower().eq('true').sum()),
+                          'selected_binary':len(selected),'units':float(profits.sum()),
+                          'roi':float(profits.mean()) if len(profits) else None,
+                          'calibration':bins,'pending':int(group.result.eq('').sum())})
+        versions.append({'model_sha256':version,'runtime_sha256':runtime,'sides':sides})
+    latest_path = paths.output/'two_sided_latest.csv'
+    latest = pd.read_csv(latest_path,keep_default_na=False) if latest_path.exists() else hist.iloc[:0]
+    rows = latest[latest.selected.astype(str).str.lower().eq('true')]
+    return {'versions':versions,'latest':{'date':str(latest.game_date.max()) if len(latest) else None,
+            'offers':latest.direction.value_counts().to_dict(),
+            'rejections':latest.rejection_reason.replace('', 'eligible').value_counts().to_dict(),
+            'selections':rows[['player','prop','direction','line','side_price','ev_per_unit']].to_dict('records')}}
+
+
+def build_user_betting_plan(paths: Paths, today: dict) -> dict:
+    """Display user-confirmed exposure preferences, never invent an actual bet ledger."""
+    from two_sided import operating_status
+    status = operating_status(paths.output)
+    if status['mode'] != 'live':
+        return {'configured': False, 'suppressed': True, 'mode': 'research', 'reason': status['reason'],
+                'singles': 0, 'parlays': 0, 'total_min': 0, 'total_max': 0}
+    path = paths.output / 'betting_preferences.json'
+    if not path.exists():
+        return {'configured': False}
+    prefs = json.loads(path.read_text(encoding='utf-8'))
+    if prefs.get('strategy') != 'every_qualifying_single_plus_one_all_picks_parlay':
+        raise ValueError('Unsupported user staking strategy')
+    values = [prefs.get(k) for k in ['unit_dollars', 'single_stake_dollars',
+                                    'all_picks_parlay_min_dollars', 'all_picks_parlay_max_dollars']]
+    if any(not isinstance(v, (int, float)) or isinstance(v, bool) or not math.isfinite(v) or v <= 0 for v in values):
+        raise ValueError('Invalid staking preference amounts')
+    unit, single, parlay_min, parlay_max = values
+    if parlay_min > parlay_max:
+        raise ValueError('Parlay minimum exceeds maximum')
+    n = int(today.get('n', 0))
+    # One-leg cards have only a single; do not duplicate it as a one-leg parlay.
+    parlays = 1 if n >= 2 else 0
+    return {'configured': True, 'unit': unit, 'single_stake': single, 'singles': n,
+            'singles_total': n * single, 'parlays': parlays,
+            'parlay_min': parlay_min * parlays, 'parlay_max': parlay_max * parlays,
+            'total_min': n * single + parlay_min * parlays,
+            'total_max': n * single + parlay_max * parlays,
+            'daily_cap': prefs.get('daily_stake_cap_dollars'), 'actual_bets_recorded': False,
+            'parlay_price': None, 'parlay_payout': None,
+            'quote_required': bool(parlays)}
+
+
 def slip_legs(r: Any) -> list[dict]:
     legs = []
     for i in range(1, 5):
@@ -541,7 +608,10 @@ def build_slips(paths: Paths) -> dict:
     orphan = b["game_date"].isin(["nan", "NaT", "None", ""]) | b["legs"].map(len).eq(0)
     orphans = {"n": int(orphan.sum()), "csv_lines": [int(i) + 2 for i in b.index[orphan]]}  # header is line 1
     b = b[~orphan].copy()
-    b["key"] = b["game_date"] + "|" + b["legs"].astype(str)
+    # Suggestions with reordered legs are still the same contract. This is a
+    # paper-suggestion deduplication, never proof of the user's actual tickets.
+    b["key"] = b["game_date"] + "|" + b["legs"].map(
+        lambda legs: str(tuple(sorted(legs, key=lambda leg: tuple(str(x) for x in leg)))))
     b["net"] = np.where(b["result"].isin(["WIN", "LOSS", "PUSH"]) & b["actual_payout"].notna(),
                         b["actual_payout"] - b["wager"], np.nan)
     b["era"] = assign_era(b["game_date"])
@@ -589,7 +659,8 @@ def build_slips(paths: Paths) -> dict:
         latest = [{"type": r["slip_type"], "wager": r.get("wager"), "potential": r.get("potential_payout"),
                    "joint": r.get("joint_prob_adj"), "be": r.get("break_even_joint_prob"), "ev": r.get("ev_per_unit"),
                    "legs": slip_legs(r)} for r in bl.to_dict("records")]
-    return {"raw": agg(b), "unique": agg(dedup), "by_type": by_type, "daily": daily, "recent": recent,
+    return {"accounting_basis": "suggested_slips_not_actual_bets", "actual_pnl_available": False,
+            "raw": agg(b), "unique": agg(dedup), "by_type": by_type, "daily": daily, "recent": recent,
             "by_era": eras, "latest": latest, "duplicates": int(len(b) - len(dedup)), "orphans": orphans}
 
 
@@ -715,6 +786,107 @@ def build_clv(paths: Paths) -> dict:
 # ---------------------------------------------------------------------------
 # Model Lab
 # ---------------------------------------------------------------------------
+# Season forward record of the production calibrated probability at real FanDuel prices (2026-11-26 review).
+# Through the frozen panel's last date it uses the DEC-117 research panel; later dates use the daily
+# market-model log, whose production_cal matches the panel exactly on the overlap. The selection rule is the
+# live one (EV >= +1%, model - no-vig <= 10 pts); half-point lines only. Retrospective, not a betting signal.
+FORWARD_PANEL = "model_improvement_20261124/forward_predictions.csv"
+FORWARD_SEASON_START = "2026-10-20"
+FORWARD_MIN_EV, FORWARD_MAX_GAP, FORWARD_BOOT, FORWARD_SEED = 0.01, 0.10, 2000, 119
+
+
+def _forward_offers(paths: Paths) -> tuple[pd.DataFrame, str | None]:
+    """One row per graded half-point FanDuel offer: prop, date, production P(over), no-vig P(over), odds, outcome."""
+    cols = ["game_date", "prop", "production_cal", "nv_over", "dec_over", "dec_under", "over_hit", "line"]
+    parts, panel_end = [], None
+    panel_path = paths.output / FORWARD_PANEL
+    if panel_path.exists():
+        f = pd.read_csv(panel_path, usecols=cols, low_memory=False)
+        panel_end = str(f["game_date"].max())
+        parts.append(f.assign(source="panel"))
+    live_path = paths.output / SHADOW_MODEL_HISTORY
+    if live_path.exists():
+        h = pd.read_csv(live_path, low_memory=False)
+        need = {"game_date", "prop", "production_cal", "nv_over", "dec_over", "dec_under", "result", "line", "direction"}
+        missing = need - set(h.columns)
+        if missing:
+            raise ValueError(f"{SHADOW_MODEL_HISTORY} lacks {sorted(missing)}")
+        h = h[h["result"].isin(["WIN", "LOSS"]) & h["direction"].astype(str).str.upper().eq("UNDER")]
+        if panel_end:
+            h = h[h["game_date"].astype(str) > panel_end]
+        h = h.assign(over_hit=h["result"].eq("LOSS").astype(int), source="live")
+        parts.append(h[cols + ["source"]])
+    if not parts:
+        return pd.DataFrame(columns=cols + ["source"]), panel_end
+    d = pd.concat(parts, ignore_index=True)
+    for c in ["production_cal", "nv_over", "dec_over", "dec_under", "line"]:
+        d[c] = num(d[c])
+    d["prop"] = d["prop"].astype(str).str.upper()
+    d = d[(d["game_date"].astype(str) >= FORWARD_SEASON_START) & d["production_cal"].between(0, 1)
+          & d["nv_over"].between(0, 1) & (d["dec_over"] > 1) & (d["dec_under"] > 1) & ((d["line"] * 2) % 2 == 1)]
+    return d, panel_end
+
+
+def _date_boot(df: pd.DataFrame, col: str, rng: np.random.Generator) -> list[float | None]:
+    """95% interval of a mean, resampling whole dates (offers on one night are not independent)."""
+    g = df.groupby("game_date")[col].agg(["sum", "count"]).to_numpy()
+    if len(g) < 5 or g[:, 1].sum() < 20:
+        return [None, None]
+    idx = rng.integers(0, len(g), (FORWARD_BOOT, len(g)))
+    stats = g[idx, 0].sum(1) / g[idx, 1].sum(1)
+    return [float(x) for x in np.percentile(stats, [2.5, 97.5])]
+
+
+def _season_forward(paths: Paths) -> dict:
+    """Per-prop season record of the production model against the FanDuel market, both sides."""
+    d, panel_end = _forward_offers(paths)
+    rng = np.random.default_rng(FORWARD_SEED)
+    out: dict[str, Any] = {"panel_end": panel_end, "rows": [], "offers": int(len(d)),
+                           "dates": int(d["game_date"].nunique()) if len(d) else 0,
+                           "first": str(d["game_date"].min()) if len(d) else None,
+                           "last": str(d["game_date"].max()) if len(d) else None,
+                           "live_offers": int(d["source"].eq("live").sum()) if len(d) else 0,
+                           "min_ev": FORWARD_MIN_EV, "max_gap": FORWARD_MAX_GAP}
+    picks_path = paths.output / "picks_history.csv"
+    pub = pd.DataFrame()
+    if picks_path.exists():
+        pub = pd.read_csv(picks_path, usecols=["game_date", "prop", "direction", "result", "side_decimal_odds"],
+                          low_memory=False)
+        pub = pub[(pub["game_date"].astype(str) >= FORWARD_SEASON_START) & pub["result"].isin(["WIN", "LOSS"])]
+        pub["dec"] = num(pub["side_decimal_odds"])
+        pub = pub[pub["dec"] > 1]
+        pub["ret"] = np.where(pub["result"].eq("WIN"), pub["dec"] - 1, -1.0)
+    for prop, g in sorted(d.groupby("prop"), key=lambda kv: kv[0]):
+        y = g["over_hit"].to_numpy()
+        p = g["production_cal"].clip(1e-6, 1 - 1e-6).to_numpy()
+        q = g["nv_over"].clip(1e-6, 1 - 1e-6).to_numpy()
+        dll = -(y * np.log(p) + (1 - y) * np.log(1 - p)) + (y * np.log(q) + (1 - y) * np.log(1 - q))
+        g = g.assign(dll=dll)
+        row: dict[str, Any] = {"prop": prop, "offers": int(len(g)), "dates": int(g["game_date"].nunique()),
+                               "live_offers": int(g["source"].eq("live").sum()),
+                               "dll": float(dll.mean()), "dll_ci": _date_boot(g, "dll", rng)}
+        for side in ("UNDER", "OVER"):
+            ps = (1 - g["production_cal"]) if side == "UNDER" else g["production_cal"]
+            ms = (1 - g["nv_over"]) if side == "UNDER" else g["nv_over"]
+            dec = g["dec_under"] if side == "UNDER" else g["dec_over"]
+            win = (y == 0) if side == "UNDER" else (y == 1)
+            ret = pd.Series(np.where(win, dec - 1, -1.0), index=g.index)
+            sel = (ps * dec - 1 >= FORWARD_MIN_EV) & (ps - ms <= FORWARD_MAX_GAP)
+            s = g[sel].assign(ret=ret[sel])
+            key = side.lower()
+            row[f"{key}_n"] = int(sel.sum())
+            row[f"{key}_hit"] = float(win[sel.to_numpy()].mean()) if sel.any() else None
+            row[f"{key}_roi"] = float(s["ret"].mean()) if sel.any() else None
+            row[f"{key}_ci"] = _date_boot(s, "ret", rng) if sel.any() else [None, None]
+            if side == "UNDER":
+                row["always_under_roi"] = float(ret.mean())
+        pp = pub[pub["prop"].astype(str).str.upper().eq(prop)] if len(pub) else pub
+        row["pub_n"] = int(len(pp))
+        row["pub_roi"] = float(pp["ret"].mean()) if len(pp) else None
+        out["rows"].append(row)
+    return out
+
+
 def build_models(paths: Paths, col: Collector) -> dict:
     out: dict[str, Any] = {}
     tr = col.run("models/training_results.json", lambda: load_json(paths.models / "training_results.json"), {})
@@ -741,6 +913,7 @@ def build_models(paths: Paths, col: Collector) -> dict:
         })
     out["props"] = props
     out["audit_ts"] = audit.get("timestamp")
+    out["forward"] = col.run("production season forward record", lambda: _season_forward(paths), {"rows": []})
 
     def diag():
         d = load_json(paths.models / "probability_diagnostics_advanced.json")
@@ -825,6 +998,11 @@ SHADOW_LANES = {                 # mirrors DEC-108 / output/SHADOW_LANES.md; an 
                               "rule": "FanDuel main-line PRA UNDER, 0.70 < meta ≤ 1.00"},
     "pts_under_meta_050_070": {"label": "PTS UNDER · meta 0.50 to 0.70",
                                "rule": "FanDuel main-line PTS UNDER, 0.50 ≤ meta ≤ 0.70"},
+    # DEC-119 frozen price lanes (output/SHADOW_LANES.md)
+    "pra_under_ev01_gap10": {"label": "PRA UNDER · +1% EV, gap ≤ 10 pts",
+                             "rule": "FanDuel half-point PRA UNDER, production EV ≥ +1%, model − no-vig ≤ 10 pts"},
+    "pr_under_ev01_gap10": {"label": "PR UNDER · +1% EV, gap ≤ 10 pts",
+                            "rule": "FanDuel half-point PR UNDER, production EV ≥ +1%, model − no-vig ≤ 10 pts"},
 }
 
 
@@ -1508,6 +1686,11 @@ def build_payload(root: Path, now: datetime | None = None, logo_dir: Path | None
     payload["scope_labels"] = SCOPE_LABELS
     payload["picks"] = pick_rows(picks)
     payload["today"] = col.run("today's card", lambda: build_today(paths, picks, build_date), {})
+    from two_sided import operating_status
+    payload['today']['operating_status'] = operating_status(paths.output)
+    payload['today']['two_sided'] = col.run('two-sided research', lambda: build_two_sided_research(paths), {})
+    payload['today']['betting_plan'] = col.run('output/betting_preferences.json',
+        lambda: build_user_betting_plan(paths, payload['today']), {'configured': False})
     payload["slips"] = col.run("output/betslips_history.csv", lambda: build_slips(paths), {})
     payload["gates"] = col.run("output/candidates_history.csv", lambda: build_gates(paths), {})
     payload["clv"] = col.run("output/clv_summary.json + clv_picks.csv", lambda: build_clv(paths), {})

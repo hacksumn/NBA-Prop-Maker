@@ -1155,6 +1155,7 @@ class FontTests(unittest.TestCase):
 
 
 LANE_A, LANE_B = "pra_under_meta_gt_070", "pts_under_meta_050_070"
+LANE_C, LANE_D = "pra_under_ev01_gap10", "pr_under_ev01_gap10"   # DEC-119 price lanes
 
 
 def _eval_block(market, model, lo, hi, picks=0, roi=None, rows=100, dates=10):
@@ -1232,7 +1233,7 @@ class ShadowTests(unittest.TestCase):
         s = self._shadow(p)
         self.assertFalse(s["market"]["installed"])
         self.assertFalse(s["lanes"]["present"])
-        self.assertEqual([l["id"] for l in s["lanes"]["lanes"]], [LANE_A, LANE_B])
+        self.assertEqual([l["id"] for l in s["lanes"]["lanes"]], [LANE_A, LANE_B, LANE_C, LANE_D])
         self.assertTrue(all(l["binary"] == 0 and l["rows"] == 0 and l["hit"] is None for l in s["lanes"]["lanes"]))
         self.assertEqual(self._shadow_warnings(p), [])            # an absent file is "not collecting yet", not an error
 
@@ -1280,7 +1281,7 @@ class ShadowTests(unittest.TestCase):
     def test_an_unknown_lane_id_still_appears_after_the_known_ones(self):
         rows = [_lane("2026-11-21", LANE_A, "WIN", "1"), _lane("2026-11-21", "new_lane_v2", "LOSS", "-1")]
         ids = [l["id"] for l in self._shadow(self._build(lane_rows=rows))["lanes"]["lanes"]]
-        self.assertEqual(ids, [LANE_A, LANE_B, "new_lane_v2"])
+        self.assertEqual(ids, [LANE_A, LANE_B, LANE_C, LANE_D, "new_lane_v2"])
 
     def test_market_log_loss_gap_matches_a_hand_calculation(self):
         import math

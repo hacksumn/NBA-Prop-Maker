@@ -62,3 +62,9 @@ scripts/dashboard_publish.local.json
 
 # Pre-change copies of the line store are 140+ MB and GitHub rejects any file over 100 MB: keep them on disk only.
 output/backups/*/historical_lines.csv
+
+# Generated weekly prediction panels stay on disk/retention, outside Git.
+# Existing tracked panels remain in history; this excludes future additions.
+models/weekly_candidates/**/probability_oof_advanced.csv
+output/weekly_candidate_*_same_row_oof.csv
+output/.write_locks/

@@ -1550,6 +1550,11 @@ def render_dashboard_hub(
                 "pick_source",
             ]
             keep = [col for col in keep if col in display.columns]
+            if "pick_source" in display.columns:
+                # Display-only: 'market_model' is the legacy stored name for production edge-model picks.
+                display = display.assign(
+                    pick_source=display["pick_source"].replace({"market_model": "production_edge_model"})
+                )
             display = display[keep].rename(
                 columns={
                     "player": "Player",

@@ -9,11 +9,11 @@
 
 ## Dataset and Grain
 
-- Source: `data/nba_data.csv`, SHA-256 `66c936d20a87de4cb96e705cac0c7072db13ac3746f7e708f2cfcdae2c334a28`.
-- Source coverage: `86,154` appearance rows from 2023-10-24 through 2026-11-19.
-- Candidate table: `102,856` unique player/team/game rows across `534` dates and `809` players.
+- Source: `data/nba_data.csv`, SHA-256 `979d9138632289db1339d7b05704dc3900d7d6becabf603810bb80fbbc12ef03`.
+- Source coverage: `87,098` appearance rows from 2023-10-24 through 2026-11-25.
+- Candidate table: `104,043` unique player/team/game rows across `540` dates and `812` players.
 - Holdout: `2025-26`, `35,444` candidates from 2025-10-24 through 2026-05-18.
-- OOF feature table: `79,604` rows; chronology violations `0`.
+- OOF feature table: `80,791` rows; chronology violations `0`.
 
 ## Validation Results
 

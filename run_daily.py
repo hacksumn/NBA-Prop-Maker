@@ -260,8 +260,19 @@ def _summarise_live_pick_outputs():
             tier_counts = picks["publish_tier"].fillna("missing").astype(str).value_counts().to_dict()
             logger.info(f"  Publish tiers: {tier_counts}")
         if "pick_source" in picks.columns:
-            source_counts = picks["pick_source"].fillna("missing").astype(str).value_counts().to_dict()
+            # Display-only relabel. The stored value 'market_model' is the legacy name for the
+            # production edge model's picks and is matched by the live gates, so it is not renamed.
+            source_counts = (
+                picks["pick_source"].fillna("missing").astype(str)
+                .replace({"market_model": "production_edge_model"})
+                .value_counts().to_dict()
+            )
             logger.info(f"  Pick sources: {source_counts}")
+            if "production_edge_model" in source_counts:
+                logger.info(
+                    "    (stored as pick_source='market_model', the production edge model; "
+                    "the DEC-109 market-probability shadow model never publishes picks)"
+                )
 
         # Print a clean fixed-width summary (avoids mangled wide-DataFrame log output)
         logger.info("  ── Live card ─────────────────────────────────────────────────────")
@@ -1213,7 +1224,7 @@ def step1_9_grade_shadow_lanes(errors, history_name='shadow_lanes_history.csv'):
         import pandas as pd
         from artifact_retention import artifact_lock
 
-        if history_name not in {'shadow_lanes_history.csv', 'market_probability_history.csv'}:
+        if history_name not in {'shadow_lanes_history.csv', 'market_probability_history.csv', 'two_sided_history.csv'}:
             raise ValueError('Unsupported shadow history filename')
         path = OUTPUT_DIR / history_name
         if not path.exists():
@@ -1278,6 +1289,12 @@ def step1_9_grade_shadow_lanes(errors, history_name='shadow_lanes_history.csv'):
                 logger.info('  Market model prospective review minima: >=30 dates and >=300 binary rows; reached=%s; '
                             'no automatic promotion', binary.game_date.nunique() >= 30 and len(binary) >= 300)
         logger.info('  Shadow-lane grading: %s newly graded; live card unaffected [NOT BET]', len(graded))
+        if history_name == 'two_sided_history.csv':
+            from scripts.review_two_sided import review
+            report = review(hist, (OUTPUT_DIR/'two_sided_model.json').read_bytes())
+            _atomic_json(report, OUTPUT_DIR/'two_sided_release.json')
+            logger.info('  Two-sided prospective review: %s dates, %s qualifying outcomes, passed=%s; no automatic activation',
+                        report['prospective_dates'], report['qualified_binary'], report['passed'])
     except Exception as exc:
         _warn(f'Shadow-lane grading failed ({type(exc).__name__}: {exc}); picks are unaffected')
         logger.debug(exc, exc_info=True)
@@ -2765,7 +2782,7 @@ def step9_generate_picks(args, errors):
 
 # ── Main ───────────────────────────────────────────────────────────────────────
 
-def main() -> int:
+def _run_pipeline() -> int:
     _banner()
 
     parser = argparse.ArgumentParser(
@@ -2813,6 +2830,7 @@ def main() -> int:
             step1_8_grade_candidates(errors)
             step1_9_grade_shadow_lanes(errors)
             step1_9_grade_shadow_lanes(errors, history_name='market_probability_history.csv')
+            step1_9_grade_shadow_lanes(errors, history_name='two_sided_history.csv')
         else:
             logger.info("Skipping game logs (--lines-only mode)")
 
@@ -2853,6 +2871,18 @@ def main() -> int:
 
     logger.info("=" * 65)
     return 1 if errors else 0
+
+
+def main() -> int:
+    """Run at most one full/partial daily pipeline per workspace."""
+    from single_run import AlreadyRunningError, single_run_lock
+    try:
+        with single_run_lock(SCRIPT_DIR / 'logs' / 'run_daily.lock') as owner:
+            logger.info('Single-run lock acquired (PID %s)', owner['pid'])
+            return _run_pipeline()
+    except AlreadyRunningError as exc:
+        logger.error('%s', exc)
+        return 75  # Temporary failure; do not report a duplicate run as success.
 
 
 if __name__ == "__main__":

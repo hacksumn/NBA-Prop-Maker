@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "model_sha256": "3c338c031c1248a634284313af5f146d6f53ea162ed58725647950bbfec6af49",
+  "runtime_sha256": "0aafbe938e098c11831ee0aadc978f594ac1cb1ec48b3e116c6bac917a9e8c04",
+  "prospective_start": "2026-11-25",
+  "prospective_dates": 1,
+  "qualified_binary": 43,
+  "passed": false,
+  "log_loss_difference_95": [
+    0.004083888483728567,
+    0.004083888483728567
+  ],
+  "roi_95": [
+    -0.16345581395348838,
+    -0.16345581395348838
+  ],
+  "comparable_contracts": 530,
+  "log_loss_difference": 0.004083888483728567,
+  "roi": -0.16345581395348835,
+  "by_direction": {
+    "UNDER": {
+      "selected": 43,
+      "roi": -0.16345581395348835
+    }
+  },
+  "by_prop": {
+    "AST": {
+      "contracts": 78,
+      "log_loss_difference": 0.004431957235142016
+    },
+    "PA": {
+      "contracts": 81,
+      "log_loss_difference": 0.00546407854436382
+    },
+    "PR": {
+      "contracts": 95,
+      "log_loss_difference": 0.004085805075743372
+    },
+    "PRA": {
+      "contracts": 83,
+      "log_loss_difference": 0.004979212153661453
+    },
+    "PTS": {
+      "contracts": 104,
+      "log_loss_difference": 0.0014922654525271516
+    },
+    "TRB": {
+      "contracts": 89,
+      "log_loss_difference": 0.004714114291339878
+    }
+  }
+}

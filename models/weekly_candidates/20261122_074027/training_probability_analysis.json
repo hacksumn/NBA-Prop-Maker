@@ -1,0 +1,162 @@
+{
+  "pts": {
+    "kind": "quantile_probability_sidecar",
+    "n_oof_rows": 65268,
+    "n_real_line_rows": 8693,
+    "pinball_loss": {
+      "q10": 1.0416231955051884,
+      "q25": 1.6812515407033375,
+      "q50": 2.297452373548682,
+      "q75": 1.975483065526121,
+      "q90": 1.172058004686786
+    },
+    "raw_probability_metrics": {
+      "n_records": 8693,
+      "positive_rate": 0.48107672840216265,
+      "brier": 0.2621450695441183,
+      "log_loss": 0.7250330671360833,
+      "ece": 0.08860189347644257
+    }
+  },
+  "trb": {
+    "kind": "quantile_probability_sidecar",
+    "n_oof_rows": 65268,
+    "n_real_line_rows": 8162,
+    "pinball_loss": {
+      "q10": 0.39942668499413964,
+      "q25": 0.6841772490485764,
+      "q50": 0.947030684924264,
+      "q75": 0.8294806633534739,
+      "q90": 0.49841880362367935
+    },
+    "raw_probability_metrics": {
+      "n_records": 8162,
+      "positive_rate": 0.4669198725802499,
+      "brier": 0.2532515244735784,
+      "log_loss": 0.7124330494838975,
+      "ece": 0.0593611557193877
+    }
+  },
+  "ast": {
+    "kind": "quantile_probability_sidecar",
+    "n_oof_rows": 65268,
+    "n_real_line_rows": 6906,
+    "pinball_loss": {
+      "q10": 0.24909913822322882,
+      "q25": 0.46129956001618955,
+      "q50": 0.6639742376645902,
+      "q75": 0.590640348448138,
+      "q90": 0.3590027406003137
+    },
+    "raw_probability_metrics": {
+      "n_records": 6906,
+      "positive_rate": 0.4368664929047205,
+      "brier": 0.24778520665155768,
+      "log_loss": 0.6963068602829241,
+      "ece": 0.048604822772473466
+    }
+  },
+  "pra": {
+    "kind": "quantile_probability_sidecar",
+    "n_oof_rows": 65268,
+    "n_real_line_rows": 8177,
+    "pinball_loss": {
+      "q10": 1.1833121244911824,
+      "q25": 2.28311922935789,
+      "q50": 3.0562224722946674,
+      "q75": 2.5951476562260183,
+      "q90": 1.521071692405682
+    },
+    "raw_probability_metrics": {
+      "n_records": 8177,
+      "positive_rate": 0.4768252415311239,
+      "brier": 0.2709292984619293,
+      "log_loss": 0.7681895998914748,
+      "ece": 0.11596915955529487
+    }
+  },
+  "pr": {
+    "kind": "quantile_probability_sidecar",
+    "n_oof_rows": 65268,
+    "n_real_line_rows": 8076,
+    "pinball_loss": {
+      "q10": 1.0555951963701566,
+      "q25": 2.057792731478172,
+      "q50": 2.7733485653713394,
+      "q75": 2.369495206488371,
+      "q90": 1.3975732647643064
+    },
+    "raw_probability_metrics": {
+      "n_records": 8076,
+      "positive_rate": 0.4810549777117385,
+      "brier": 0.2646467550821929,
+      "log_loss": 0.7372739799906741,
+      "ece": 0.09060534561757844
+    }
+  },
+  "pa": {
+    "kind": "quantile_probability_sidecar",
+    "n_oof_rows": 65268,
+    "n_real_line_rows": 7041,
+    "pinball_loss": {
+      "q10": 0.9555280940475718,
+      "q25": 1.8697468469853722,
+      "q50": 2.5317892037059657,
+      "q75": 2.1622510404189645,
+      "q90": 1.2740086980129752
+    },
+    "raw_probability_metrics": {
+      "n_records": 7041,
+      "positive_rate": 0.47862519528476066,
+      "brier": 0.2639776808572039,
+      "log_loss": 0.7388669776442359,
+      "ece": 0.0902878768106931
+    }
+  },
+  "stl": {
+    "kind": "ordinal_tail_probability_sidecar",
+    "n_oof_rows": 65268,
+    "n_real_line_rows": 4045,
+    "thresholds": [
+      1,
+      2,
+      3
+    ],
+    "raw_probability_metrics": {
+      "n_records": 4045,
+      "positive_rate": 0.2993819530284302,
+      "brier": 0.19297478781245886,
+      "log_loss": 0.5700228829637365,
+      "ece": 0.011230902019220468
+    }
+  },
+  "blk": {
+    "kind": "ordinal_tail_probability_sidecar",
+    "n_oof_rows": 65268,
+    "n_real_line_rows": 5242,
+    "thresholds": [
+      1,
+      2,
+      3
+    ],
+    "raw_probability_metrics": {
+      "n_records": 5242,
+      "positive_rate": 0.3071346814193056,
+      "brier": 0.19615823664742887,
+      "log_loss": 0.5768983955623811,
+      "ece": 0.012519783162018327
+    }
+  },
+  "tov": {
+    "kind": "poisson_probability_sidecar",
+    "n_oof_rows": 65268,
+    "n_real_line_rows": 2456,
+    "raw_probability_metrics": {
+      "n_records": 2456,
+      "positive_rate": 0.4767915309446254,
+      "brier": 0.24510185031333667,
+      "log_loss": 0.6848897073864721,
+      "ece": 0.03754361324110533
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "live_run": {
+    "run_id": "e7f25416d9d24726bc5ec06af2ef84ff",
+    "slate_date": "2026-11-24",
+    "policy": {
+      "pts": {
+        "allowed": false,
+        "allow_over": false,
+        "allow_under": false
+      },
+      "trb": {
+        "allowed": false,
+        "allow_over": false,
+        "allow_under": false
+      },
+      "ast": {
+        "allowed": true,
+        "allow_over": false,
+        "allow_under": true
+      },
+      "pra": {
+        "allowed": false,
+        "allow_over": false,
+        "allow_under": false
+      },
+      "pr": {
+        "allowed": false,
+        "allow_over": false,
+        "allow_under": false
+      },
+      "pa": {
+        "allowed": false,
+        "allow_over": false,
+        "allow_under": false
+      },
+      "stl": {
+        "allowed": true,
+        "allow_over": false,
+        "allow_under": true
+      },
+      "blk": {
+        "allowed": true,
+        "allow_over": false,
+        "allow_under": true
+      },
+      "tov": {
+        "allowed": false,
+        "allow_over": false,
+        "allow_under": false
+      }
+    },
+    "generation_rejection_reasons": {
+      "missing line or prediction": 393,
+      "prop disabled by policy or configuration": 162,
+      "OVER direction disabled": 14,
+      "residual edge too small or disagrees": 8,
+      "direction probability below minimum": 1
+    },
+    "candidates_by_direction": {
+      "UNDER": 9
+    },
+    "published_by_direction": {
+      "UNDER": 5
+    }
+  },
+  "both_sides_same_ev_floor": 0.01,
+  "models": {
+    "production_cal": {
+      "comparable_rows": 8467,
+      "mean_over_probability": 0.47317835124601393,
+      "actual_over_rate": 0.46746191094838785,
+      "OVER": {
+        "picks": 334,
+        "profit_units": -18.43013459246791,
+        "roi": -0.055180043690023675,
+        "hit_rate": 0.4281437125748503
+      },
+      "UNDER": {
+        "picks": 1992,
+        "profit_units": -40.75802226562429,
+        "roi": -0.02046085455101621,
+        "hit_rate": 0.501004016064257
+      }
+    },
+    "v1_frozen": {
+      "comparable_rows": 9857,
+      "mean_over_probability": 0.48660007014524803,
+      "actual_over_rate": 0.47316627777214165,
+      "OVER": {
+        "picks": 0,
+        "profit_units": 0.0,
+        "roi": null,
+        "hit_rate": null
+      },
+      "UNDER": {
+        "picks": 0,
+        "profit_units": 0.0,
+        "roi": null,
+        "hit_rate": null
+      }
+    },
+    "v2_raw": {
+      "comparable_rows": 9857,
+      "mean_over_probability": 0.4771477120575036,
+      "actual_over_rate": 0.47316627777214165,
+      "OVER": {
+        "picks": 72,
+        "profit_units": -15.554845089302113,
+        "roi": -0.216039515129196,
+        "hit_rate": 0.4027777777777778
+      },
+      "UNDER": {
+        "picks": 2136,
+        "profit_units": -152.06333389872134,
+        "roi": -0.07119069939078715,
+        "hit_rate": 0.4943820224719101
+      }
+    },
+    "anchored_over": {
+      "comparable_rows": 9857,
+      "mean_over_probability": 0.47724296091850626,
+      "actual_over_rate": 0.47316627777214165,
+      "OVER": {
+        "picks": 62,
+        "profit_units": -13.24576356195433,
+        "roi": -0.21364134777345695,
+        "hit_rate": 0.4032258064516129
+      },
+      "UNDER": {
+        "picks": 2098,
+        "profit_units": -156.25535757496107,
+        "roi": -0.07447824479264112,
+        "hit_rate": 0.4918970448045758
+      }
+    },
+    "nv_over": {
+      "comparable_rows": 9857,
+      "mean_over_probability": 0.4947974746328577,
+      "actual_over_rate": 0.47316627777214165,
+      "OVER": {
+        "picks": 0,
+        "profit_units": 0.0,
+        "roi": null,
+        "hit_rate": null
+      },
+      "UNDER": {
+        "picks": 0,
+        "profit_units": 0.0,
+        "roi": null,
+        "hit_rate": null
+      }
+    }
+  },
+  "source_sha256": {
+    "output\\model_improvement_20261124\\forward_predictions.csv": "5d927a369679acefa12b26325e3fc49744e90e89a59e8b2a783e7f0dabbb6e6c",
+    "output\\gate_runs\\2026-11-24_e7f25416d9d24726bc5ec06af2ef84ff.json": "c9ec72957efd5c58bc2c618de7887413e6f2d5c4e0aec2dc86d1c7a11df22728"
+  },
+  "limitations": [
+    "Retrospective offer economics; not a production selection replay.",
+    "Per-model valid rows differ; compare models on common rows before ranking them.",
+    "Do not infer that equal direction counts imply accuracy or profit.",
+    "No thresholds fitted to November outcomes; no live policy changed."
+  ]
+}

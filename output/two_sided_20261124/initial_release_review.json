@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "model_sha256": "3c338c031c1248a634284313af5f146d6f53ea162ed58725647950bbfec6af49",
+  "runtime_sha256": "211a85515f7d777023a65c25c81e32c9e1f8a8763c3c9fa6c281836de5c7e0af",
+  "prospective_start": "2026-11-25",
+  "prospective_dates": 0,
+  "qualified_binary": 0,
+  "passed": false,
+  "log_loss_difference_95": [
+    null,
+    null
+  ],
+  "roi_95": [
+    null,
+    null
+  ]
+}

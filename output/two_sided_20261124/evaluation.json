@@ -1,0 +1,160 @@
+{
+  "specification": {
+    "train_end": "2026-04-19",
+    "tune_end": "2026-05-04",
+    "calibration_end": "2026-05-31",
+    "forward_start": "2026-10-21",
+    "penalties": [
+      0.02,
+      0.2,
+      2.0
+    ],
+    "features": [
+      "line",
+      "mean5_gap",
+      "mean10_gap",
+      "mean20_gap",
+      "median_gap",
+      "q20_gap",
+      "q80_gap",
+      "std10",
+      "std20",
+      "empirical_over",
+      "minutes5",
+      "minutes10",
+      "minutes20",
+      "minutes_std10",
+      "minutes_change",
+      "per_minute5",
+      "per_minute20",
+      "rest_days",
+      "prior_appearances"
+    ],
+    "selection": "prior-season tuning log loss; market, v1, shared linear; no November tuning",
+    "selector": {
+      "min_ev": 0.01,
+      "favorite_cap": -200,
+      "max_positive_gap_both_sides": 0.1
+    },
+    "prospective_start": "2026-11-25"
+  },
+  "tuning_log_loss": {
+    "market": 0.689174069304848,
+    "v1": 0.6892422122060147,
+    "0.02": 0.6888678777890395,
+    "0.2": 0.6893165886681378,
+    "2.0": 0.6893012368182962
+  },
+  "chosen": "0.02",
+  "forward": {
+    "rows": 9857,
+    "dates": 22,
+    "market_log_loss": 0.6881774597707541,
+    "model_log_loss": 0.6882903073642322,
+    "difference": 0.00011284759347836016,
+    "date_cluster_difference_95": [
+      -0.0015963790238359798,
+      0.001762620110804494
+    ],
+    "market_brier": 0.24753826369852822,
+    "model_brier": 0.2475881366779903,
+    "market_calibration_bias": 0.021631196860716153,
+    "model_calibration_bias": 0.00289877563022688,
+    "mean_probability_change": 0.020726127042076097,
+    "under_ev_001": {
+      "picks": 856,
+      "profit_units": -38.684324799618864,
+      "roi": -0.04519196822385381,
+      "hit_rate": 0.49649532710280375
+    }
+  },
+  "same_incumbent_rows": {
+    "rows": 8467,
+    "dates": 20,
+    "market_log_loss": 0.6877793488302648,
+    "model_log_loss": 0.687711835962977,
+    "difference": -6.751286728792006e-05,
+    "date_cluster_difference_95": [
+      -0.002024595418277128,
+      0.001787032465510014
+    ],
+    "market_brier": 0.24734296665994795,
+    "model_brier": 0.24730441149249255,
+    "market_calibration_bias": 0.027283463638841626,
+    "model_calibration_bias": 0.007979404933533165,
+    "mean_probability_change": 0.021342770819915525,
+    "under_ev_001": {
+      "picks": 755,
+      "profit_units": -12.86516461071369,
+      "roi": -0.0170399531267731,
+      "hit_rate": 0.5099337748344371
+    }
+  },
+  "incumbent": {
+    "rows": 8467,
+    "dates": 20,
+    "market_log_loss": 0.6877793488302648,
+    "model_log_loss": 0.6903094748099166,
+    "difference": 0.002530125979651751,
+    "date_cluster_difference_95": [
+      -0.000227436400379309,
+      0.0050786343722422364
+    ],
+    "market_brier": 0.24734296665994795,
+    "model_brier": 0.24857051363292784,
+    "market_calibration_bias": 0.027283463638841626,
+    "model_calibration_bias": 0.005716440297626069,
+    "mean_probability_change": 0.03308925818343319,
+    "under_ev_001": {
+      "picks": 1992,
+      "profit_units": -40.75802226562429,
+      "roi": -0.02046085455101621,
+      "hit_rate": 0.501004016064257
+    }
+  },
+  "both_sides": {
+    "comparable_rows": 9857,
+    "mean_over_probability": 0.47606505340236854,
+    "actual_over_rate": 0.47316627777214165,
+    "OVER": {
+      "picks": 5,
+      "profit_units": -0.199607843137255,
+      "roi": -0.039921568627451,
+      "hit_rate": 0.4
+    },
+    "UNDER": {
+      "picks": 856,
+      "profit_units": -38.684324799618864,
+      "roi": -0.04519196822385381,
+      "hit_rate": 0.49649532710280375
+    }
+  },
+  "replay": {
+    "selected": 858,
+    "profit_units": -38.728377087200556,
+    "roi": -0.045137968633100885,
+    "directions": {
+      "UNDER": 853,
+      "OVER": 5
+    },
+    "rejections": {
+      "EV below +1%": 18656,
+      "": 858,
+      "EV below +1%; price beyond -200": 197,
+      "price beyond -200": 3
+    }
+  },
+  "source_sha256": "16a71046bb16d32148444e75ca1f7e4e8793dd21bdbcd00a3088ca0b760693a1",
+  "features_path": "output\\model_improvement_20261124\\features.csv",
+  "code_sha256": {
+    "C:\\Users\\jakep\\Downloads\\Fresh_Start_NBA\\market_probability_v3.py": "22085fa305511d3d395768c620b2d1838a2326623c13c1934c9b02ec885325b3",
+    "C:\\Users\\jakep\\Downloads\\Fresh_Start_NBA\\two_sided.py": "c0c047e7956977f1a6dba788cb24ea64a88d7f1866ad5ae2aec632b47ba255d3",
+    "C:\\Users\\jakep\\Downloads\\Fresh_Start_NBA\\scripts\\train_two_sided.py": "e609939073b440a58213f5657bffff471b93ee35149077a5f69e5924b2781338"
+  },
+  "promotion_eligible": false,
+  "limitations": [
+    "November has already been inspected; this is retrospective.",
+    "Historical availability context is unavailable: replay omits availability checks; live research applies them.",
+    "No automatic promotion; prospective evaluation must use the frozen exact artifact."
+  ]
+}

@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import io
 import re
+from datetime import datetime
 from typing import Dict, List, Optional
 
 import requests
+from team_codes import canonical_team_code, NBA_TEAM_TRICODES
 
 
 _OFFICIAL_NBA_TEAM_TO_ABBR = {
@@ -133,19 +135,53 @@ def _parse_official_report_name(tokens: List[str]) -> Optional[str]:
     return None
 
 
+def normalize_injury_teams(source: dict) -> dict:
+    """Normalize cached/source keys without dropping aliases or official precedence."""
+    result = {}
+    for team, data in source.items():
+        code = canonical_team_code(team)
+        if code not in NBA_TEAM_TRICODES:
+            print(f'  Injury feed: skipped unknown team code {team!r}')
+            continue
+        entry = _ensure_injury_entry(result, code)
+        entry['not_yet_submitted'] |= bool(data.get('not_yet_submitted'))
+        for field in ['report_label', 'report_url']:
+            if data.get(field):
+                entry[field] = data[field]
+        # Support both full feed dictionaries and older bucket-only snapshots.
+        for bucket in _INJURY_BUCKET_ORDER:
+            for player in data.get(bucket, []):
+                detail = data.get('status_map', {}).get(player, {})
+                current = entry['status_map'].get(player)
+                _set_injury_status(entry, player, detail.get('bucket', bucket),
+                                   status=detail.get('status', ''), comment=detail.get('comment', ''),
+                                   source=detail.get('source', ''),
+                                   overwrite=current is None or detail.get('source') == 'nba_official')
+    return result
+
+
+def _official_report_page_url(as_of=None) -> str:
+    """Use the active season, rather than silently scraping last year's report."""
+    stamp = as_of or datetime.now().astimezone()
+    year = stamp.year if stamp.month >= 10 else stamp.year - 1
+    return f'https://official.nba.com/nba-injury-report-{year}-{str(year + 1)[-2:]}-season/'
+
+
 def fetch_official_nba_injury_data() -> dict:
     """Fetch the latest official NBA injury report PDF for current-day statuses."""
     try:
         from bs4 import BeautifulSoup
         from pypdf import PdfReader
-    except Exception:
+    except Exception as exc:
+        print(f'  Official NBA injury report unavailable: parser dependency missing/failed ({type(exc).__name__}: {exc}); ESPN fallback remains available')
         return {}
 
-    page_url = "https://official.nba.com/nba-injury-report-2025-26-season/"
+    page_url = _official_report_page_url()
     headers = {'User-Agent': 'Mozilla/5.0'}
     try:
         page = requests.get(page_url, headers=headers, timeout=45)
         if page.status_code != 200:
+            print(f'  Official NBA injury report unavailable: HTTP {page.status_code} for {page_url}')
             return {}
         soup = BeautifulSoup(page.text, 'html.parser')
         report_links = []
@@ -155,16 +191,19 @@ def fetch_official_nba_injury_data() -> dict:
             if 'ak-static.cms.nba.com' in href and 'report' in text.lower():
                 report_links.append((text, href))
         if not report_links:
+            print(f'  Official NBA injury report empty: no report PDF links found at {page_url}')
             return {}
 
         report_label, report_url = report_links[-1]
         pdf_resp = requests.get(report_url, headers=headers, timeout=45)
         if pdf_resp.status_code != 200 or not pdf_resp.content:
+            print(f'  Official NBA injury report unavailable: PDF HTTP {pdf_resp.status_code}, {len(pdf_resp.content)} bytes')
             return {}
 
         reader = PdfReader(io.BytesIO(pdf_resp.content))
         flat_text = re.sub(r'\s+', ' ', ' '.join(page.extract_text() or '' for page in reader.pages)).strip()
         if not flat_text:
+            print('  Official NBA injury report empty: PDF has no extractable text')
             return {}
 
         team_names = sorted(_OFFICIAL_NBA_TEAM_TO_ABBR, key=len, reverse=True)
@@ -212,10 +251,13 @@ def fetch_official_nba_injury_data() -> dict:
             elif pending_segment and not entry.get('status_map'):
                 entry['not_yet_submitted'] = True
 
-        return {
+        parsed = {
             team: entry for team, entry in injuries.items()
             if entry.get('not_yet_submitted') or entry.get('status_map')
         }
+        if not parsed:
+            print(f'  Official NBA injury report empty: text parsed but no team statuses matched ({report_url})')
+        return parsed
     except Exception as exc:
         print(f"  Official NBA injury report unavailable: {exc}")
         return {}
@@ -238,7 +280,11 @@ def _fetch_espn_injury_data() -> dict:
                     team.get('abbreviation', '') or
                     ''
                 )
+                abbr = canonical_team_code(abbr)
                 if not abbr or not name:
+                    continue
+                if abbr not in NBA_TEAM_TRICODES:
+                    print(f'  ESPN injury feed: skipped unknown team code {abbr!r}')
                     continue
                 bucket = _classify_injury_bucket(item)
                 if bucket is None:
@@ -263,8 +309,8 @@ def _fetch_espn_injury_data() -> dict:
 
 def fetch_injury_data() -> dict:
     """Fetch combined injury/status data, preferring the official NBA report over ESPN."""
-    official = fetch_official_nba_injury_data()
-    espn = _fetch_espn_injury_data()
+    official = normalize_injury_teams(fetch_official_nba_injury_data())
+    espn = normalize_injury_teams(_fetch_espn_injury_data())
 
     injuries = {}
     for source_data in [official, espn]:

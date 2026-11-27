@@ -30,3 +30,17 @@ Before any decision, inspect date coverage and within-date/player correlation, c
 ## Verification
 
 `tests/test_shadow_lanes.py` verifies exact meta boundaries and fraction units, forced UNDER direction, paired pre-tip quotes on the correct slate, immutable first capture across line/price/meta changes, input/config preservation, separate-file writes, nonfatal failures and daily grading (PRA sums, PTS, American-price payout, push, DNP, missing-date pending and idempotency). Live card and slip files are checked unchanged by the grader. The focused suite passed 50 tests and 24 subtests. Broader regression: 385 tests and 89 subtests passed with the previously failing dashboard-upload harness file explicitly excluded.
+
+
+## DEC-119 price lanes (added 2026-11-26)
+
+| Lane identifier | Offer observed | Rule |
+|---|---|---|
+| `pra_under_ev01_gap10` | FanDuel half-point main-line PRA UNDER | production `p_under = 1 - pra_p_over_cal`; `p_under * decimal_odds - 1 >= 0.01` and `p_under - no_vig_under <= 0.10` |
+| `pr_under_ev01_gap10` | FanDuel half-point main-line PR UNDER | same rule on `pr_p_over_cal` |
+
+Origin: the 2026-11-26 read-only per-prop review (`output/per_prop_forward_audit_20261126/`) found PRA UNDER +13.2% (date interval +0.9% to +27.8%, 168 picks) and PR UNDER +13.7% (interval crossing zero) under exactly this rule, retrospectively, among 18 prop/side checks. Adding Nov 24-25 already moved PRA to +8.5% with an interval crossing zero. These are hypotheses, not edges. Thresholds are the live EV floor and DEC-105 cap and are frozen; never tune them on accumulating outcomes.
+
+Collection uses the same logger, timing/price eligibility and first-offer immutability as the DEC-108 lanes, in the same `shadow_lanes_history.csv` with `lane_version='DEC-119'`. Because a PRA offer can belong to both the meta lane and the price lane, the file's append key is now `(game_date, player, prop, direction, shadow_lane)`; each DEC-108 lane maps to a single prop, so their deduplication is unchanged and existing rows are untouched. An offer that fails the price rule is simply not recorded (not counted as skipped). Rows never enter cards, picks_history, betslips or training; Step 1.9 grades them like the other lanes.
+
+Review: >= 30 new settled dates and >= 300 binary outcomes per lane, with date-clustered 95% intervals on ROI at recorded prices, comparison against always-UNDER and the market, and the two lanes treated as correlated (same players/nights). No automatic promotion; going live requires Jake's explicit decision and must be reconciled with DEC-118 research mode.

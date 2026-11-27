@@ -66,6 +66,9 @@ class PipelineWritersTests(unittest.TestCase):
         self.out = Path(self._tmp.name)
         self._patches = [
             patch.dict(nba_props.CONFIG, {"output_dir": self.out, "output_archive_dir": self.out / "archive"}),
+            # These tests exercise historical writer behavior after publication
+            # authorization; research-mode suppression has separate coverage.
+            patch('two_sided.operating_status', return_value={'mode':'live'}),
             patch("builtins.print"),
         ]
         for p in self._patches:

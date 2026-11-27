@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "confirmed_date": "2026-11-22",
+  "strategy": "every_qualifying_single_plus_one_all_picks_parlay",
+  "unit_dollars": 100,
+  "single_stake_dollars": 100,
+  "all_picks_parlay_min_dollars": 60,
+  "all_picks_parlay_max_dollars": 100,
+  "daily_stake_cap_dollars": null,
+  "actual_bets_recorded": false,
+  "notes": "User explicitly declined a daily total cap. This records a staking preference, not proof that any suggested ticket was placed. The all-picks parlay needs its actual sportsbook quote; do not assume it equals the legacy suggested slip labels."
+}

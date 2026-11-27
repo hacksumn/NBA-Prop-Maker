@@ -101,6 +101,67 @@ class ShadowLoggerTests(unittest.TestCase):
         self.assertFalse(policy['pra']['allow_under'])
 
 
+class EvLaneTests(unittest.TestCase):
+    """DEC-119 frozen PRA/PR UNDER price lanes share the shadow logger and file."""
+    setUp = ShadowLoggerTests.setUp
+    tearDown = ShadowLoggerTests.tearDown
+    log = ShadowLoggerTests.log
+
+    @staticmethod
+    def ev_pred(name, prop, p_over, line=20.5, meta=.2):
+        return {'player': name, 'team': 'BOS', f'{prop}_meta_prob': meta, f'{prop}_line': line,
+                f'{prop}_pred': 19, f'{prop}_p_over_cal': p_over}
+
+    def test_fixed_ev_and_gap_boundaries(self):
+        # At -110/-110 the no-vig UNDER chance is 0.50 and decimal odds 1.9091.
+        # EV >= 1% needs p_under >= 0.52905; the gap cap allows p_under <= 0.60.
+        props = {'pra': 'player_points_rebounds_assists', 'pr': 'player_points_rebounds'}
+        cases = [('low', .48), ('just_below', .4711), ('edge', .4709), ('mid', .45),
+                 ('cap', .40), ('over_cap', .3999)]
+        predictions, lines, expected = [], [], []
+        for prop, market_prop in props.items():
+            for tag, p_over in cases:
+                name = f'{prop}_{tag}'
+                predictions.append(self.ev_pred(name, prop, p_over))
+                lines.append(market(name, market_prop))
+                if tag in ('edge', 'mid', 'cap'):
+                    expected.append(name)
+        out = self.log(predictions, lines)
+        ev = out[out.lane_version.eq('DEC-119')]
+        self.assertCountEqual(ev.player.tolist(), expected)
+        self.assertEqual(set(ev.shadow_lane), {'pra_under_ev01_gap10', 'pr_under_ev01_gap10'})
+        self.assertTrue(ev.direction.eq('UNDER').all())
+        self.assertFalse(ev.published.any())
+
+    def test_whole_number_lines_and_other_props_are_ignored(self):
+        out = self.log([self.ev_pred('whole', 'pra', .45, line=20.0),
+                        self.ev_pred('pa', 'pa', .45)],
+                       [market('whole', 'player_points_rebounds_assists', line=20.0),
+                        market('pa', 'player_points_assists')])
+        self.assertTrue(out.empty or not out.lane_version.eq('DEC-119').any())
+
+    def test_meta_and_ev_lanes_both_record_the_same_offer_once(self):
+        offer = self.ev_pred('both', 'pra', .45, meta=.8)
+        self.log([offer], [market('both', 'player_points_rebounds_assists')])
+        self.log([offer], [market('both', 'player_points_rebounds_assists', under_price=120)])
+        hist = pd.read_csv(self.out/'shadow_lanes_history.csv')
+        self.assertCountEqual(hist.shadow_lane.tolist(), ['pra_under_meta_gt_070', 'pra_under_ev01_gap10'])
+        self.assertTrue(hist.side_price.eq(-110).all())  # first capture kept
+
+    def test_appends_to_an_existing_dec108_file_without_touching_rows(self):
+        self.log([prediction('old', 'pts', .6)], [market('old')])
+        path = self.out/'shadow_lanes_history.csv'
+        before = path.read_text()
+        self.log([self.ev_pred('new', 'pr', .45)], [market('new', 'player_points_rebounds')])
+        after = path.read_text()
+        self.assertTrue(after.startswith(before.splitlines()[0].split(',')[0]))
+        old = pd.read_csv(path, dtype=str, keep_default_na=False)
+        self.assertEqual(len(old), 2)
+        self.assertEqual(old.iloc[0].to_dict(),
+                         {**pd.read_csv(io.StringIO(before), dtype=str, keep_default_na=False).iloc[0].to_dict(),
+                          **{c: '' for c in old.columns if c not in before.splitlines()[0].split(',')}})
+
+
 class ShadowGradingTests(unittest.TestCase):
     def test_daily_grades_combos_payouts_and_missing_dates_without_touching_live_files(self):
         with TemporaryDirectory() as tmp:

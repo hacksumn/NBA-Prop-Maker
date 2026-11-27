@@ -1,0 +1,104 @@
+{
+  "reviewed_utc": "2026-11-24T00:23:58.962330+00:00",
+  "slate_date": "2026-11-22",
+  "record": {
+    "wins": 2,
+    "losses": 5,
+    "AST_wins": 0,
+    "AST_losses": 5,
+    "BLK_wins": 2,
+    "BLK_losses": 0
+  },
+  "verified_external_box_scores": [
+    {
+      "player": "Cade Cunningham",
+      "actual": 15.0,
+      "prop": "AST",
+      "line": 8.5,
+      "result": "LOSS",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910029"
+    },
+    {
+      "player": "Bam Adebayo",
+      "actual": 12.0,
+      "prop": "AST",
+      "line": 3.5,
+      "result": "LOSS",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910030"
+    },
+    {
+      "player": "Anthony Davis",
+      "actual": 1.0,
+      "prop": "BLK",
+      "line": 1.5,
+      "result": "WIN",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910031"
+    },
+    {
+      "player": "Alex Sarr",
+      "actual": 1.0,
+      "prop": "BLK",
+      "line": 1.5,
+      "result": "WIN",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910031"
+    },
+    {
+      "player": "Jamal Murray",
+      "actual": 7.0,
+      "prop": "AST",
+      "line": 6.5,
+      "result": "LOSS",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910032"
+    },
+    {
+      "player": "Naji Marshall",
+      "actual": 4.0,
+      "prop": "AST",
+      "line": 3.5,
+      "result": "LOSS",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910033"
+    },
+    {
+      "player": "Jalen Brunson",
+      "actual": 7.0,
+      "prop": "AST",
+      "line": 6.5,
+      "result": "LOSS",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910034"
+    }
+  ],
+  "singles_profit_units": -4.0,
+  "singles_profit_at_100_each": -400.0,
+  "total_profit_if_60_to_100_parlay_also_staked": [
+    -500,
+    -460
+  ],
+  "stake_caveat": "Counterfactual at recorded odds and stated stakes; actual tickets not available.",
+  "all_seven_below_10pp_cutoff": true,
+  "all_seven_shadow_EV_negative": true,
+  "shadow_model_never_published": true,
+  "both_pre_fix_runs_same_model_hashes": true,
+  "injury_replay_card_additions": [],
+  "injury_replay_card_removals": [],
+  "priced_season": {
+    "rows": 154,
+    "profit_units": 4.069151284159815,
+    "roi": 0.026423060286752047,
+    "date_cluster_roi_95": [
+      -0.08864266288817106,
+      0.14309631376555754
+    ],
+    "bootstrap_draws": 20000,
+    "seed": 20261123
+  },
+  "independence_assumption_only": {
+    "live_model_expected_wins": 4.414999999999999,
+    "probability_at_most_two_wins": 0.06864462292503141,
+    "caveat": "Not a validated portfolio forecast; same-event block props are correlated and live probabilities are unproven."
+  },
+  "source_sha256": {
+    "output\\picks_history.csv": "5e70603ca13a4e206f151d8cb10a1bff1ccad2d01d481c9cdeb438a0569f5d1f",
+    "output\\market_probability_history.csv": "c596a5bad88fac8fb4d7a071bf4d00849842027e1fba50c29a66bc435daa7053"
+  },
+  "policy_or_data_changes": false
+}

@@ -44,6 +44,7 @@ from probability_utils import (
     quantile_tags,
 )
 from injury_feed import fetch_injury_data
+from team_codes import ESPN_TEAM_ABBR_ALIASES, NBA_TEAM_TRICODES
 from gate_decisions import start_run, save_run, record_generation_rejection
 
 # =============================================================================
@@ -2467,15 +2468,6 @@ def fetch_nba_data(seasons: List[str] = None, local_file: str = None) -> pd.Data
 
 
 ESPN_NBA_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
-ESPN_TEAM_ABBR_ALIASES = {
-    "GS": "GSW", "NO": "NOP", "NY": "NYK", "SA": "SAS", "UTAH": "UTA",
-    "WSH": "WAS",
-}
-NBA_TEAM_TRICODES = frozenset({
-    "ATL", "BKN", "BOS", "CHA", "CHI", "CLE", "DAL", "DEN", "DET", "GSW",
-    "HOU", "IND", "LAC", "LAL", "MEM", "MIA", "MIL", "MIN", "NOP", "NYK",
-    "OKC", "ORL", "PHI", "PHX", "POR", "SAC", "SAS", "TOR", "UTA", "WAS",
-})
 
 
 def _fetch_espn_games(slate_date: object) -> pd.DataFrame:
@@ -10783,8 +10775,21 @@ SHADOW_LANE_RULES = {
     'PRA': ('pra_under_meta_gt_070', 0.70, 1.0, False),
     'PTS': ('pts_under_meta_050_070', 0.50, 0.70, True),
 }
+# DEC-119 frozen price lanes: production calibrated UNDER probability on a half-point
+# FanDuel main line, EV >= +1% at the recorded price and model minus no-vig <= 10pp.
+# Thresholds were fixed on 2026-11-26 from a retrospective audit; never tune them.
+EV_LANE_RULES = {
+    'PRA': 'pra_under_ev01_gap10',
+    'PR': 'pr_under_ev01_gap10',
+}
+EV_LANE_MIN_EV = 0.01
+EV_LANE_MAX_GAP = 0.10
 # One first eligible offer per player/prop/slate; reruns cannot change its line.
 SHADOW_LANE_KEY = ['game_date', 'player', 'prop', 'direction']
+# Lanes share one file, so the lane id is part of its key (the PRA meta and PRA EV
+# lanes can both observe the same offer). Each DEC-108 lane maps to one prop, so
+# their deduplication is unchanged.
+SHADOW_LANE_FILE_KEY = SHADOW_LANE_KEY + ['shadow_lane']
 
 
 def _log_shadow_lanes(pred_df: pd.DataFrame, market_lines: Optional[pd.DataFrame],
@@ -10825,8 +10830,29 @@ def _log_shadow_lanes(pred_df: pd.DataFrame, market_lines: Optional[pd.DataFrame
                     'logged_at': now.isoformat(),
                     'result': '', 'actual': '', 'profit_units': '', 'graded_at': '',
                 })
+        # DEC-119 candidates: every half-point offer; price criteria are applied after pricing.
+        for prop, lane in EV_LANE_RULES.items():
+            stat = prop.lower()
+            for _, row in pred_df.iterrows():
+                line = pd.to_numeric(row.get(f'{stat}_line'), errors='coerce')
+                p_over = pd.to_numeric(row.get(f'{stat}_p_over_cal'), errors='coerce')
+                if not (np.isfinite(line) and (line * 2) % 2 == 1
+                        and np.isfinite(p_over) and 0 <= p_over <= 1):
+                    continue
+                rows.append({
+                    'game_date': slate, 'player': row['player'], 'team': row.get('team', ''),
+                    'opponent': row.get('opp', ''), 'prop': prop, 'direction': 'UNDER',
+                    'line': float(line), 'prediction': row.get(f'{stat}_pred'),
+                    'meta_prob': pd.to_numeric(row.get(f'{stat}_meta_prob'), errors='coerce'),
+                    'shadow_lane': lane, 'lane_version': 'DEC-119', 'run_id': run_id,
+                    'dir_prob': 100 * (1 - p_over), 'p_over_cal': float(p_over),
+                    'prob_source': 'calibrated_p_over', 'line_source': 'fanduel',
+                    'tracking_only': True, 'published': False,
+                    'logged_at': now.isoformat(),
+                    'result': '', 'actual': '', 'profit_units': '', 'graded_at': '',
+                })
         if not rows:
-            print('  Shadow lanes: 0 qualifying scored offers in the fixed meta bands [NOT BET]')
+            print('  Shadow lanes: 0 qualifying scored offers in the fixed lanes [NOT BET]')
             return pd.DataFrame()
         lines = market_lines.copy()
         if 'game_date' in lines:
@@ -10840,9 +10866,16 @@ def _log_shadow_lanes(pred_df: pd.DataFrame, market_lines: Optional[pd.DataFrame
         eligible &= tip.dt.tz_convert(CONFIG['local_timezone']).dt.strftime('%Y-%m-%d').eq(slate)
         skipped = int((~eligible).sum())
         tracked = tracked[eligible].copy()
+        # EV lanes keep only offers that pass the frozen price rule; misses are not
+        # counted as skipped because they are ordinary non-qualifying offers.
+        is_ev_lane = tracked.lane_version.eq('DEC-119')
+        p_side = 1 - pd.to_numeric(tracked.p_over_cal, errors='coerce')
+        ev_ok = (p_side * tracked.side_decimal_odds - 1 >= EV_LANE_MIN_EV) & (
+            p_side - pd.to_numeric(tracked.no_vig_side_prob, errors='coerce') <= EV_LANE_MAX_GAP)
+        tracked = tracked[~is_ev_lane | ev_ok].copy()
         path = CONFIG['output_dir'] / 'shadow_lanes_history.csv'
-        _, added, existing = _append_only_history(path, tracked, SHADOW_LANE_KEY)
-        for lane, _, _, _ in SHADOW_LANE_RULES.values():
+        _, added, existing = _append_only_history(path, tracked, SHADOW_LANE_FILE_KEY)
+        for lane in [r[0] for r in SHADOW_LANE_RULES.values()] + list(EV_LANE_RULES.values()):
             print(f"  Shadow lane {lane}: {int(tracked.shadow_lane.eq(lane).sum())} eligible offers [NOT BET]")
         print(f'  Shadow lanes: +{added} new, {existing} already recorded, {skipped} invalid/late offers skipped; '
               f'first offers retained -> {path.name} [NOT BET]')
@@ -11050,6 +11083,11 @@ def _log_candidate_history(candidates: pd.DataFrame,
 
 def save_picks(picks_df: pd.DataFrame, pred_df: pd.DataFrame, slate_date: Optional[str] = None):
     """Save picks to CSV and generate simple HTML report."""
+    if _fanduel_price_mode():
+        from two_sided import operating_status
+        if operating_status(CONFIG['output_dir'])['mode'] != 'live' and not picks_df.empty:
+            _atomic_csv(picks_df, CONFIG['output_dir'] / 'legacy_research_latest.csv')
+            picks_df = picks_df.iloc[:0].copy()
     _migrate_legacy_output_artifacts()
 
     for col, default in [
@@ -12015,6 +12053,41 @@ def main(command: Optional[str] = None, use_feature_cache: bool = True):
             history_df=df,
         )
 
+        # DEC-118: the replacement starts from ALL paired main offers, not the
+        # incumbent's direction-filtered candidates. Legacy results stay research.
+        if _fanduel_price_mode():
+            from two_sided import log_run as log_two_sided, operating_status
+            selection_status = operating_status(CONFIG['output_dir'])
+            _atomic_csv(picks, CONFIG['output_dir'] / 'legacy_research_latest.csv')
+            replacement = pd.DataFrame()
+            try:
+                replacement = log_two_sided(
+                    CONFIG['output_dir'], market_lines, df, pred_df, inj_report,
+                    active_slate_date, _utc_now(), gate_run['run_id'])
+            except Exception as exc:
+                selection_status = {'mode': 'research', 'reason': f'Two-sided scorer unavailable: {type(exc).__name__}'}
+                print(f"  Two-sided research unavailable: {exc}")
+            print(f"  Selection mode: {selection_status['mode'].upper()} -- {selection_status['reason']}")
+            gate_run['active_selector'] = 'two_sided_v1'
+            gate_run['operating_status'] = selection_status
+            gate_run['legacy_policy_is_research_only'] = True
+            if selection_status['mode'] == 'live' and not replacement.empty:
+                picks = replacement[replacement.selected].copy()
+                picks['prop'] = picks.prop.str.upper()
+                picks['line_source'] = 'fanduel'
+                picks['pick_source'] = 'two_sided_v1'
+                picks['confidence'] = 100*picks.model_side_prob
+                picks['prediction'] = np.nan
+                picks['edge'] = np.nan
+                picks['l10_avg'] = picks.get('l10', np.nan)
+                picks['meta_prob'] = np.nan
+                picks['line_snapshot_ts'] = picks.snapshot_ts
+                picks = picks.drop(columns=['game_date'], errors='ignore')
+                pre_card_candidates = replacement.copy()
+                _atomic_csv(pre_card_candidates, CONFIG['output_dir'] / 'candidates_latest.csv')
+            else:
+                picks = picks.iloc[:0].copy()
+
         if not line_source_policy_ok and len(picks) > 0:
             picks = picks.iloc[0:0].copy()
 
@@ -12063,7 +12136,7 @@ def main(command: Optional[str] = None, use_feature_cache: bool = True):
                 raw_pred = r.get('raw_prediction', '')
                 extras = []
                 if mkt is not None and not pd.isna(mkt):
-                    extras.append(f"mkt={float(mkt):+.2f}")
+                    extras.append(f"edge_model={float(mkt):+.2f}")
                 if sigma is not None and not pd.isna(sigma):
                     extras.append(f"sigma={float(sigma):.2f}")
                 if raw_pred is not None and not pd.isna(raw_pred):
