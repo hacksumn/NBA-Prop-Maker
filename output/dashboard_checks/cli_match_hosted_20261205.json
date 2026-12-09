@@ -1,0 +1,13 @@
+{
+  "http_status": 200,
+  "record": [
+    161,
+    100
+  ],
+  "pending": 0,
+  "last_graded_slate": "2026-12-04",
+  "today_card_date": "2026-12-05",
+  "tracked_card_count": 0,
+  "cli_dashboard_match": true,
+  "js_errors": []
+}

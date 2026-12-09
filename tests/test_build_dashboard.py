@@ -8,6 +8,7 @@ import hashlib
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from datetime import datetime
 from pathlib import Path
 
@@ -253,15 +254,46 @@ class PayloadTests(unittest.TestCase):
         flags = [f for f in self.payload["health"]["flags"] if f["kind"] == "all_dnp"]
         self.assertEqual([f["date"] for f in flags], ["2026-04-11"])
 
-    def test_today_card_and_dropped_pick(self):
+    def test_today_does_not_recycle_last_pending_historical_card(self):
         t = self.payload["today"]
-        self.assertEqual(t["card_date"], "2026-11-04")
+        self.assertEqual(t['card_date'], '2026-11-15')
+        self.assertEqual((t['n'],t['pending']),(0,0))
+        self.assertEqual(t['picks'],[])
+        self.assertEqual(t['card_kind'],'research')
+
+    def test_published_today_card_still_tracks_current_date_dropped_picks(self):
+        with patch('two_sided.operating_status',return_value={'mode':'live'}):
+            t = bd.build_today(bd.Paths(self.root),bd.load_picks(bd.Paths(self.root)),'2026-11-04')
         self.assertEqual((t["n"], t["pending"]), (2, 2))
         self.assertEqual(t["dropped_from_latest"], ["Evil </script><b>x"])
         echo = next(p for p in t["picks"] if p["player"] == "Echo Five")
         self.assertTrue(echo["in_latest"])
         self.assertEqual(echo["latest_price"], -118.0)
         self.assertEqual(echo["price"], -115.0)
+
+    def test_current_research_selections_are_shown_without_publication_or_stakes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); make_project(root)
+            paths=bd.Paths(root)
+            _write_csv(root/'output/two_sided_latest.csv',[
+                {'game_date':'2026-11-15','player':'New Paper','prop':'PTS','direction':'OVER',
+                 'selected':True,'line':20.5,'model_side_prob':.45,'no_vig_side_prob':.4,
+                 'side_price':150,'ev_per_unit':.125,'result':'','actual':'','team':'CLE',
+                 'captured_at':'2026-11-15T08:00:00-06:00'},
+                {'game_date':'2026-11-15','player':'Rejected','prop':'PTS','direction':'UNDER',
+                 'selected':False,'line':20.5,'model_side_prob':.55},
+                {'game_date':'2026-11-14','player':'Yesterday','prop':'AST','direction':'UNDER',
+                 'selected':True,'line':4.5,'model_side_prob':.6}])
+            before=_hash_tree(root)
+            today=bd.build_today(paths,bd.load_picks(paths),'2026-11-15')
+            self.assertEqual((today['card_date'],today['n'],today['pending']),('2026-11-15',1,1))
+            self.assertEqual(today['picks'][0]['player'],'New Paper')
+            self.assertEqual(today['picks'][0]['tier'],'PAPER ONLY')
+            self.assertEqual(today['picks'][0]['conf'],45.)
+            self.assertEqual(bd.build_user_betting_plan(paths,today)['total_max'],0)
+            tomorrow=bd.build_today(paths,bd.load_picks(paths),'2026-11-16')
+            self.assertEqual((tomorrow['card_date'],tomorrow['n']),('2026-11-16',0))
+            self.assertEqual(_hash_tree(root),before)
 
     def test_gates_buckets(self):
         b = {x["bucket"]: x for x in self.payload["gates"]["buckets"]}
@@ -345,7 +377,7 @@ class ClvInsightTests(unittest.TestCase):
 
 class ProvisionalTests(unittest.TestCase):
     def test_provisional_results_never_enter_records(self):
-        with tempfile.TemporaryDirectory() as td:
+        with patch('two_sided.operating_status', return_value={'mode': 'live'}), tempfile.TemporaryDirectory() as td:
             root = Path(td)
             make_project(root)
             _write_csv(root / "output" / "clv_picks.csv", [
@@ -357,7 +389,8 @@ class ProvisionalTests(unittest.TestCase):
                 {"game_date": "2026-11-01", "player": "Alpha One", "stat": "ast", "line": 4.5, "direction": "UNDER",
                  "result": "LOSS", "actual": 9.0},
             ])
-            payload = bd.build_payload(root, now=NOW)
+            with patch('two_sided.operating_status',return_value={'mode':'live'}):
+                payload = bd.build_payload(root, now=datetime(2026,11,4,9))
         t = payload["today"]
         self.assertEqual(t["provisional"], {"n": 2, "w": 1, "l": 1, "p": 0})
         by = {p["player"]: p for p in t["picks"]}
@@ -426,10 +459,11 @@ class TeamTests(unittest.TestCase):
         self.assertEqual((alpha["w"], alpha["l"]), (3, 0))                 # and the player's full record stays together
 
     def test_payload_has_team_breakdowns_and_slate(self):
-        with tempfile.TemporaryDirectory() as td:
+        with patch('two_sided.operating_status', return_value={'mode': 'live'}), tempfile.TemporaryDirectory() as td:
             root = Path(td)
             make_project(root)
-            payload = bd.build_payload(root, now=NOW)
+            with patch('two_sided.operating_status',return_value={'mode':'live'}):
+                payload = bd.build_payload(root, now=datetime(2026,11,4,9))
         self.assertEqual(set(payload["teams"]), set(bd.TEAMS))
         self.assertEqual(payload["teams"]["CLE"]["id"], 1610612739)
         season = payload["scopes"]["season"]
@@ -459,13 +493,14 @@ class TeamTests(unittest.TestCase):
         self.assertEqual(len(payload["teams"]), 30)  # the dashboard still builds; XYZ gets a text badge
 
     def test_provisional_results_flow_into_the_slate(self):
-        with tempfile.TemporaryDirectory() as td:
+        with patch('two_sided.operating_status', return_value={'mode': 'live'}), tempfile.TemporaryDirectory() as td:
             root = Path(td)
             make_project(root)
             _write_csv(root / "output" / "clv_picks.csv", [
                 {"game_date": "2026-11-04", "player": "Echo Five", "stat": "ast", "line": 6.5, "direction": "UNDER", "result": "WIN", "actual": 4.0},
                 {"game_date": "2026-11-04", "player": "Evil </script><b>x", "stat": "ast", "line": 2.5, "direction": "UNDER", "result": "LOSS", "actual": 3.0}])
-            g = bd.build_payload(root, now=NOW)["today"]["games"][0]
+            with patch('two_sided.operating_status',return_value={'mode':'live'}):
+                g = bd.build_payload(root, now=datetime(2026,11,4,9))['today']['games'][0]
         self.assertEqual((g["pw"], g["pl"], g["pending"], g["w"], g["l"]), (1, 1, 0, 0, 0))
 
 

@@ -4,6 +4,28 @@
 
 ## NOW
 
+- [x] **[DONE - DEC-128] Compare CLI and dashboard as-of records, label betting vs tracked outputs, and route normal manual launchers through rebuild/publish.** Dec 5 early tracked record 161-100 after a 3-1 Dec 4; two-game slate coverage verified. Cloudflare synced and live-browser checked at 161-100.
+- [ ] **[RESEARCH - DEC-128] Test AST-only candidate and availability/minutes component changes on new forward data.** Existing candidate AST gain +1.65pp, but overall candidate worse; multiple comparisons/price returns prevent automatic promotion. Keep current models unchanged pending new evidence.
+
+- [x] **[DONE - DEC-127] Persist daily top-10 results, expose update/grade dates, warn on missing results or missed daily refresh, and reload open dashboards when a new version is published.** DailySafe enabled at 07:30 Central; current ledger healthy; simulated next-day grading and auto-refresh/stale-warning tests passed. Deployed and verified on the live Cloudflare page.
+
+- [x] **[VERIFIED - DEC-126] Verify requested logged-picks record using pre-tip confidence evidence, independent grading and full ledger.** 152-95, 13 DNP, 10 pending; additions 47-19 from eight verified morning sources, replacement pool excluded, original sources untouched. Betting-export flag does not control this metric. Cloudflare deployed and verified live; full 270-row ledger retained.
+
+- [x] **[AUDITED - DEC-125] Verify the actual season published record:** 105-76 plus 9 DNP through Nov 24, 190/190 archive matches, no duplicates or local-box grade conflicts. Removed unissued reconstructed candidates from headline; corrected Cloudflare production page and verified it live.
+- [x] **[RESOLVED FOR LOGGED-PICK METRIC - DEC-126] Immutable pre-tip snapshots already permit deterministic top-10 confidence grading.** Do not confuse paused betting exports with missing scoring data. Prior uncapped/rerun history also differs from fixed daily top-10.
+
+- [x] **[SUPERSEDED - DEC-124] 152-95 reconstructed display withdrawn by DEC-125 audit.** Recovery evidence retained as a counterfactual, never an actual issued-card record.
+
+- [x] **[DELIVERED - DEC-124] Published original-confidence top-10 fix to the existing Cloudflare dashboard under explicit Dec 3 instruction.** Production URL browser-verified HTTP 200, headline 152-95, 10 pending/10 Today picks.
+
+- [x] **[DONE - DEC-123] Fix misleading frozen Overview record:** lead with current paper performance and last graded date; label published 105-76 history through Nov 24 separately.
+- [ ] **[DATA CHECK - DEC-123] Reconcile eight Dec 1 offer actuals against an authoritative final source:** saved values differ from refreshed local box scores for VJ Edgecombe STL and Dyson Daniels TRB/PRA/PR. Three selected Dyson actuals differ, but selected W/L and profits are unchanged; no grades rewritten. Receipt: paper_record_reconciliation_20261203_verified.json.
+
+- [x] **[DONE - DEC-122] Reconcile the last several days and apply their paper results to the dashboard record.** Nov 25-30 selected record: 123W/131L, 20 DNP, -19.12u/-7.5% ROI. All 5,490 saved outcomes/priced profits checked, no missing grades or conflicts. Results now has a separate daily paper record; no retroactive bets or model promotion.
+
+- [x] **[DONE - DEC-121] Stop displaying the Nov 24 historical betting card as today's slate in research mode.** Use the current Chicago slate and today's selected two-sided research offers; show an explicit empty state on missing/stale days. Preserve real published records and suppressed stakes. Dec 1 has 72 paper selections, 537 evaluated offers per side; the morning scheduler and hosted publishing were already working.
+
+- [x] **[DONE - DEC-120] Retire legacy HTML/Streamlit dashboards; add local Generate today's picks button, protected PicksNow execution, status/logs and automatic dashboard reload.** Existing archives retained; hosted snapshots remain viewable. Reverified 2026-12-01: 132 tests / 74 subtests passed; current/legacy URL aliases and launch-failure rebuild covered.
 - [ ] **[VERIFY - DEC-119] After the next 07:30 run, confirm the log shows `Shadow lane pra_under_ev01_gap10` / `pr_under_ev01_gap10` lines, shadow_lanes_history.csv only grew, and the hosted Models tab shows the season-forward table and the two new lanes.**
 - [ ] **[PROSPECTIVE - DEC-119] Review PRA/PR UNDER price lanes at >= 30 new settled dates and >= 300 binary outcomes each** (date-clustered intervals, vs always-UNDER and market, correlated lanes). No automatic promotion; live use is Jake's call and must be reconciled with DEC-118.
 - [x] **[DONE items 1-2 - DEC-119; item 3 open] Per-prop follow-ups from the read-only review.** (1) Optional frozen paper lane for production-model PRA/PR UNDER (+1% EV, <=10pp gap) reviewed after >=30 new dates; do not go live from the retrospective +13% result. (2) Replace the stale Aug 13/Aug 23 dashboard Production-models table with season forward numbers. (3) Reconsider AST's lane (season break-even) and keep TRB off (-11%). Evidence: output/per_prop_forward_audit_20261126/.

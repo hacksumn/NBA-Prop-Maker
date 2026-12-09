@@ -158,7 +158,7 @@
     const g = ser.green_days, r = ser.red_days;
     const pricedNote = state.scope === 'season' ? `${s.priced_n} priced bets` : `priced subset only (${s.priced_n} bets)`;
     const kp = [
-      kpi({ label: 'Record', valHtml: rec(s), tone: 'info', sub: `${F.pct(s.hit)} hit · ${s.dnp} DNP · ${s.pending} pending`, spark: C.spark(days.map((d) => d.cum_w - d.cum_l), { color: C.css('--accent-2') }) }),
+      kpi({ label: 'Logged picks record', valHtml: rec(s), tone: 'info', sub: `${F.pct(s.hit)} hit · ${s.dnp} DNP · ${s.pending} pending`, spark: C.spark(days.map((d) => d.cum_w - d.cum_l), { color: C.css('--accent-2') }) }),
       kpi({ label: 'Net units', count: s.units, fmt: 'u', dec: 2, val: F.u(s.units), vcls: F.tone(s.units), tone: (s.units || 0) >= 0 ? 'win' : 'loss', sub: `flat 1u at logged prices · ${pricedNote}`, spark: C.spark(days.map((d) => d.cum_units), { color: (s.units || 0) >= 0 ? C.css('--win') : C.css('--loss') }) }),
       kpi({ label: 'ROI per bet', count: s.roi, fmt: 'pct', dec: 1, val: F.pct(s.roi), vcls: F.tone(s.roi), tone: (s.roi || 0) >= 0 ? 'win' : 'loss', sub: `avg model ${F.pct(s.avg_model_prob, 0)} vs market ${F.pct(s.avg_no_vig, 0)}` }),
       kpi({ label: 'Edge vs break-even', count: edge, fmt: 'pts', dec: 1, val: F.pts(edge), vcls: F.tone(edge), tone: (edge || 0) >= 0 ? 'violet' : 'loss', sub: `hit ${F.pct(s.priced_hit)} vs break-even ${F.pct(s.break_even)}` }),
@@ -168,6 +168,7 @@
     const isSeason = state.scope === 'season';
     root.innerHTML = `
       <div class="kpis stagger">${kp.join('')}</div>
+      ${recordBasisNote()}
       <div class="grid stagger">
         ${panel({ title: 'Dial deck', cls: 'c12', sub: `${esc(sc.label)} · needles show where each number sits against its break-even; amber ticks mark break-even`, body: dialDeck(sc) })}
       </div>
@@ -194,7 +195,7 @@
         ${panel({ title: 'Era ladder', cls: 'c5', sub: 'Hit rate by era with 95% intervals. Line = −110 break-even (52.4%).', body: '<div id="ov-era"></div><div class="note" style="margin-top:8px">Backfilled rows were reconstructed after the fact (DEC-036) and are not a forward record. Eras with different books have different break-evens.</div>' })}
       </div>
       <div class="grid stagger">
-        ${panel({ title: 'Latest card', cls: 'c12', sub: `${esc(F.dateY(TODAY.card_date))} · ${TODAY.n || 0} picks · ${TODAY.pending || 0} awaiting grades`, tools: '<button class="btn sm" data-go="today">Open card →</button>', body: miniCard() })}
+        ${panel({ title: 'Latest logged card', cls: 'c12', sub: `${esc(F.dateY(TODAY.card_date))} · ${TODAY.n || 0} picks · ${TODAY.pending || 0} awaiting grades`, tools: '<button class="btn sm" data-go="today">Open card →</button>', body: miniCard() })}
       </div>`;
     drawEq(); drawDaily();
     onSeg(root, 'eq', (v) => { state.eq = v; drawEq(); });
@@ -310,17 +311,18 @@
 
   function vToday(root) {
     const picks = TODAY.picks || [];
-    const stat = TODAY.pending ? chip(`${TODAY.pending} awaiting grades`, 'info pulse') : chip('all graded', 'win');
+    const stat = !TODAY.n ? chip('no current selections', 'info') : TODAY.pending ? chip(`${TODAY.pending} awaiting grades`, 'info pulse') : chip('all graded', 'win');
     const w = picks.filter((p) => p.result === 'WIN').length, l = picks.filter((p) => p.result === 'LOSS').length;
     const order = { conf: (a, b) => (b.conf || 0) - (a.conf || 0), ev: (a, b) => (b.ev || 0) - (a.ev || 0), tip: (a, b) => String(a.tip || 'z').localeCompare(String(b.tip || 'z')) };
     root.innerHTML = `
-      ${twoSidedResearchHtml()}
+      <div class="note">The daily card: up to 10 original-model picks ranked by saved morning confidence, with the logged line and game time. These are the picks graded in the headline record.</div>
       <div class="kpis stagger">
-        ${kpi({ label: 'Card date', val: F.dateY(TODAY.card_date), tone: 'info', sub: `built ${esc((TODAY.build_date || '').slice(0, 10))} · ${stat.replace(/<[^>]+>/g, '')}` })}
-        ${kpi({ label: TODAY.operating_status?.mode === 'research' ? 'Legacy research card' : 'Picks on card', count: TODAY.n || 0, fmt: 'int', val: String(TODAY.n || 0), tone: 'violet', sub: `${picks.filter((p) => p.dir === 'OVER').length} OVER · ${picks.filter((p) => p.dir === 'UNDER').length} UNDER` })}
+        ${kpi({ label: 'Slate date', val: F.dateY(TODAY.card_date), tone: 'info', sub: `built ${esc((TODAY.build_date || '').slice(0, 10))} · ${stat.replace(/<[^>]+>/g, '')}` })}
+        ${kpi({ label: 'Today’s logged picks', count: TODAY.n || 0, fmt: 'int', val: String(TODAY.n || 0), tone: 'violet', sub: `${picks.filter((p) => p.dir === 'OVER').length} OVER · ${picks.filter((p) => p.dir === 'UNDER').length} UNDER` })}
         ${kpi({ label: 'Graded so far', valHtml: `<span class="t-win">${w}</span><span class="sep">–</span><span class="t-loss">${l}</span>`, tone: 'win', sub: `${TODAY.pending || 0} pending officially${TODAY.provisional && TODAY.provisional.n ? ` · <b>${TODAY.provisional.w}-${TODAY.provisional.l}</b> provisional (${TODAY.provisional.n} final box scores in)` : ''}` })}
         ${kpi({ label: 'Avg EV at price', val: F.pct(avg(picks.map((p) => p.ev))), tone: 'amber', sub: `avg model ${F.pct(avg(picks.map((p) => p.mp)), 0)} vs market ${F.pct(avg(picks.map((p) => p.nv)), 0)}` })}
       </div>
+      ${TODAY.empty_reason ? `<div class="banner warn"><b>No current selections</b><span>${esc(TODAY.empty_reason)}</span></div>` : ''}
       ${(TODAY.dropped_from_latest || []).length ? `<div class="banner warn"><b>Heads up</b><span>${(TODAY.dropped_from_latest || []).map(esc).join(', ')} ${TODAY.dropped_from_latest.length > 1 ? 'were' : 'was'} published earlier today but is not in the latest run's card (picks_history is append-only; picks_latest reflects the newest run). Verify the live line before betting.</span></div>` : ''}
       <div class="grid stagger">
         ${panel({ title: 'Tonight\'s slate', cls: 'c12', sub: `${(TODAY.games || []).length} games on the card · picks per game and how they are settling`, body: gamesHtml() })}
@@ -331,7 +333,7 @@
         ${panel({ title: 'Model vs market', cls: 'c4', sub: 'Average model probability on the card; amber tick = average FanDuel no-vig', body: `<div id="td-gauge"></div>` })}
         ${panel({ title: 'Settlement', cls: 'c4', sub: 'Official grades plus provisional box-score results', body: '<div id="td-ring" style="text-align:center"></div>' })}
       </div>
-      <div class="grid"><div class="panel c12">${`<div class="head"><div><h2><span class="dot"></span>The card</h2><div class="psub">${picks.length} ${TODAY.operating_status?.mode === 'research' ? 'legacy research picks' : 'picks'} · marker on the model bar = FanDuel no-vig market probability</div></div><div class="tools">${seg('csort', [['conf', 'Confidence'], ['ev', 'EV'], ['tip', 'Tip time']], 'conf')}</div></div><div class="cards" id="td-cards"></div>`}</div></div>
+      <div class="grid"><div class="panel c12">${`<div class="head"><div><h2><span class="dot"></span>The card</h2><div class="psub">${picks.length} logged picks · marker on the model bar = FanDuel no-vig market probability</div></div><div class="tools">${seg('csort', [['conf', 'Confidence'], ['ev', 'EV'], ['tip', 'Tip time']], 'conf')}</div></div><div class="cards" id="td-cards"></div>`}</div></div>
       <div class="grid stagger">
         ${panel({ title: 'Suggested slips from the latest run', cls: 'c5', sub: 'Examples only · not your one all-picks parlay', body: (SLIPS.latest || []).length ? `<div style="display:grid;gap:10px">${SLIPS.latest.map((s) => `<div class="slip"><div class="top2"><b>${esc(s.type)}</b><span>${chip('$' + (s.wager || 0) + ' → $' + (s.potential || 0), 'accent')}</span></div>${legChips(s.legs)}<div class="note">Joint prob <b>${F.pct(s.joint)}</b> vs break-even <b>${F.pct(s.be)}</b> · EV <b class="${F.tone(s.ev)}">${F.pct(s.ev)}</b>/unit</div></div>`).join('')}</div>` : '<div class="empty">No betslips on the latest run.</div>' })}
         ${panel({ title: 'Gate board', cls: 'c7', sub: 'Every candidate the latest run considered, and what stopped it', body: gateBoard() })}
@@ -339,7 +341,7 @@
     const draw = (k) => { $('#td-cards').innerHTML = picks.slice().sort(order[k]).map(pickCard).join('') || '<div class="empty">No picks on file for this date.</div>'; };
     draw('conf'); onSeg(root, 'csort', draw);
     const byProp = {}; picks.forEach((p) => { byProp[p.prop] = (byProp[p.prop] || 0) + 1; });
-    C.pie($('#td-pie'), { size: 180, center: { text: String(picks.length), sub: 'picks' }, slices: Object.entries(byProp).map(([k, v]) => ({ label: k + ' UNDER', value: v })) });
+    C.pie($('#td-pie'), { size: 180, center: { text: String(picks.length), sub: 'picks' }, slices: Object.entries(byProp).map(([k, v]) => ({ label: k, value: v })) });
     const mp = avg(picks.map((p) => p.mp)), nv = avg(picks.map((p) => p.nv));
     $('#td-gauge').innerHTML = C.gauge({ min: 0.4, max: 0.8, value: mp, ref: nv, refLabel: 'market', zones: nv != null ? [{ from: 0.4, to: nv, color: C.css('--amber') }, { from: nv, to: 0.8, color: C.css('--win') }] : undefined, text: F.pct(mp, 1), sub: `market ${F.pct(nv, 1)} · avg EV ${F.pct(avg(picks.map((p) => p.ev)))}`, minLabel: '40%', maxLabel: '80%' });
     const settled = picks.filter((p) => p.result || p.prov).length;
@@ -378,9 +380,15 @@
       return `<div class="tile ${u > 0.005 ? 'pos' : u < -0.005 ? 'neg' : ''}" data-tip="${esc(tipRows(nm, [['Record', `${r.w}-${r.l}`], ['Hit', `${F.pct(r.hit)} (CI ${ciTxt(r)})`], ['Units', F.u(u)], ['ROI', F.pct(r.roi)]]))}">${logo(ab, 46)}<div class="rc">${r.w}–${r.l}</div><div class="un ${F.tone(u)}">${u == null ? 'unpriced' : F.u(u)}</div><div class="sb">${F.pct(r.hit, 0)} · n=${r.n}</div></div>`;
     }).join('')}</div>`;
   }
+  function recordBasisNote() {
+    const first = D.meta?.paper_start;
+    return `<div class="note">One logged-picks record: existing saved history${first ? `, then the top 10 original-model confidence scores from the first saved morning log at/after 07:30 Chicago, starting ${esc(F.dateY(first))}` : ''}. Rankings, lines and game times come from pre-tip logs. Earlier daily card counts varied. DNPs are void; pending picks do not count as wins or losses. Replacement-model experiments are excluded.</div>`;
+  }
   function vPerf(root) {
     const sc = scopeData(), s = sc.summary, ser = sc.series;
     root.innerHTML = `
+      <div class="kpis">${kpi({label:'Picks record',valHtml:rec(s),sub:`${F.pct(s.hit)} hit · ${s.dnp} DNP · ${s.pending} pending`})}</div>
+      ${recordBasisNote()}
       <div class="grid stagger">
         ${panel({ title: 'Calendar', cls: 'c12', sub: `${esc(sc.label)} · each square is a slate: green = profitable, red = losing, brighter = bigger`, body: '<div id="pf-cal" style="overflow-x:auto"></div>' })}
       </div>
@@ -899,17 +907,110 @@
     $('#top').innerHTML = `<div class="${BRAND ? 'titleblock' : ''}">${titleHtml}<div class="sub">Built ${esc((meta.generated_at || '').replace('T', ' '))}${ageTxt ? ' (' + ageTxt + ')' : ''} ·${F.n(meta.total_picks)} picks logged ${esc(F.dateY(meta.first_pick))} → ${esc(F.dateY(meta.last_pick))}${meta.git && meta.git.commit ? ' · ' + esc(meta.git.branch) + '@' + esc(meta.git.commit) : ''}</div></div><div class="grow"></div>
       <div id="scopeseg">${seg('scope', [['season', '2026-27 season'], ['live', 'All live'], ['all', 'Everything']], state.scope)}</div>
       <span class="chip ${TODAY.pending ? 'info pulse' : 'win'}"><i class="pip"></i>${TODAY.operating_status?.mode === 'research' ? 'RESEARCH ONLY' : (TODAY.pending ? TODAY.pending + ' picks live' : 'card settled')}</span>
+      <button class="btn sm" id="runpicks">Generate today's picks</button>
       ${WALL ? `<button class="iconbtn" id="wallbtn" title="Show or hide the wallpaper" aria-label="Show or hide the wallpaper" aria-pressed="${wallOn}">${svgi('image')}</button>` : ''}
       <button class="iconbtn" id="themebtn" title="Toggle theme" aria-label="Toggle theme"></button>`;
     onSeg($('#top'), 'scope', (v) => { state.scope = v; store.set('nba.scope', v); VIEWS.forEach((x) => { if (x.scoped) dirty.add(x.id); }); show(state.view, true); });
     $('#themebtn').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    setupRunner();
     if (WALL) $('#wallbtn').onclick = () => { wallOn = !wallOn; store.set('nba.wall', wallOn ? 'on' : 'off'); applyWall(); };
     applyWall();
     setTheme(store.get('nba.theme', 'dark'), true);
     const w = (meta.warnings || []);
     const staleBanner = ageH != null && ageH >= STALE_HOURS
       ? `<div class="banner bad"><b>Out of date</b><span>This page was built ${esc(ageTxt)}, so results, tonight's card and injury context may have changed since. Rebuild it with run_dashboard.bat; if the daily rebuild keeps failing, check the pipeline log.</span></div>` : '';
-    $('#warnings').innerHTML = (TODAY.operating_status?.mode === 'research' ? '<div class="banner warn"><b>RESEARCH ONLY</b><span>Betting recommendations are paused while the two-sided replacement is validated. Existing cards are legacy research; daily tracking and grading continue.</span></div>' : '') + staleBanner + (w.length ? `<div class="banner warn"><b>${w.length} section${w.length > 1 ? 's' : ''} degraded</b><span>${w.map(esc).join(' · ')}</span></div>` : '');
+    $('#warnings').innerHTML = (TODAY.operating_status?.mode === 'research' ? '<div class="banner warn"><b>RESEARCH ONLY</b><span>Betting recommendations are paused while the two-sided replacement is validated. Betting recommendations remain paused. Logged pregame picks continue to be graded in the headline record using the original confidence rule; the replacement-model experiment is excluded.</span></div>' : '') + staleBanner + (w.length ? `<div class="banner warn"><b>${w.length} section${w.length > 1 ? 's' : ''} degraded</b><span>${w.map(esc).join(' · ')}</span></div>` : '');
+  }
+  function setupRunner() {
+    const button = $('#runpicks'), status = $('#runner-status');
+    const config = window.__LOCAL_RUNNER__;
+    if (!config || location.hostname !== '127.0.0.1') {
+      button.onclick = () => {
+        status.textContent = "To generate today's picks, open run_dashboard.bat on your PC and use this button in the local dashboard. This snapshot stays available for viewing.";
+      };
+      button.title = 'Open run_dashboard.bat on your PC to enable commands';
+      return;
+    }
+    let wasRunning = false, requesting = false;
+    const paint = (s) => {
+      button.disabled = requesting || s.status === 'running';
+      button.textContent = s.status === 'running' ? 'Generating picks...' : "Generate today's picks";
+      status.textContent = s.message || '';
+      if (s.log) {
+        const link = document.createElement('a');
+        link.href = '/api/log'; link.target = '_blank'; link.rel = 'noopener';
+        link.textContent = ' View run log'; status.appendChild(link);
+      }
+      if (wasRunning && s.status === 'success') location.reload();
+      wasRunning = s.status === 'running';
+    };
+    const poll = async () => {
+      try {
+        const response = await fetch('/api/status', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Status unavailable');
+        paint(await response.json());
+      } catch (_) {
+        button.disabled = true;
+        status.textContent = 'Local command server disconnected. Reopen run_dashboard.bat to reconnect.';
+      }
+    };
+    button.onclick = async () => {
+      requesting = true; button.disabled = true;
+      try {
+        const response = await fetch('/api/picks', {
+          method: 'POST', headers: { 'X-Runner-Token': config.token },
+        });
+        requesting = false;
+        if (!response.ok && response.status !== 409) throw new Error('Command rejected');
+        paint(await response.json());
+      } catch (_) {
+        requesting = false; button.disabled = false;
+        status.textContent = 'Could not start the run. Reopen run_dashboard.bat and try again.';
+      }
+    };
+    poll();
+    setInterval(poll, 2000);
+  }
+  let refreshIssue = '';
+  function chicagoParts(value) {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(value).map(p => [p.type, p.value]));
+    return { day: `${parts.year}-${parts.month}-${parts.day}`, hour: Number(parts.hour) };
+  }
+  function paintRecordHealth() {
+    const h = D.record_status || {}, target = $('#record-health');
+    if (!target) return;
+    const warnings = [...(h.warnings || [])], now = chicagoParts(new Date());
+    const updated = h.updated_at ? new Date(h.updated_at) : null;
+    if (updated && !isNaN(updated.getTime()) && chicagoParts(updated).day < now.day && now.hour >= 10)
+      warnings.push('Daily results update overdue');
+    if (!updated || isNaN(updated.getTime())) warnings.push('Daily results update has not been confirmed');
+    if (refreshIssue) warnings.push(refreshIssue);
+    const when = updated && !isNaN(updated.getTime()) ? updated.toLocaleString('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' Central' : 'not available';
+    target.innerHTML = `<div class="banner ${warnings.length ? 'bad' : ''}"><b>Results updated ${esc(when)}</b><span>Last graded slate: ${esc(F.dateY(h.last_graded_slate))} · latest logged card: ${esc(F.dateY(h.latest_logged_slate))}${warnings.length ? ' · ' + [...new Set(warnings)].map(esc).join(' · ') : ''}</span></div>`;
+  }
+  function setupAutoRefresh() {
+    paintRecordHealth();
+    setInterval(paintRecordHealth, 60000);
+    if (!/^https?:$/.test(location.protocol)) return;
+    const local = window.__LOCAL_RUNNER__;
+    const current = document.querySelector('meta[name="dashboard-version"]')?.content || local?.version;
+    if (!current) return;
+    let checking = false;
+    const check = async () => {
+      if (document.hidden || checking) return;
+      checking = true;
+      try {
+        const response = await fetch(local ? '/api/version' : new URL('version.json', location.href), { cache: 'no-store' });
+        if (!response.ok) throw new Error('Update check unavailable');
+        const next = (await response.json()).version;
+        refreshIssue = '';
+        if (next && next !== current) location.reload();
+      } catch (_) { refreshIssue = 'Automatic update check disconnected'; }
+      finally { checking = false; paintRecordHealth(); }
+    };
+    setInterval(check, 300000);
+    setTimeout(check, 10000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
   }
   function setTheme(t, init) {
     document.documentElement.dataset.theme = t; store.set('nba.theme', t);
@@ -943,5 +1044,6 @@
   });
   window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (VIEWS.some((v) => v.id === h) && h !== state.view) show(h); });
   renderShell();
+  setupAutoRefresh();
   show(VIEWS.some((v) => v.id === location.hash.slice(1)) ? location.hash.slice(1) : 'overview');
 })();

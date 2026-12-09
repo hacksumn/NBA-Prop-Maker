@@ -1,0 +1,116 @@
+{
+  "start": "2026-11-25",
+  "end": "2026-11-30",
+  "apply_requested": true,
+  "existing_settlements_checked": 5490,
+  "grade_conflicts": [],
+  "missing_settlements": 0,
+  "backfilled": 0,
+  "still_pending": 0,
+  "active_paper_record": {
+    "daily": [
+      {
+        "date": "2026-11-25",
+        "w": 19,
+        "l": 24,
+        "push": 0,
+        "dnp": 4,
+        "pending": 0,
+        "n": 47,
+        "binary": 43,
+        "units": -7.028599999999999,
+        "roi": -0.16345581395348835
+      },
+      {
+        "date": "2026-11-27",
+        "w": 45,
+        "l": 30,
+        "push": 0,
+        "dnp": 0,
+        "pending": 0,
+        "n": 75,
+        "binary": 75,
+        "units": 10.8241,
+        "roi": 0.14432133333333333
+      },
+      {
+        "date": "2026-11-28",
+        "w": 16,
+        "l": 11,
+        "push": 0,
+        "dnp": 4,
+        "pending": 0,
+        "n": 31,
+        "binary": 27,
+        "units": 3.5393,
+        "roi": 0.1310851851851852
+      },
+      {
+        "date": "2026-11-29",
+        "w": 26,
+        "l": 43,
+        "push": 0,
+        "dnp": 0,
+        "pending": 0,
+        "n": 69,
+        "binary": 69,
+        "units": -19.0883,
+        "roi": -0.27664202898550727
+      },
+      {
+        "date": "2026-11-30",
+        "w": 17,
+        "l": 23,
+        "push": 0,
+        "dnp": 12,
+        "pending": 0,
+        "n": 52,
+        "binary": 40,
+        "units": -7.364899999999999,
+        "roi": -0.18412249999999997
+      }
+    ],
+    "totals": {
+      "w": 123,
+      "l": 131,
+      "push": 0,
+      "dnp": 20,
+      "pending": 0,
+      "n": 274,
+      "binary": 254,
+      "units": -19.118399999999998,
+      "roi": -0.07526929133858266
+    },
+    "paper_only": true
+  },
+  "published_archives": {
+    "2026-11-25": {
+      "snapshots": 3,
+      "nonempty": 0
+    },
+    "2026-11-26": {
+      "snapshots": 0,
+      "nonempty": 0
+    },
+    "2026-11-27": {
+      "snapshots": 3,
+      "nonempty": 0
+    },
+    "2026-11-28": {
+      "snapshots": 2,
+      "nonempty": 0
+    },
+    "2026-11-29": {
+      "snapshots": 3,
+      "nonempty": 0
+    },
+    "2026-11-30": {
+      "snapshots": 3,
+      "nonempty": 0
+    }
+  },
+  "history_sha256_before": "48492415a1391b0f1c0a474fb75a682e550a855c7afcd9ce37ecf246d9cd63a3",
+  "history_sha256_after": "48492415a1391b0f1c0a474fb75a682e550a855c7afcd9ce37ecf246d9cd63a3",
+  "box_source_sha256": "cb4bd720ccf5b43e17a83ba5310b8962e741dbc42b869535eea791a080a12cbc",
+  "note": "No retrospective predictions or bets were fabricated; only saved pregame observations count."
+}

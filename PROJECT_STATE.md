@@ -1,7 +1,7 @@
 # Project State - Fresh Start NBA
 
-**Last Updated:** April 5, 2026  
-**Status:** Active - daily orchestrator, advanced model bundle, and Streamlit GUI are all present in the local repo.
+**Last Updated:** November 29, 2026
+**Status:** Active - Command Center is the operator dashboard; Streamlit and legacy generated HTML are retired (DEC-120).
 
 ---
 
@@ -13,9 +13,9 @@ The project now has two main operator entry points:
    - This is the scheduled production path.
    - `run_daily.py` now owns the full morning flow: game logs, auto-grading, PrizePicks lines, five modeling layers, projection merge/archive, optional weekly retrain, and live pick generation via `nba_props.py predict`.
 
-2. `run_gui.bat` -> `vegas_gui.py`
-   - This launches the local Streamlit "Vegas Intelligence Console".
-   - The GUI reads from `data/`, `models/`, and `output/` and exposes picks, performance, model-room, and command controls.
+2. `run_dashboard.bat` -> `scripts/dashboard_server.py` at `http://127.0.0.1:8765`
+   - Rebuilds and serves the Command Center with a Generate today's picks button using protected PicksNow; run_gui.bat and vegas_gui.py are compatibility launchers.
+   - The hosted/direct HTML is a viewable snapshot. Existing legacy HTML archives are retained; predictions no longer generate legacy HTML.
 
 The repo-root `data/` directory is now the canonical live data location. The older note about `files/data/` being the active path is no longer true for the current code.
 
@@ -115,7 +115,7 @@ Source: `models/bias_advanced.json`
 - `output/predictions_latest.csv` - full prediction board
 - `output/picks_latest.csv` - filtered live picks
 - `output/betslips_latest.csv` - current slips
-- `output/dashboard_latest.html` - HTML dashboard
+- `output/dashboard_pro.html` - current HTML dashboard (`dashboard_latest.html` redirects here)
 - `output/archive/` - dated output snapshots
 
 ---
@@ -132,7 +132,7 @@ Source: `models/bias_advanced.json`
 ## Immediate Priorities
 
 1. Refresh `README.md` and any stale docs so they match the April 2026 workflow.
-2. Decide whether the Streamlit GUI should be treated as the primary operator interface.
+2. Command Center is the primary operator interface; open run_dashboard.bat for local command controls (DEC-120).
 3. Revisit live eligibility rules for STL/BLK and other micro-props now that advanced validation is stronger.
 4. Add a real injury/status feed instead of relying mostly on proxy signals.
 5. Define a cleaner policy for archiving or ignoring generated artifacts under `models/` and `output/`.

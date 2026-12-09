@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-12-04T04:54:53.016978-06:00",
+  "last_graded_slate": "2026-12-03",
+  "latest_logged_slate": "2026-12-03",
+  "expected_completed_slate": "2026-12-03",
+  "overdue_dates": [],
+  "warnings": [],
+  "state": "ok",
+  "totals": {
+    "w": 158,
+    "l": 99,
+    "dnp": 13,
+    "pending": 0
+  },
+  "updated_at": "2026-12-04T04:54:53.016978-06:00",
+  "sources": {
+    "output\\picks_history.csv": "ca8e613fafa37729bd28795e3348bebcd2781cbf1d8aabecb18df525e34a36d0",
+    "data\\nba_data.csv": "b5d83ccd846476929f933f7dc05040b18ade4683b931a160a2a7bc352efe430f"
+  },
+  "scope": "season",
+  "ledger_rows": 270,
+  "ledger_sha256": "12cf830bdae1fa12b1561c97279b74c26a9d1894e90fcb206cfaa393afaa51d7"
+}

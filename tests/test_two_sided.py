@@ -125,6 +125,20 @@ class TwoSidedTests(unittest.TestCase):
             self.assertEqual(sides['OVER']['units'],1.)
             self.assertEqual(sides['UNDER']['units'],0.)
 
+    def test_paper_daily_record_excludes_smoke_unselected_and_dnp_from_roi(self):
+        frame = pd.DataFrame([
+            dict(game_date=day,selected=selected,result=result,profit_units=profit,prospective_start='2026-11-25')
+            for day,selected,result,profit in [('2026-11-24',True,'WIN','99'),
+                ('2026-11-25',True,'WIN','.5'),('2026-11-25',True,'LOSS','-1'),
+                ('2026-11-25',True,'DNP',''),('2026-11-25',False,'WIN','100'),
+                ('2026-11-27',True,'','')]])
+        record = dashboard.paper_record(frame)
+        self.assertEqual([d['date'] for d in record['daily']],['2026-11-25','2026-11-27'])
+        total = record['totals']
+        self.assertEqual((total['w'],total['l'],total['dnp'],total['pending']),(1,1,1,1))
+        self.assertAlmostEqual(total['units'],-.5)
+        self.assertAlmostEqual(total['roi'],-.25)
+
     def test_live_requires_exact_model_and_runtime_with_passed_release(self):
         with TemporaryDirectory() as tmp:
             output = Path(tmp); artifact = b'{"prospective_start":"2026-11-25"}'

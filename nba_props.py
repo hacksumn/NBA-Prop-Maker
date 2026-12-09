@@ -11082,7 +11082,7 @@ def _log_candidate_history(candidates: pd.DataFrame,
 
 
 def save_picks(picks_df: pd.DataFrame, pred_df: pd.DataFrame, slate_date: Optional[str] = None):
-    """Save picks to CSV and generate simple HTML report."""
+    """Save picks, predictions, and betslips with retained CSV snapshots."""
     if _fanduel_price_mode():
         from two_sided import operating_status
         if operating_status(CONFIG['output_dir'])['mode'] != 'live' and not picks_df.empty:
@@ -11186,12 +11186,8 @@ def save_picks(picks_df: pd.DataFrame, pred_df: pd.DataFrame, slate_date: Option
         f"{len(combined):,} total rows; existing rows never modified)"
     )
 
-    # Generate HTML dashboard
-    html = generate_html_report(picks_df, run_stamp)
-    dashboard_daily_path, dashboard_run_path = _archive_text_snapshot(
-        html, 'dashboard', slate_date, run_stamp, '.html'
-    )
-    print(f"  Dashboard archived to {dashboard_run_path}")
+    # Legacy HTML dashboard retired. Existing archived reports are retained;
+    # the Command Center is rebuilt separately after operator runs.
 
     # Log suggested betslips for the active slate (pass injury data so risky legs are skipped)
     slips_df = log_betslips(picks_df, slate_date)
@@ -11199,7 +11195,6 @@ def save_picks(picks_df: pd.DataFrame, pred_df: pd.DataFrame, slate_date: Option
     # Save stable "latest" working files for the current day.
     _atomic_csv(picks_df, CONFIG['output_dir'] / 'picks_latest.csv')
     _atomic_csv(pred_df, CONFIG['output_dir'] / 'predictions_latest.csv')
-    _atomic_text(html, CONFIG['output_dir'] / 'dashboard_latest.html')
     if isinstance(slips_df, pd.DataFrame):
         _atomic_csv(slips_df, CONFIG['output_dir'] / 'betslips_latest.csv')
     if isinstance(slips_df, pd.DataFrame) and len(slips_df) > 0:

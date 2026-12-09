@@ -297,8 +297,12 @@ function Invoke-DashboardPublish {
         $stageDir = Join-Path ([IO.Path]::GetTempPath()) ('dash_site_' + [guid]::NewGuid().ToString('N'))
         $null = New-Item -ItemType Directory -Path $stageDir -ErrorAction Stop
         Copy-Item -LiteralPath $page -Destination (Join-Path $stageDir 'index.html') -ErrorAction Stop
+        # A tiny, same-deployment version lets already-open dashboards refresh without downloading the full page.
+        $pageVersion = [regex]::Match([IO.File]::ReadAllText($page), '<meta name="dashboard-version" content="([a-f0-9]{64})">').Groups[1].Value
+        Set-Content -LiteralPath (Join-Path $stageDir 'version.json') -Encoding ASCII -Value ('{"version":"' + $pageVersion + '"}')
         Set-Content -LiteralPath (Join-Path $stageDir '_headers') -Encoding ASCII -Value @(
-            '/*', '  X-Robots-Tag: noindex, nofollow, noarchive', '  Referrer-Policy: no-referrer', '  X-Content-Type-Options: nosniff')
+            '/*', '  X-Robots-Tag: noindex, nofollow, noarchive', '  Referrer-Policy: no-referrer', '  X-Content-Type-Options: nosniff',
+            '/version.json', '  Cache-Control: no-store')
         Set-Content -LiteralPath (Join-Path $stageDir 'robots.txt') -Encoding ASCII -Value @('User-agent: *', 'Disallow: /')
         $stdoutPath = [IO.Path]::GetTempFileName()
         $stderrPath = [IO.Path]::GetTempFileName()
@@ -478,11 +482,17 @@ switch ($Action) {
     }
     'PicksNow' {
         Show-Preflight
-        Invoke-ProtectedPythonStep -Label 'Refresh FanDuel lines and generate picks' -PythonArgs @(
-            '.\run_daily.py',
-            '--skip-layers',
-            '--skip-weekly-retrain'
-        )
+        try {
+            Invoke-ProtectedPythonStep -Label 'Refresh FanDuel lines and generate picks' -PythonArgs @(
+                '.\run_daily.py',
+                '--skip-layers',
+                '--skip-weekly-retrain'
+            )
+        }
+        finally {
+            Invoke-DashboardRebuild
+            Invoke-DashboardPublish
+        }
     }
     'PredictCached' {
         Show-Preflight

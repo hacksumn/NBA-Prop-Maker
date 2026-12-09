@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/Picks_Graded-1%2C281-informational.svg" alt="Picks Graded">
   <img src="https://img.shields.io/badge/Win_Rate-54.1%25-success.svg" alt="Win Rate">
   <img src="https://img.shields.io/badge/Status-Active-brightgreen.svg" alt="Status">
-  <img src="https://img.shields.io/badge/Dashboard-Streamlit-ff4b4b.svg" alt="Streamlit">
+  <img src="https://img.shields.io/badge/Dashboard-Command_Center-red.svg" alt="Command Center">
 </div>
 
 ---
@@ -83,14 +83,18 @@ NBA API (box scores)  →  nba_data.csv
                               ↓
                      nba_props.py predict
                               ↓
-         picks_latest.csv + betslips_latest.csv + dashboard.html
+         picks_latest.csv + betslips_latest.csv (HTML built separately)
 ```
 
 ---
 
+Overview shows one logged-picks record: existing saved history, continued from Nov 25 with the highest 10 original-model confidence scores from the first retained daily morning snapshot at/after 07:30 Chicago. Lines, confidence and source timestamps are retained before tip; future quotes and post-tip rows are excluded. Betting-export flags do not control this metric. Earlier historical daily counts varied. Replacement-model experiments are excluded. Dec 3 independent verification: 152-95 plus 13 DNP, 10 pending, with a complete source-linked ledger (DEC-126).
+
 ## 🖥️ Operator Entry Points
 
-There are two ways to run the system:
+Use the scheduled pipeline or the local dashboard:
+
+DailySafe runs at 07:30 Central. After generation, step 10 persists the graded season record in `output/tracked_picks_history.csv`, update status in `output/tracked_record_status.json`, and a dated receipt in `output/record_runs/`. The page shows the last results update and graded slate, warns about missed updates/incomplete results, and checks every five minutes for a new published version (also when returning to an open tab). Direct-file HTML remains a snapshot. Refresh an already-open pre-DEC-127 page once to load this behavior.
 
 **1. Automated Morning Pipeline (Production)**
 ```bat
@@ -98,17 +102,15 @@ run_morning.bat  →  run_daily.py
 ```
 Scheduled via Windows Task Scheduler at ~9am. Runs the full pipeline: game logs, auto-grading, PrizePicks lines, all 5 modeling layers, projection merge, optional weekly retrain, and live pick generation.
 
-**2. Interactive Dashboard (Manual Control)**
+**2. Command Center (Manual Control)**
 ```bat
-run_gui.bat  →  vegas_gui.py  (Streamlit)
+run_dashboard.bat
 ```
-Launches the local "Vegas Intelligence Console" — a Streamlit dashboard that reads from `data/`, `models/`, and `output/` and exposes picks, performance metrics, model room, and command controls.
+Builds `output/dashboard_pro.html`, starts a server at `http://127.0.0.1:8765`, and opens the new dashboard. Keep the console window open. Click **Generate today's picks** to run the existing protected `PicksNow` action: refresh FanDuel lines, grade/update daily data, and generate predictions using cached modeling layers, with weekly retraining skipped. This uses the configured Odds API credentials and its normal credits. The button shows progress, exposes a retained run log, rejects duplicate active runs, and rebuilds/reloads the dashboard afterward. Research mode and all existing publication gates still apply; a successful run can produce zero betting picks. Commands run locally; the hosted page and directly opened HTML remain viewable snapshots and explain how to launch local controls. Both manual PicksNow and scheduled DailySafe rebuild and publish the hosted page. Direct `python run_daily.py` prepares data; use `run_morning.bat` or the operator actions for automatic page delivery.
 
-**3. Jake's NBA Dashboard (read-only HTML dashboard)**
-```bat
-run_dashboard.bat  →  scripts/build_dashboard.py  →  output/dashboard_pro.html
-```
-Builds one self-contained HTML page (no server, no libraries) from the existing history, summary, model and log files, with circular dials, pie/donut charts and official NBA team logos (embedded from `scripts/dashboard_assets/logos/<ABBR>.svg`, so the page works offline; a team whose file is missing or invalid loads from the NBA's CDN when you are online and shows a team-coloured badge offline, and the page's warning banner says so): season record and equity curve, today's card with the gate board, results analytics, a searchable pick explorer, gate and CLV audits, the model lab, betslips, system health, and the decision log. It only reads project files and writes the single HTML file; it never touches `data/`, `models/` or any history file. It is rebuilt automatically at the end of the scheduled `DailySafe` run (a failure there is logged and never affects the run), and `run_dashboard.bat` rebuilds it on demand; the page shows its own age and turns red after 26 hours. An optional wallpaper (`scripts/dashboard_assets/wallpaper.jpg`, embedded when present) shows through the glass panels; the image button next to the theme toggle switches it off. On a desktop browser the side-menu icons are animated 3D icons (they tilt toward the pointer; the phone layout keeps flat icons). The page uses the Dime City Data street-poster look: the graffiti logo in the header (`scripts/dashboard_assets/brand.webp`, embedded; if the file is missing or not a real image the header shows the text title and the banner says so), only red, black and white with green reserved for positive figures (a test pins this), graffiti panel titles in Sedgwick Ave Display (SIL Open Font License; `scripts/dashboard_assets/SedgwickAveDisplay-Regular.ttf` and `OFL.txt`, embedded so the page works offline) and a heavy italic face for every number (DEC-112). The Models tab also shows the paper-only shadow results (the market-anchored probability model's evaluation and prospective record, and the two UNDER lanes; DEC-108/109/110); they read `output/market_probability_shadow.json`, its evaluation file and the two shadow history files, and say "collecting" until those history files exist. Integrity problems it finds (orphan rows, all-DNP dates, duplicate slip labels) are flagged on the page, never silently fixed. A desktop shortcut named "Jake's NBA Dashboard" opens `output/dashboard_pro.html` straight in the default browser (instant, no rebuild; icon: `scripts/dashboard_assets/dashboard.ico`); to recreate it, make a shortcut to that HTML file and point its icon at the `.ico`. An opt-in step at the end of `DailySafe` (`Invoke-DashboardPublish` in `scripts/project_operator.ps1`) can also upload the page to a free, public Cloudflare Pages link. Its settings live in the git-ignored `scripts/dashboard_publish.local.json` (template: `scripts/dashboard_publish.example.json`), because the link's unguessable name must not be pushed to this public repo. It uploads only a copy of the page plus `noindex` headers, skips a page that was not rebuilt in that run, and never affects the run; set `"enabled": false` to stop it. Anyone with the link sees the whole page, including stake amounts. **Cloudflare login:** the 07:30 scheduled task must be able to read the login, and the Claude desktop app is a packaged app that redirects everything it writes under `AppData` into a private folder the scheduled task cannot see (DEC-102). So the login is kept in `%USERPROFILE%\.fresh_start_nba\cloudflare` (named by `wranglerConfigHome` in the settings file) and is created by double-clicking `scripts\cloudflare_login.bat` from a normal window, never from inside the Claude app. Run it again only if the log says the login is missing or expired.
+`run_gui.bat` and `python vegas_gui.py` now open this same dashboard; the Streamlit console is retired. `nba_props.py predict` no longer generates `dashboard_latest.html` or dated legacy HTML reports. Existing reports in `output/archive/` are retained. The old latest HTML is archived once and replaced by a link to the new page. The desktop dashboard shortcut opens `run_dashboard.bat` to enable command controls.
+
+Builds one self-contained HTML page (no server, no libraries) from the existing history, summary, model and log files, with circular dials, pie/donut charts and official NBA team logos (embedded from `scripts/dashboard_assets/logos/<ABBR>.svg`, so the page works offline; a team whose file is missing or invalid loads from the NBA's CDN when you are online and shows a team-coloured badge offline, and the page's warning banner says so): season record and equity curve, today's card with the gate board, results analytics, a searchable pick explorer, gate and CLV audits, the model lab, betslips, system health, and the decision log. It only reads project files and writes the single HTML file; it never touches `data/`, `models/` or any history file. It is rebuilt automatically at the end of the scheduled `DailySafe` run (a failure there is logged and never affects the run), and `run_dashboard.bat` rebuilds it on demand; the page shows its own age and turns red after 26 hours. An optional wallpaper (`scripts/dashboard_assets/wallpaper.jpg`, embedded when present) shows through the glass panels; the image button next to the theme toggle switches it off. On a desktop browser the side-menu icons are animated 3D icons (they tilt toward the pointer; the phone layout keeps flat icons). The page uses the Dime City Data street-poster look: the graffiti logo in the header (`scripts/dashboard_assets/brand.webp`, embedded; if the file is missing or not a real image the header shows the text title and the banner says so), only red, black and white with green reserved for positive figures (a test pins this), graffiti panel titles in Sedgwick Ave Display (SIL Open Font License; `scripts/dashboard_assets/SedgwickAveDisplay-Regular.ttf` and `OFL.txt`, embedded so the page works offline) and a heavy italic face for every number (DEC-112). The Models tab also shows the paper-only shadow results (the market-anchored probability model's evaluation and prospective record, and the two UNDER lanes; DEC-108/109/110); they read `output/market_probability_shadow.json`, its evaluation file and the two shadow history files, and say "collecting" until those history files exist. Integrity problems it finds (orphan rows, all-DNP dates, duplicate slip labels) are flagged on the page, never silently fixed. A desktop shortcut named "Jake's NBA Dashboard" opens `run_dashboard.bat` (icon: `scripts/dashboard_assets/dashboard.ico`); to recreate it, make a shortcut to that batch file and point its icon at the `.ico`. An opt-in step at the end of `DailySafe` (`Invoke-DashboardPublish` in `scripts/project_operator.ps1`) can also upload the page to a free, public Cloudflare Pages link. Its settings live in the git-ignored `scripts/dashboard_publish.local.json` (template: `scripts/dashboard_publish.example.json`), because the link's unguessable name must not be pushed to this public repo. It uploads only a copy of the page, a tiny version descriptor and `noindex` headers, skips a page that was not rebuilt in that run, and never affects the run; set `"enabled": false` to stop it. Anyone with the link sees the whole page, including stake amounts. **Cloudflare login:** the 07:30 scheduled task must be able to read the login, and the Claude desktop app is a packaged app that redirects everything it writes under `AppData` into a private folder the scheduled task cannot see (DEC-102). So the login is kept in `%USERPROFILE%\.fresh_start_nba\cloudflare` (named by `wranglerConfigHome` in the settings file) and is created by double-clicking `scripts\cloudflare_login.bat` from a normal window, never from inside the Claude app. Run it again only if the log says the login is missing or expired.
 
 ---
 
@@ -116,7 +118,7 @@ Builds one self-contained HTML page (no server, no libraries) from the existing 
 
 ### 1. Install Requirements
 ```bash
-pip install pandas numpy scikit-learn requests nba_api playwright streamlit openpyxl
+pip install pandas numpy scikit-learn requests nba_api playwright openpyxl
 playwright install chromium
 ```
 
@@ -160,8 +162,8 @@ python nba_props.py train
 
 ### 4. Launch the Dashboard
 ```bash
-python -m streamlit run vegas_gui.py
-# or double-click run_gui.bat
+run_dashboard.bat
+# run_gui.bat is a compatibility launcher for the same dashboard
 ```
 
 ### 5. Automate via Windows Task Scheduler
@@ -176,7 +178,7 @@ Fresh_Start_NBA/
 │
 ├── run_daily.py              # Master daily orchestrator — runs everything in order
 ├── nba_props.py              # Prediction engine (train / predict / backtest)
-├── vegas_gui.py              # Streamlit "Vegas Intelligence Console" dashboard
+├── vegas_gui.py              # Compatibility launcher for the local Command Center
 │
 ├── ppp_engine.py             # Layer 2: Pace/PPP opponent-adjusted ratings
 ├── pbp_fetcher.py            # Layer 1: Fetches and caches PBP data
@@ -193,7 +195,7 @@ Fresh_Start_NBA/
 ├── minutes_deviation.py      # Minutes deviation tracker
 │
 ├── run_morning.bat           # Windows batch launcher for Task Scheduler
-├── run_gui.bat               # Windows batch launcher for Streamlit dashboard
+├── run_gui.bat               # Compatibility launcher for run_dashboard.bat
 │
 ├── data/
 │   ├── nba_data.csv                  # Master box score dataset (77k+ rows)
@@ -215,7 +217,7 @@ Fresh_Start_NBA/
 │   ├── picks_history.csv             # All historical picks (graded WIN/LOSS/PUSH)
 │   ├── betslips_latest.csv           # Current betslips
 │   ├── betslips_history.csv          # All betslips with graded results
-│   ├── dashboard_latest.html         # Auto-generated HTML dashboard
+│   ├── dashboard_latest.html         # Retired dashboard redirect (archives retained)
 │   └── archive/                      # Dated output snapshots
 │
 ├── colab_notebooks/                  # Jupyter notebooks for EDA and model training
@@ -240,7 +242,7 @@ Fresh_Start_NBA/
 | **ML Models** | scikit-learn (GradientBoosting, RandomForest, Ridge, Isotonic Calibration) |
 | **Advanced Models** | XGBoost (per-prop edge models + meta classifiers) |
 | **Data Sources** | `nba_api`, PrizePicks public API |
-| **Dashboard** | Streamlit, HTML |
+| **Dashboard** | HTML Command Center with local Python command server |
 | **Automation** | Windows Task Scheduler + `.bat` launchers |
 | **Output** | CSV, Excel, HTML dashboard |
 

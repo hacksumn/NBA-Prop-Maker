@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-26 08:25:32",
+  "generated_at": "2026-12-08 07:33:57",
   "start_date": "2026-10-26",
   "definition": "ev_vs_close = close no-vig side prob * bet decimal odds - 1; exact same line only",
   "picks": {

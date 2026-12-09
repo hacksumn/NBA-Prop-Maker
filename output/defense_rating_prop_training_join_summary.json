@@ -4,12 +4,12 @@
     "GAME_ID",
     "team"
   ],
-  "source_rows": 78436,
-  "rating_rows": 8400,
-  "matched_rows": 78436,
+  "source_rows": 80263,
+  "rating_rows": 8576,
+  "matched_rows": 80263,
   "match_rate": 1.0,
   "date_min": "2023-11-12",
-  "date_max": "2026-11-21",
+  "date_max": "2026-12-05",
   "rating_chronology_violations": 0,
   "rating_duplicate_keys": 0,
   "feature_columns": [
@@ -21,13 +21,13 @@
   "repaired_opponent_rows": 0,
   "repaired_is_home_rows": 0,
   "rating_source_counts": {
-    "current_season_expanding": 74012,
+    "current_season_expanding": 75839,
     "prior_season_final": 4424
   },
   "prop_input": "C:\\Users\\jakep\\Downloads\\Fresh_Start_NBA\\data\\model_data_advanced.csv",
-  "prop_input_sha256": "09cf629636f5e213734a36b4300f6c1543d968d207222ea9eb6330b5054503b2",
+  "prop_input_sha256": "1630114cdf86352e72feb090e41d596ce5c95df0b76806f52645c367347f1233",
   "rating_input": "C:\\Users\\jakep\\Downloads\\Fresh_Start_NBA\\data\\pointintime_team_defense_ratings.csv",
-  "rating_input_sha256": "4beb4e01633ecfcba69910d5e0c278914641769f9ad2f2db5e883b2d7bfa2a85",
+  "rating_input_sha256": "485b970795dae2049ffed1c12cfefcec1003bb5b6bbc9b3ecd9bfcd7c90aef3e",
   "output": "C:\\Users\\jakep\\Downloads\\Fresh_Start_NBA\\data\\model_data_defenserating_advanced.csv",
-  "output_sha256": "9a51d3831322e25386dffd93e6d8c19a263878810313a658bef8537214b623e8"
+  "output_sha256": "158343712e14f97b73723b6cf16e0385b389d66cb3591826f8573a0706a67d41"
 }

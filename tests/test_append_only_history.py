@@ -100,6 +100,18 @@ class PipelineWritersTests(unittest.TestCase):
         nba_props.log_betslips(pd.DataFrame(), "2026-11-04")
         self.assertEqual(path.read_bytes(), before)
 
+    def test_prediction_writer_retires_html_but_retains_old_reports_and_csvs(self):
+        old_report = self.out / 'archive/2026-11-03/dashboard_2026-11-03.html'
+        old_report.parent.mkdir(parents=True)
+        old_report.write_text('retained legacy report')
+        with patch.object(nba_props, 'generate_html_report', side_effect=AssertionError('retired')):
+            nba_props.save_picks(pd.DataFrame([self._pick('A')]), pd.DataFrame([{'player': 'A'}]), '2026-11-04')
+        self.assertEqual(old_report.read_text(), 'retained legacy report')
+        self.assertEqual(list(self.out.rglob('*.html')), [old_report])
+        self.assertTrue((self.out / 'picks_latest.csv').exists())
+        self.assertTrue((self.out / 'predictions_latest.csv').exists())
+        self.assertTrue(list((self.out / 'archive/2026-11-04').glob('picks_*.csv')))
+
     def test_historical_lines_shrink_is_backed_up_first(self):
         path = self.out / "lines.csv"
         pd.DataFrame({"a": range(5)}).to_csv(path, index=False)

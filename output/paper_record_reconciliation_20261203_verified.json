@@ -1,0 +1,229 @@
+{
+  "start": "2026-11-25",
+  "end": "2026-12-02",
+  "apply_requested": false,
+  "existing_settlements_checked": 8072,
+  "grade_conflicts": [
+    {
+      "game_date": "2026-12-01",
+      "player": "VJ Edgecombe",
+      "prop": "STL",
+      "direction": "OVER",
+      "line": "1.5",
+      "result": "WIN",
+      "actual": "2",
+      "profit_units": "1.08"
+    },
+    {
+      "game_date": "2026-12-01",
+      "player": "Dyson Daniels",
+      "prop": "TRB",
+      "direction": "OVER",
+      "line": "7.5",
+      "result": "WIN",
+      "actual": "10",
+      "profit_units": "0.7353"
+    },
+    {
+      "game_date": "2026-12-01",
+      "player": "Dyson Daniels",
+      "prop": "PRA",
+      "direction": "OVER",
+      "line": "24.5",
+      "result": "LOSS",
+      "actual": "15",
+      "profit_units": "-1"
+    },
+    {
+      "game_date": "2026-12-01",
+      "player": "Dyson Daniels",
+      "prop": "PR",
+      "direction": "OVER",
+      "line": "18.5",
+      "result": "LOSS",
+      "actual": "10",
+      "profit_units": "-1"
+    },
+    {
+      "game_date": "2026-12-01",
+      "player": "VJ Edgecombe",
+      "prop": "STL",
+      "direction": "UNDER",
+      "line": "1.5",
+      "result": "LOSS",
+      "actual": "2",
+      "profit_units": "-1"
+    },
+    {
+      "game_date": "2026-12-01",
+      "player": "Dyson Daniels",
+      "prop": "TRB",
+      "direction": "UNDER",
+      "line": "7.5",
+      "result": "LOSS",
+      "actual": "10",
+      "profit_units": "-1"
+    },
+    {
+      "game_date": "2026-12-01",
+      "player": "Dyson Daniels",
+      "prop": "PRA",
+      "direction": "UNDER",
+      "line": "24.5",
+      "result": "WIN",
+      "actual": "15",
+      "profit_units": "0.8475"
+    },
+    {
+      "game_date": "2026-12-01",
+      "player": "Dyson Daniels",
+      "prop": "PR",
+      "direction": "UNDER",
+      "line": "18.5",
+      "result": "WIN",
+      "actual": "10",
+      "profit_units": "0.7692"
+    }
+  ],
+  "missing_settlements": 0,
+  "backfilled": 0,
+  "still_pending": 0,
+  "active_paper_record": {
+    "daily": [
+      {
+        "date": "2026-11-25",
+        "w": 19,
+        "l": 24,
+        "push": 0,
+        "dnp": 4,
+        "pending": 0,
+        "n": 47,
+        "binary": 43,
+        "units": -7.028599999999999,
+        "roi": -0.16345581395348835
+      },
+      {
+        "date": "2026-11-27",
+        "w": 45,
+        "l": 30,
+        "push": 0,
+        "dnp": 0,
+        "pending": 0,
+        "n": 75,
+        "binary": 75,
+        "units": 10.8241,
+        "roi": 0.14432133333333333
+      },
+      {
+        "date": "2026-11-28",
+        "w": 16,
+        "l": 11,
+        "push": 0,
+        "dnp": 4,
+        "pending": 0,
+        "n": 31,
+        "binary": 27,
+        "units": 3.5393,
+        "roi": 0.1310851851851852
+      },
+      {
+        "date": "2026-11-29",
+        "w": 26,
+        "l": 43,
+        "push": 0,
+        "dnp": 0,
+        "pending": 0,
+        "n": 69,
+        "binary": 69,
+        "units": -19.0883,
+        "roi": -0.27664202898550727
+      },
+      {
+        "date": "2026-11-30",
+        "w": 17,
+        "l": 23,
+        "push": 0,
+        "dnp": 12,
+        "pending": 0,
+        "n": 52,
+        "binary": 40,
+        "units": -7.364899999999999,
+        "roi": -0.18412249999999997
+      },
+      {
+        "date": "2026-12-01",
+        "w": 31,
+        "l": 42,
+        "push": 0,
+        "dnp": 2,
+        "pending": 0,
+        "n": 75,
+        "binary": 73,
+        "units": -12.972,
+        "roi": -0.1776986301369863
+      },
+      {
+        "date": "2026-12-02",
+        "w": 43,
+        "l": 34,
+        "push": 0,
+        "dnp": 8,
+        "pending": 0,
+        "n": 85,
+        "binary": 77,
+        "units": 4.2879000000000005,
+        "roi": 0.05568701298701299
+      }
+    ],
+    "totals": {
+      "w": 197,
+      "l": 207,
+      "push": 0,
+      "dnp": 30,
+      "pending": 0,
+      "n": 434,
+      "binary": 404,
+      "units": -27.802499999999995,
+      "roi": -0.06881806930693068
+    },
+    "paper_only": true
+  },
+  "published_archives": {
+    "2026-11-25": {
+      "snapshots": 3,
+      "nonempty": 0
+    },
+    "2026-11-26": {
+      "snapshots": 0,
+      "nonempty": 0
+    },
+    "2026-11-27": {
+      "snapshots": 3,
+      "nonempty": 0
+    },
+    "2026-11-28": {
+      "snapshots": 2,
+      "nonempty": 0
+    },
+    "2026-11-29": {
+      "snapshots": 3,
+      "nonempty": 0
+    },
+    "2026-11-30": {
+      "snapshots": 3,
+      "nonempty": 0
+    },
+    "2026-12-01": {
+      "snapshots": 3,
+      "nonempty": 0
+    },
+    "2026-12-02": {
+      "snapshots": 3,
+      "nonempty": 0
+    }
+  },
+  "history_sha256_before": "9f191840a1f9a35cacd439bce37660c0f20733b2e027e9fe14633adc8b62efaa",
+  "history_sha256_after": "9f191840a1f9a35cacd439bce37660c0f20733b2e027e9fe14633adc8b62efaa",
+  "box_source_sha256": "833207c277c6d39da0e92a252a03cf2e4bfa360b75f8ed19af693c89299da573",
+  "note": "No retrospective predictions or bets were fabricated; only saved pregame observations count."
+}

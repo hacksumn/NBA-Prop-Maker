@@ -1,0 +1,207 @@
+{
+  "status": "same_row_oof_complete_not_a_reserved_future_holdout",
+  "comparison_projection": "persisted probability-sidecar q50",
+  "line_contract": "production real line frozen on identical player/date/prop/actual rows",
+  "pushes_excluded": true,
+  "bootstrap": {
+    "method": "game-date clustered percentile bootstrap",
+    "draws": 5000,
+    "seed": 5051
+  },
+  "production_real_rows": 50178,
+  "aligned_rows_before_push_exclusion": 50178,
+  "overlap_rate": 1.0,
+  "minimum_overlap_rate": 0.99,
+  "excluded_nonoverlap_rows": 0,
+  "excluded_nonoverlap_by_target": {},
+  "excluded_nonoverlap_date_min": null,
+  "excluded_nonoverlap_date_max": null,
+  "aligned_nonpush_rows": 49511,
+  "date_min": "2026-02-19",
+  "date_max": "2026-05-18",
+  "new_feature_survival": {
+    "pts": [],
+    "trb": [],
+    "ast": [],
+    "pra": [],
+    "pr": [],
+    "pa": [],
+    "stl": [
+      "opp_def_rtg_pt"
+    ],
+    "blk": [
+      "opp_pace_pt"
+    ],
+    "tov": []
+  },
+  "production_defense_features": {
+    "pts": [],
+    "trb": [],
+    "ast": [],
+    "pra": [],
+    "pr": [],
+    "pa": [],
+    "stl": [
+      "opp_def_rtg_pt",
+      "pts_defense_adj"
+    ],
+    "blk": [
+      "opp_ast_allowed_rank",
+      "opp_pace_pt"
+    ],
+    "tov": []
+  },
+  "results": [
+    {
+      "target": "ast",
+      "rows": 5734,
+      "dates": 84,
+      "production_hit_rate": 0.5735960934775026,
+      "candidate_hit_rate": 0.5751656784094873,
+      "always_under_hit_rate": 0.5701081269619812,
+      "candidate_minus_production": 0.0015695849319846689,
+      "candidate_minus_production_ci_low": -0.004079461764983692,
+      "candidate_minus_production_ci_high": 0.007003643810203969,
+      "candidate_minus_under": 0.005057551447506081,
+      "candidate_minus_under_ci_low": -0.010631674528932968,
+      "candidate_minus_under_ci_high": 0.021015071763345928,
+      "new_features_selected": [],
+      "passes_oof_evidence_gate": false
+    },
+    {
+      "target": "blk",
+      "rows": 5106,
+      "dates": 84,
+      "production_hit_rate": 0.6852722287504897,
+      "candidate_hit_rate": 0.6852722287504897,
+      "always_under_hit_rate": 0.6852722287504897,
+      "candidate_minus_production": 0.0,
+      "candidate_minus_production_ci_low": 0.0,
+      "candidate_minus_production_ci_high": 0.0,
+      "candidate_minus_under": 0.0,
+      "candidate_minus_under_ci_low": 0.0,
+      "candidate_minus_under_ci_high": 0.0,
+      "new_features_selected": [
+        "opp_pace_pt"
+      ],
+      "passes_oof_evidence_gate": false
+    },
+    {
+      "target": "pa",
+      "rows": 5816,
+      "dates": 84,
+      "production_hit_rate": 0.5075653370013755,
+      "candidate_hit_rate": 0.5101444291609354,
+      "always_under_hit_rate": 0.5202888583218707,
+      "candidate_minus_production": 0.0025790921595598704,
+      "candidate_minus_production_ci_low": -0.004625543344322252,
+      "candidate_minus_production_ci_high": 0.00981551772236281,
+      "candidate_minus_under": -0.010144429160935275,
+      "candidate_minus_under_ci_low": -0.026330726236107577,
+      "candidate_minus_under_ci_high": 0.005359247063578667,
+      "new_features_selected": [],
+      "passes_oof_evidence_gate": false
+    },
+    {
+      "target": "pr",
+      "rows": 6420,
+      "dates": 84,
+      "production_hit_rate": 0.4996884735202492,
+      "candidate_hit_rate": 0.5038940809968847,
+      "always_under_hit_rate": 0.5143302180685358,
+      "candidate_minus_production": 0.004205607476635509,
+      "candidate_minus_production_ci_low": -0.0016627640248783793,
+      "candidate_minus_production_ci_high": 0.010222544083732497,
+      "candidate_minus_under": -0.010436137071651141,
+      "candidate_minus_under_ci_low": -0.025107410726312705,
+      "candidate_minus_under_ci_high": 0.0044133764288622505,
+      "new_features_selected": [],
+      "passes_oof_evidence_gate": false
+    },
+    {
+      "target": "pra",
+      "rows": 6911,
+      "dates": 84,
+      "production_hit_rate": 0.5010852264505861,
+      "candidate_hit_rate": 0.49761250180871075,
+      "always_under_hit_rate": 0.5198958182607437,
+      "candidate_minus_production": -0.0034727246418753133,
+      "candidate_minus_production_ci_low": -0.009942521438982554,
+      "candidate_minus_production_ci_high": 0.003151775416048765,
+      "candidate_minus_under": -0.022283316452032964,
+      "candidate_minus_under_ci_low": -0.03710067049440922,
+      "candidate_minus_under_ci_high": -0.007798791201110162,
+      "new_features_selected": [],
+      "passes_oof_evidence_gate": false
+    },
+    {
+      "target": "pts",
+      "rows": 6944,
+      "dates": 84,
+      "production_hit_rate": 0.5066244239631337,
+      "candidate_hit_rate": 0.5047523041474654,
+      "always_under_hit_rate": 0.5156970046082949,
+      "candidate_minus_production": -0.0018721198156682606,
+      "candidate_minus_production_ci_low": -0.008025953016107453,
+      "candidate_minus_production_ci_high": 0.004249558485219541,
+      "candidate_minus_under": -0.010944700460829515,
+      "candidate_minus_under_ci_low": -0.025100291151027968,
+      "candidate_minus_under_ci_high": 0.002793613096287782,
+      "new_features_selected": [],
+      "passes_oof_evidence_gate": false
+    },
+    {
+      "target": "stl",
+      "rows": 3465,
+      "dates": 84,
+      "production_hit_rate": 0.6712842712842713,
+      "candidate_hit_rate": 0.6712842712842713,
+      "always_under_hit_rate": 0.6712842712842713,
+      "candidate_minus_production": 0.0,
+      "candidate_minus_production_ci_low": 0.0,
+      "candidate_minus_production_ci_high": 0.0,
+      "candidate_minus_under": 0.0,
+      "candidate_minus_under_ci_low": 0.0,
+      "candidate_minus_under_ci_high": 0.0,
+      "new_features_selected": [
+        "opp_def_rtg_pt"
+      ],
+      "passes_oof_evidence_gate": false
+    },
+    {
+      "target": "tov",
+      "rows": 2455,
+      "dates": 54,
+      "production_hit_rate": 0.5230142566191446,
+      "candidate_hit_rate": 0.5230142566191446,
+      "always_under_hit_rate": 0.5230142566191446,
+      "candidate_minus_production": 0.0,
+      "candidate_minus_production_ci_low": 0.0,
+      "candidate_minus_production_ci_high": 0.0,
+      "candidate_minus_under": 0.0,
+      "candidate_minus_under_ci_low": 0.0,
+      "candidate_minus_under_ci_high": 0.0,
+      "new_features_selected": [],
+      "passes_oof_evidence_gate": false
+    },
+    {
+      "target": "trb",
+      "rows": 6660,
+      "dates": 84,
+      "production_hit_rate": 0.533933933933934,
+      "candidate_hit_rate": 0.5385885885885886,
+      "always_under_hit_rate": 0.539039039039039,
+      "candidate_minus_production": 0.004654654654654644,
+      "candidate_minus_production_ci_low": -0.001379846042296812,
+      "candidate_minus_production_ci_high": 0.010743341981556541,
+      "candidate_minus_under": -0.00045045045045044585,
+      "candidate_minus_under_ci_low": -0.013666946329882166,
+      "candidate_minus_under_ci_high": 0.012461417148888378,
+      "new_features_selected": [],
+      "passes_oof_evidence_gate": false
+    }
+  ],
+  "props_passing_oof_evidence_gate": [],
+  "promotion_authorized": false,
+  "promotion_blocker": "This is chronological OOF evidence, not a newly reserved future period. No production model may be replaced from this result."
+}

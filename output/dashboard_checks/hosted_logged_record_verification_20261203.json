@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "generated_at": "2026-12-03T12:03:40",
+  "record": [
+    152,
+    95
+  ],
+  "dnp": 13,
+  "pending": 10,
+  "season_picks": 270,
+  "original_confidence_rule": true,
+  "js_errors": []
+}

@@ -536,4 +536,7 @@ th { border-bottom-width: 2px; }
   .nav .spin, .nav .ground { animation: none; }
   .nav .tilt { transition: none; }
 }
-@media print { .rail, .bgfx, .seg, .iconbtn { display: none !important; } .app { display: block; } .view { display: block !important; } body { background: #fff; color: #000; } }
+#runner-status { margin: 8px 0; font-size: 13px; overflow-wrap: anywhere; }
+#runner-status:empty { display: none; }
+#runpicks:disabled { opacity: .6; cursor: wait; }
+@media print { .rail, .bgfx, .seg, .iconbtn, #runpicks, #runner-status { display: none !important; } .app { display: block; } .view { display: block !important; } body { background: #fff; color: #000; } }

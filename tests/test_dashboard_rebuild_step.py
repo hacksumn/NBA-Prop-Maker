@@ -48,6 +48,16 @@ class StructureTests(unittest.TestCase):
         self.assertIn("Invoke-DashboardRebuild", finally_part)
         self.assertNotIn("Invoke-DashboardRebuild", try_part)   # in the finally only: runs even when a step failed
 
+    def test_manual_picks_action_also_rebuilds_and_publishes(self):
+        action=_block("'PicksNow'")
+        _, cleanup=action.split('finally',1)
+        self.assertIn('Invoke-DashboardRebuild',cleanup)
+        self.assertIn('Invoke-DashboardPublish',cleanup)
+        launcher=(SCRIPT.parents[1]/'run_morning.bat').read_text(encoding='utf-8')
+        self.assertIn('-Action DailySafe',launcher)
+        self.assertNotIn('python run_daily.py',launcher)
+        self.assertIn('exit /b %NBA_RUN_RESULT%',launcher)
+
     def test_dashboard_can_never_block_preflight_or_required_files(self):
         for name in ("Assert-RequiredFiles", "Show-Preflight"):
             self.assertNotIn("dashboard", _block(name).lower(), name)

@@ -1,0 +1,10 @@
+{
+  "writer": "scripts/train_availability_minutes_model.py",
+  "written_at_utc": "2026-11-30T15:31:34.303480+00:00",
+  "pid": 39240,
+  "pipeline_context": "",
+  "artifacts": {
+    "availability_minutes_model.pkl": "e1b207256a31d12d737075b0a0f331fdae60922dfd0c1acac66963127ca2ff41",
+    "availability_minutes_policy.json": "bb70783133c2950eef15e2f882f4d8f1da6733793ec2ef9b1af662688cfa7985"
+  }
+}

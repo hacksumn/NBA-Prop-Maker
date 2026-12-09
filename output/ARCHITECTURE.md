@@ -7,7 +7,7 @@ Fresh Start NBA is a fully automated NBA player prop prediction pipeline that ru
 - **Language:** Python 3.11+
 - **ML:** scikit-learn (GradientBoosting, Ridge, Isotonic) + XGBoost (per-prop edge + meta classifiers)
 - **Automation:** `run_morning.bat` → `run_daily.py` → `nba_props.py predict`
-- **Output:** `picks_latest.csv`, `betslips_latest.csv`, `dashboard_latest.html`
+- **Output:** `picks_latest.csv`, `betslips_latest.csv`; `output/dashboard_pro.html` is built separately. Legacy HTML generation is retired (DEC-120), with existing archives retained. `run_dashboard.bat` serves the Command Center locally; its Generate today's picks button invokes protected `PicksNow`, then rebuilds the page. `run_gui.bat` and `vegas_gui.py` are compatibility launchers.
 - **Production data:** `data/nba_data.csv` (77k+ rows), `data/historical_lines.csv` (30k+ rows)
 
 ---
@@ -381,7 +381,7 @@ their own policy evidence changes.
       Load today's lines (from historical_lines.csv or fresh fetch)
       Generate picks via two-pass filter
       Build betslips from primary picks (not volume_fill)
-      Save picks_latest.csv, betslips_latest.csv, dashboard_latest.html
+      Save picks_latest.csv, betslips_latest.csv (Command Center HTML rebuilt separately)
       Append to picks_history.csv and betslips_history.csv
 ```
 

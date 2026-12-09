@@ -1,0 +1,3919 @@
+{
+  "scope": "Saved published season picks; not a reconstructed top-10 strategy or actual ticket ledger",
+  "start": "2026-10-26",
+  "last_published_slate": "2026-11-24",
+  "record": {
+    "w": 105,
+    "l": 76,
+    "dnp": 9,
+    "push": 0,
+    "rows": 190
+  },
+  "duplicate_history_keys": 0,
+  "missing_archive_keys": 0,
+  "archive_only_keys": 0,
+  "archive_unique_season_picks": 190,
+  "grading_conflicts": [],
+  "timing_counts": {
+    "pre-tip": 158,
+    "missing timestamp evidence": 32
+  },
+  "days_over_ten": [
+    {
+      "date": "2026-11-02",
+      "picks": 13,
+      "w": 6,
+      "l": 6,
+      "dnp": 1,
+      "push": 0
+    },
+    {
+      "date": "2026-11-06",
+      "picks": 11,
+      "w": 7,
+      "l": 4,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-11-07",
+      "picks": 14,
+      "w": 10,
+      "l": 4,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-11-13",
+      "picks": 13,
+      "w": 6,
+      "l": 7,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-11-14",
+      "picks": 12,
+      "w": 7,
+      "l": 2,
+      "dnp": 3,
+      "push": 0
+    },
+    {
+      "date": "2026-11-15",
+      "picks": 12,
+      "w": 5,
+      "l": 7,
+      "dnp": 0,
+      "push": 0
+    }
+  ],
+  "daily": [
+    {
+      "date": "2026-10-26",
+      "picks": 2,
+      "w": 0,
+      "l": 2,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-10-27",
+      "picks": 2,
+      "w": 0,
+      "l": 2,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-10-28",
+      "picks": 1,
+      "w": 1,
+      "l": 0,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-10-30",
+      "picks": 3,
+      "w": 3,
+      "l": 0,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-10-31",
+      "picks": 6,
+      "w": 5,
+      "l": 0,
+      "dnp": 1,
+      "push": 0
+    },
+    {
+      "date": "2026-11-01",
+      "picks": 5,
+      "w": 4,
+      "l": 1,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-11-02",
+      "picks": 13,
+      "w": 6,
+      "l": 6,
+      "dnp": 1,
+      "push": 0
+    },
+    {
+      "date": "2026-11-05",
+      "picks": 1,
+      "w": 1,
+      "l": 0,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-11-06",
+      "picks": 11,
+      "w": 7,
+      "l": 4,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-11-07",
+      "picks": 14,
+      "w": 10,
+      "l": 4,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-11-08",
+      "picks": 8,
+      "w": 5,
+      "l": 2,
+      "dnp": 1,
+      "push": 0
+    },
+    {
+      "date": "2026-11-09",
+      "picks": 7,
+      "w": 3,
+      "l": 4,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-11-10",
+      "picks": 7,
+      "w": 4,
+      "l": 3,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-11-11",
+      "picks": 10,
+      "w": 6,
+      "l": 3,
+      "dnp": 1,
+      "push": 0
+    },
+    {
+      "date": "2026-11-12",
+      "picks": 5,
+      "w": 2,
+      "l": 3,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-11-13",
+      "picks": 13,
+      "w": 6,
+      "l": 7,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-11-14",
+      "picks": 12,
+      "w": 7,
+      "l": 2,
+      "dnp": 3,
+      "push": 0
+    },
+    {
+      "date": "2026-11-15",
+      "picks": 12,
+      "w": 5,
+      "l": 7,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-11-16",
+      "picks": 10,
+      "w": 5,
+      "l": 4,
+      "dnp": 1,
+      "push": 0
+    },
+    {
+      "date": "2026-11-17",
+      "picks": 7,
+      "w": 5,
+      "l": 2,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-11-19",
+      "picks": 8,
+      "w": 4,
+      "l": 3,
+      "dnp": 1,
+      "push": 0
+    },
+    {
+      "date": "2026-11-20",
+      "picks": 10,
+      "w": 5,
+      "l": 5,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-11-21",
+      "picks": 3,
+      "w": 2,
+      "l": 1,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-11-22",
+      "picks": 7,
+      "w": 2,
+      "l": 5,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-11-23",
+      "picks": 8,
+      "w": 4,
+      "l": 4,
+      "dnp": 0,
+      "push": 0
+    },
+    {
+      "date": "2026-11-24",
+      "picks": 5,
+      "w": 3,
+      "l": 2,
+      "dnp": 0,
+      "push": 0
+    }
+  ],
+  "post_last_published_exports": [
+    {
+      "date": "2026-11-25",
+      "path": "output\\archive\\2026-11-25\\picks_2026-11-25.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-11-25",
+      "path": "output\\archive\\2026-11-25\\picks_2026-11-25_044308_057586.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-11-25",
+      "path": "output\\archive\\2026-11-25\\picks_2026-11-25_073917_156418.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-11-27",
+      "path": "output\\archive\\2026-11-27\\picks_2026-11-27.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-11-27",
+      "path": "output\\archive\\2026-11-27\\picks_2026-11-27_043921_301841.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-11-27",
+      "path": "output\\archive\\2026-11-27\\picks_2026-11-27_073924_526118.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-11-28",
+      "path": "output\\archive\\2026-11-28\\picks_2026-11-28.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-11-28",
+      "path": "output\\archive\\2026-11-28\\picks_2026-11-28_073851_464260.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-11-29",
+      "path": "output\\archive\\2026-11-29\\picks_2026-11-29.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-11-29",
+      "path": "output\\archive\\2026-11-29\\picks_2026-11-29_072247_577601.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-11-29",
+      "path": "output\\archive\\2026-11-29\\picks_2026-11-29_074114_554894.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-11-30",
+      "path": "output\\archive\\2026-11-30\\picks_2026-11-30.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-11-30",
+      "path": "output\\archive\\2026-11-30\\picks_2026-11-30_011443_174464.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-11-30",
+      "path": "output\\archive\\2026-11-30\\picks_2026-11-30_074141_793161.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-12-01",
+      "path": "output\\archive\\2026-12-01\\picks_2026-12-01.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-12-01",
+      "path": "output\\archive\\2026-12-01\\picks_2026-12-01_073907_452738.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-12-01",
+      "path": "output\\archive\\2026-12-01\\picks_2026-12-01_134344_741790.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-12-02",
+      "path": "output\\archive\\2026-12-02\\picks_2026-12-02.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-12-02",
+      "path": "output\\archive\\2026-12-02\\picks_2026-12-02_040633_830986.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-12-02",
+      "path": "output\\archive\\2026-12-02\\picks_2026-12-02_073937_043579.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-12-03",
+      "path": "output\\archive\\2026-12-03\\picks_2026-12-03.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-12-03",
+      "path": "output\\archive\\2026-12-03\\picks_2026-12-03_004328_450236.csv",
+      "rows": 0
+    },
+    {
+      "date": "2026-12-03",
+      "path": "output\\archive\\2026-12-03\\picks_2026-12-03_073843_747554.csv",
+      "rows": 0
+    }
+  ],
+  "source_hashes": {
+    "picks_history.csv": "ca8e613fafa37729bd28795e3348bebcd2781cbf1d8aabecb18df525e34a36d0",
+    "nba_data.csv": "833207c277c6d39da0e92a252a03cf2e4bfa360b75f8ed19af693c89299da573"
+  },
+  "archive_files": [
+    {
+      "path": "output\\archive\\2026-10-26\\picks_2026-10-26.csv",
+      "rows": 2,
+      "sha256": "c12b328100ec85c8a0fe17815a0b1cb9385b0710d8c851f77bf3e24405774dcc"
+    },
+    {
+      "path": "output\\archive\\2026-10-26\\picks_2026-10-26_103705.csv",
+      "rows": 2,
+      "sha256": "c12b328100ec85c8a0fe17815a0b1cb9385b0710d8c851f77bf3e24405774dcc"
+    },
+    {
+      "path": "output\\archive\\2026-10-26\\picks_2026-10-26_105944.csv",
+      "rows": 2,
+      "sha256": "c12b328100ec85c8a0fe17815a0b1cb9385b0710d8c851f77bf3e24405774dcc"
+    },
+    {
+      "path": "output\\archive\\2026-10-27\\picks_2026-10-27.csv",
+      "rows": 2,
+      "sha256": "121a95980b8b79a23cbb117a362c8a3f8c7d5174b20b3abad0c73d0f36be0a0d"
+    },
+    {
+      "path": "output\\archive\\2026-10-27\\picks_2026-10-27_155811.csv",
+      "rows": 2,
+      "sha256": "121a95980b8b79a23cbb117a362c8a3f8c7d5174b20b3abad0c73d0f36be0a0d"
+    },
+    {
+      "path": "output\\archive\\2026-10-27\\picks_2026-10-27_155859.csv",
+      "rows": 2,
+      "sha256": "121a95980b8b79a23cbb117a362c8a3f8c7d5174b20b3abad0c73d0f36be0a0d"
+    },
+    {
+      "path": "output\\archive\\2026-10-28\\picks_2026-10-28.csv",
+      "rows": 1,
+      "sha256": "06742a4e2f4428db3278b53a4d2305ddb00080abd01297431bdcce61e35ff3f2"
+    },
+    {
+      "path": "output\\archive\\2026-10-28\\picks_2026-10-28_033918.csv",
+      "rows": 1,
+      "sha256": "597a36f8ec2fba5084732f2ccee9dda0d901db55d7c48e6bc16eb9a8558fd369"
+    },
+    {
+      "path": "output\\archive\\2026-10-28\\picks_2026-10-28_084347.csv",
+      "rows": 1,
+      "sha256": "06742a4e2f4428db3278b53a4d2305ddb00080abd01297431bdcce61e35ff3f2"
+    },
+    {
+      "path": "output\\archive\\2026-10-30\\picks_2026-10-30.csv",
+      "rows": 3,
+      "sha256": "abe0d14d5c4d736f7afea94a210cd312338863da9234187a8409e4ab79e34fb4"
+    },
+    {
+      "path": "output\\archive\\2026-10-30\\picks_2026-10-30_175058.csv",
+      "rows": 3,
+      "sha256": "abe0d14d5c4d736f7afea94a210cd312338863da9234187a8409e4ab79e34fb4"
+    },
+    {
+      "path": "output\\archive\\2026-10-31\\picks_2026-10-31.csv",
+      "rows": 3,
+      "sha256": "bc264e043d6319bb37fd6db047156c0dbca7fbe4aaaee8596fdf8a43734c8c80"
+    },
+    {
+      "path": "output\\archive\\2026-10-31\\picks_2026-10-31_005556.csv",
+      "rows": 3,
+      "sha256": "ccaea6d1c3dc9438defbbbca7dca1f82f9ea94e39dd2e8238674bf25e9c6051d"
+    },
+    {
+      "path": "output\\archive\\2026-10-31\\picks_2026-10-31_084431.csv",
+      "rows": 3,
+      "sha256": "56b8ddf137637f3eaba09ef7e81dbff44671d6b7c18eb3bd862a5c34a8584f74"
+    },
+    {
+      "path": "output\\archive\\2026-10-31\\picks_2026-10-31_160351.csv",
+      "rows": 3,
+      "sha256": "bc264e043d6319bb37fd6db047156c0dbca7fbe4aaaee8596fdf8a43734c8c80"
+    },
+    {
+      "path": "output\\archive\\2026-11-01\\picks_2026-11-01.csv",
+      "rows": 4,
+      "sha256": "20eb560e3c8b9ce084e92e07613cccf9039bb58759a87e4a733305d858906b55"
+    },
+    {
+      "path": "output\\archive\\2026-11-01\\picks_2026-11-01_070108.csv",
+      "rows": 2,
+      "sha256": "a39fe17d04a62f49d46a4d55dcb6c432133b4cc7462fbb7e2d7d28d3a333b1d2"
+    },
+    {
+      "path": "output\\archive\\2026-11-01\\picks_2026-11-01_074446.csv",
+      "rows": 1,
+      "sha256": "829e197dad46ca394e99739ac18ccfd7132b423533bd1375d79455605bfb6dd5"
+    },
+    {
+      "path": "output\\archive\\2026-11-01\\picks_2026-11-01_081740.csv",
+      "rows": 4,
+      "sha256": "20eb560e3c8b9ce084e92e07613cccf9039bb58759a87e4a733305d858906b55"
+    },
+    {
+      "path": "output\\archive\\2026-11-02\\picks_2026-11-02.csv",
+      "rows": 13,
+      "sha256": "8542cff0a3ede9ef08797ac8d78e9e4957176806a2d28d32a82b1f831b2143f3"
+    },
+    {
+      "path": "output\\archive\\2026-11-02\\picks_2026-11-02_050716.csv",
+      "rows": 12,
+      "sha256": "c61e483448809bffd315d37dd110f4c67f6894c147701dea37e8f7e34a65ca63"
+    },
+    {
+      "path": "output\\archive\\2026-11-02\\picks_2026-11-02_074224.csv",
+      "rows": 13,
+      "sha256": "8542cff0a3ede9ef08797ac8d78e9e4957176806a2d28d32a82b1f831b2143f3"
+    },
+    {
+      "path": "output\\archive\\2026-11-04\\picks_2026-11-04.csv",
+      "rows": 0,
+      "sha256": "bb77ebda064b2d910bc320dec5f574b061cace0d1f79dd7d159d1bf0f4dd6df1"
+    },
+    {
+      "path": "output\\archive\\2026-11-04\\picks_2026-11-04_231724.csv",
+      "rows": 0,
+      "sha256": "bb77ebda064b2d910bc320dec5f574b061cace0d1f79dd7d159d1bf0f4dd6df1"
+    },
+    {
+      "path": "output\\archive\\2026-11-05\\picks_2026-11-05.csv",
+      "rows": 1,
+      "sha256": "cec51b5fb7dc01c2810f9f4501b3ce15391d97609d14d4703a95e1ae1ae74722"
+    },
+    {
+      "path": "output\\archive\\2026-11-05\\picks_2026-11-05_041400.csv",
+      "rows": 0,
+      "sha256": "bb77ebda064b2d910bc320dec5f574b061cace0d1f79dd7d159d1bf0f4dd6df1"
+    },
+    {
+      "path": "output\\archive\\2026-11-05\\picks_2026-11-05_043208.csv",
+      "rows": 0,
+      "sha256": "bb77ebda064b2d910bc320dec5f574b061cace0d1f79dd7d159d1bf0f4dd6df1"
+    },
+    {
+      "path": "output\\archive\\2026-11-05\\picks_2026-11-05_044057.csv",
+      "rows": 1,
+      "sha256": "5caace3ae498ccddbec7b158be319e2c0efd3ca84577a5b7abdc3574a9c012e3"
+    },
+    {
+      "path": "output\\archive\\2026-11-05\\picks_2026-11-05_073909.csv",
+      "rows": 1,
+      "sha256": "2e3ff1d14150021dd7a4025adb584f9c220780f561e833a3ccf77d098c33573c"
+    },
+    {
+      "path": "output\\archive\\2026-11-05\\picks_2026-11-05_182111.csv",
+      "rows": 1,
+      "sha256": "cec51b5fb7dc01c2810f9f4501b3ce15391d97609d14d4703a95e1ae1ae74722"
+    },
+    {
+      "path": "output\\archive\\2026-11-06\\picks_2026-11-06.csv",
+      "rows": 6,
+      "sha256": "5cbb15ab23a468fc70e5dfe94eff71a60030345b1ee7c92cb642dbe052d66b8c"
+    },
+    {
+      "path": "output\\archive\\2026-11-06\\picks_2026-11-06_055218.csv",
+      "rows": 10,
+      "sha256": "079b1a204bc4546fbc0a002410ca331b38d310e8f1045c54b7878d242b794e9e"
+    },
+    {
+      "path": "output\\archive\\2026-11-06\\picks_2026-11-06_175336.csv",
+      "rows": 6,
+      "sha256": "5cbb15ab23a468fc70e5dfe94eff71a60030345b1ee7c92cb642dbe052d66b8c"
+    },
+    {
+      "path": "output\\archive\\2026-11-07\\picks_2026-11-07.csv",
+      "rows": 13,
+      "sha256": "114c0eacd0ae57018fa834c761ee7568c1057d4dd0a4b351e846d2c7bbcc2b9b"
+    },
+    {
+      "path": "output\\archive\\2026-11-07\\picks_2026-11-07_020041.csv",
+      "rows": 10,
+      "sha256": "c809b70792d6e1b508fcd446c037a7490ae338350116ee1f6c3ae261aaf2d680"
+    },
+    {
+      "path": "output\\archive\\2026-11-07\\picks_2026-11-07_073944.csv",
+      "rows": 13,
+      "sha256": "114c0eacd0ae57018fa834c761ee7568c1057d4dd0a4b351e846d2c7bbcc2b9b"
+    },
+    {
+      "path": "output\\archive\\2026-11-08\\picks_2026-11-08.csv",
+      "rows": 4,
+      "sha256": "ac43970f83067e94d39859589fd2174c23e90e35ba2d03b5338f8c1d1da94c11"
+    },
+    {
+      "path": "output\\archive\\2026-11-08\\picks_2026-11-08_074800.csv",
+      "rows": 6,
+      "sha256": "c21b8d5a7408e6205057e905b12686f539218f2912a1a3d222e167db370a0662"
+    },
+    {
+      "path": "output\\archive\\2026-11-08\\picks_2026-11-08_144917.csv",
+      "rows": 4,
+      "sha256": "ac43970f83067e94d39859589fd2174c23e90e35ba2d03b5338f8c1d1da94c11"
+    },
+    {
+      "path": "output\\archive\\2026-11-09\\picks_2026-11-09.csv",
+      "rows": 7,
+      "sha256": "42effbc5a3c2cad4944e2968d1ad70371ef285c2528fb424714665a41381f854"
+    },
+    {
+      "path": "output\\archive\\2026-11-09\\picks_2026-11-09_075217.csv",
+      "rows": 7,
+      "sha256": "9a5933c5267d488b5fd148f39b6b99d14454bf9be1d36bee9cdaacccdc9963c9"
+    },
+    {
+      "path": "output\\archive\\2026-11-09\\picks_2026-11-09_140002.csv",
+      "rows": 7,
+      "sha256": "42effbc5a3c2cad4944e2968d1ad70371ef285c2528fb424714665a41381f854"
+    },
+    {
+      "path": "output\\archive\\2026-11-10\\picks_2026-11-10.csv",
+      "rows": 7,
+      "sha256": "377bac833b587f779f83671aa4a1894e306aa661ab20eb5fdf95739419c518d4"
+    },
+    {
+      "path": "output\\archive\\2026-11-10\\picks_2026-11-10_074227.csv",
+      "rows": 5,
+      "sha256": "e5e2b1c00e40f19ef66d68559b9e0c769d7f325216d0d0da00ffe8e0045fc6b8"
+    },
+    {
+      "path": "output\\archive\\2026-11-10\\picks_2026-11-10_090819.csv",
+      "rows": 5,
+      "sha256": "d631c399f7ae91bdcf1dc94a44e7ff0321a587fd08a9891ca553877ccdeeae3c"
+    },
+    {
+      "path": "output\\archive\\2026-11-10\\picks_2026-11-10_092847.csv",
+      "rows": 7,
+      "sha256": "377bac833b587f779f83671aa4a1894e306aa661ab20eb5fdf95739419c518d4"
+    },
+    {
+      "path": "output\\archive\\2026-11-11\\picks_2026-11-11.csv",
+      "rows": 10,
+      "sha256": "53f579a16d58c58e33894bde5863ffca9e3e52d1c8b9346f5c6a6b5b58d4c6c4"
+    },
+    {
+      "path": "output\\archive\\2026-11-11\\picks_2026-11-11_051051.csv",
+      "rows": 10,
+      "sha256": "53f579a16d58c58e33894bde5863ffca9e3e52d1c8b9346f5c6a6b5b58d4c6c4"
+    },
+    {
+      "path": "output\\archive\\2026-11-12\\picks_2026-11-12.csv",
+      "rows": 5,
+      "sha256": "61cb27adcc09ede7332ee24dcf8f9b9250d85c22c3d8e51a8a152ddd169906f8"
+    },
+    {
+      "path": "output\\archive\\2026-11-12\\picks_2026-11-12_085935.csv",
+      "rows": 5,
+      "sha256": "61cb27adcc09ede7332ee24dcf8f9b9250d85c22c3d8e51a8a152ddd169906f8"
+    },
+    {
+      "path": "output\\archive\\2026-11-13\\picks_2026-11-13.csv",
+      "rows": 13,
+      "sha256": "a803b2491565a830e2b49f2720905585bf9b9fc74d68b9d8e896a27d6238cc9e"
+    },
+    {
+      "path": "output\\archive\\2026-11-13\\picks_2026-11-13_170212_457135.csv",
+      "rows": 13,
+      "sha256": "a803b2491565a830e2b49f2720905585bf9b9fc74d68b9d8e896a27d6238cc9e"
+    },
+    {
+      "path": "output\\archive\\2026-11-14\\picks_2026-11-14.csv",
+      "rows": 11,
+      "sha256": "c0ca22b6928c17b434daef53c01b7582def3a34abe5f4aeed5d1948ba3d711a3"
+    },
+    {
+      "path": "output\\archive\\2026-11-14\\picks_2026-11-14_054551_582869.csv",
+      "rows": 11,
+      "sha256": "c64e7a6dcace3301eb8868ddc09b4e86512864bd8a744daf985bcb0d350dcf80"
+    },
+    {
+      "path": "output\\archive\\2026-11-14\\picks_2026-11-14_073857_347853.csv",
+      "rows": 11,
+      "sha256": "c0ca22b6928c17b434daef53c01b7582def3a34abe5f4aeed5d1948ba3d711a3"
+    },
+    {
+      "path": "output\\archive\\2026-11-15\\picks_2026-11-15.csv",
+      "rows": 12,
+      "sha256": "9a9524db1d746213dcfcc51f9f1c42fc2de6f0fe1701e04a867e0839befa3719"
+    },
+    {
+      "path": "output\\archive\\2026-11-15\\picks_2026-11-15_073913_120357.csv",
+      "rows": 12,
+      "sha256": "c8438fe73555fdaa8db8c4f52cc1843a714be34b951e9a057bf9f2be3b3c5337"
+    },
+    {
+      "path": "output\\archive\\2026-11-15\\picks_2026-11-15_093824_212191.csv",
+      "rows": 12,
+      "sha256": "9a9524db1d746213dcfcc51f9f1c42fc2de6f0fe1701e04a867e0839befa3719"
+    },
+    {
+      "path": "output\\archive\\2026-11-16\\picks_2026-11-16.csv",
+      "rows": 10,
+      "sha256": "76e4c9da4de4e6bd5371d132c35719fb4e9a1cf1eb92d641b7e14b81ce5190b7"
+    },
+    {
+      "path": "output\\archive\\2026-11-16\\picks_2026-11-16_074148_694528.csv",
+      "rows": 10,
+      "sha256": "29b950cdda68724bc70536ad7fc78e50d6e1e252f2a98ada1c6dd7e45371af58"
+    },
+    {
+      "path": "output\\archive\\2026-11-16\\picks_2026-11-16_112216_387581.csv",
+      "rows": 10,
+      "sha256": "76e4c9da4de4e6bd5371d132c35719fb4e9a1cf1eb92d641b7e14b81ce5190b7"
+    },
+    {
+      "path": "output\\archive\\2026-11-17\\picks_2026-11-17.csv",
+      "rows": 5,
+      "sha256": "b26f7766ba66a4b5ac6e3ae096ef43e2b2e3302441440b38a66e731c27406e17"
+    },
+    {
+      "path": "output\\archive\\2026-11-17\\picks_2026-11-17_063203_724440.csv",
+      "rows": 7,
+      "sha256": "b8362edebb1e571270929f8f001357faca0ac2f5bc54beacabe16b38ce857eb7"
+    },
+    {
+      "path": "output\\archive\\2026-11-17\\picks_2026-11-17_073806_841602.csv",
+      "rows": 6,
+      "sha256": "5e366a9f4d71c09a0e13a1433866022c1c5bcaa9089b76a351e43b4339501b46"
+    },
+    {
+      "path": "output\\archive\\2026-11-17\\picks_2026-11-17_094656_025352.csv",
+      "rows": 5,
+      "sha256": "b26f7766ba66a4b5ac6e3ae096ef43e2b2e3302441440b38a66e731c27406e17"
+    },
+    {
+      "path": "output\\archive\\2026-11-19\\picks_2026-11-19.csv",
+      "rows": 7,
+      "sha256": "9a4ba9b269bcd2f61c8c27b2f9307156883dc915ad5709f7e48e339f5f1fd83d"
+    },
+    {
+      "path": "output\\archive\\2026-11-19\\picks_2026-11-19_050644_131207.csv",
+      "rows": 7,
+      "sha256": "6d25a3306a7d0876b4d3b0f47627399927813f94e5662d90c6b4ff402013199f"
+    },
+    {
+      "path": "output\\archive\\2026-11-19\\picks_2026-11-19_073814_062371.csv",
+      "rows": 6,
+      "sha256": "6324e208e7cfc1038c2505a4802e92941b171da0d2e352fd42fb6d05aed37f37"
+    },
+    {
+      "path": "output\\archive\\2026-11-19\\picks_2026-11-19_160338_244275.csv",
+      "rows": 7,
+      "sha256": "9a4ba9b269bcd2f61c8c27b2f9307156883dc915ad5709f7e48e339f5f1fd83d"
+    },
+    {
+      "path": "output\\archive\\2026-11-20\\picks_2026-11-20.csv",
+      "rows": 10,
+      "sha256": "29175cfd1a603589b3f39cb7b4db7f867dec65109044cdc923c1d02f3a7d7c6c"
+    },
+    {
+      "path": "output\\archive\\2026-11-20\\picks_2026-11-20_054437_218168.csv",
+      "rows": 10,
+      "sha256": "ce4ee4bf3fa78d8908f28e2cddb57612a03c1395b96e809446177db276adea07"
+    },
+    {
+      "path": "output\\archive\\2026-11-20\\picks_2026-11-20_073922_106197.csv",
+      "rows": 10,
+      "sha256": "29175cfd1a603589b3f39cb7b4db7f867dec65109044cdc923c1d02f3a7d7c6c"
+    },
+    {
+      "path": "output\\archive\\2026-11-21\\picks_2026-11-21.csv",
+      "rows": 3,
+      "sha256": "6f83936c7595f9dc61af13fc3691e0e9ae80258e048a67bf3c968ce938cd895c"
+    },
+    {
+      "path": "output\\archive\\2026-11-21\\picks_2026-11-21_053650_714555.csv",
+      "rows": 2,
+      "sha256": "9c05d8c512e9082fcf95354eb4c059a7a626f2099356c88f70d9bda75062f0d3"
+    },
+    {
+      "path": "output\\archive\\2026-11-21\\picks_2026-11-21_073855_623787.csv",
+      "rows": 3,
+      "sha256": "6f83936c7595f9dc61af13fc3691e0e9ae80258e048a67bf3c968ce938cd895c"
+    },
+    {
+      "path": "output\\archive\\2026-11-22\\picks_2026-11-22.csv",
+      "rows": 7,
+      "sha256": "a1a2277d71bbc3e124ce5fc897c8814319cffe1fa54f9c73a6382e9c2472c90a"
+    },
+    {
+      "path": "output\\archive\\2026-11-22\\picks_2026-11-22_074131_831676.csv",
+      "rows": 7,
+      "sha256": "a1a2277d71bbc3e124ce5fc897c8814319cffe1fa54f9c73a6382e9c2472c90a"
+    },
+    {
+      "path": "output\\archive\\2026-11-22\\picks_2026-11-22_075506_599289.csv",
+      "rows": 7,
+      "sha256": "a1a2277d71bbc3e124ce5fc897c8814319cffe1fa54f9c73a6382e9c2472c90a"
+    },
+    {
+      "path": "output\\archive\\2026-11-23\\picks_2026-11-23.csv",
+      "rows": 4,
+      "sha256": "297d95593a430718534d0f5ec70b47f1e03f321373c64b282b9e72fc1e0eb8a9"
+    },
+    {
+      "path": "output\\archive\\2026-11-23\\picks_2026-11-23_014013_037712.csv",
+      "rows": 7,
+      "sha256": "76fcf4742a63cff5073a90dbe4ddbe3c794ae1261941e745100a48372845d410"
+    },
+    {
+      "path": "output\\archive\\2026-11-23\\picks_2026-11-23_074028_994909.csv",
+      "rows": 4,
+      "sha256": "93b57f2eeefc3d58edb38708b17ef7b275c8be25fa0e451554783c62a8812237"
+    },
+    {
+      "path": "output\\archive\\2026-11-23\\picks_2026-11-23_123825_638900.csv",
+      "rows": 4,
+      "sha256": "297d95593a430718534d0f5ec70b47f1e03f321373c64b282b9e72fc1e0eb8a9"
+    },
+    {
+      "path": "output\\archive\\2026-11-24\\picks_2026-11-24.csv",
+      "rows": 3,
+      "sha256": "d5df298802dc3594ab3f88e259d26761c33ecb6a08a9bf0ce5f792a5826a72a5"
+    },
+    {
+      "path": "output\\archive\\2026-11-24\\picks_2026-11-24_073845_650968.csv",
+      "rows": 5,
+      "sha256": "9d06987bf34fd8a2464135fe88d90537497d3a33e21f7adf3e3213455dcfac60"
+    },
+    {
+      "path": "output\\archive\\2026-11-24\\picks_2026-11-24_115437_320393.csv",
+      "rows": 3,
+      "sha256": "d5df298802dc3594ab3f88e259d26761c33ecb6a08a9bf0ce5f792a5826a72a5"
+    },
+    {
+      "path": "output\\archive\\2026-11-25\\picks_2026-11-25.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-11-25\\picks_2026-11-25_044308_057586.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-11-25\\picks_2026-11-25_073917_156418.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-11-27\\picks_2026-11-27.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-11-27\\picks_2026-11-27_043921_301841.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-11-27\\picks_2026-11-27_073924_526118.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-11-28\\picks_2026-11-28.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-11-28\\picks_2026-11-28_073851_464260.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-11-29\\picks_2026-11-29.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-11-29\\picks_2026-11-29_072247_577601.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-11-29\\picks_2026-11-29_074114_554894.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-11-30\\picks_2026-11-30.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-11-30\\picks_2026-11-30_011443_174464.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-11-30\\picks_2026-11-30_074141_793161.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-12-01\\picks_2026-12-01.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-12-01\\picks_2026-12-01_073907_452738.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-12-01\\picks_2026-12-01_134344_741790.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-12-02\\picks_2026-12-02.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-12-02\\picks_2026-12-02_040633_830986.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-12-02\\picks_2026-12-02_073937_043579.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-12-03\\picks_2026-12-03.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-12-03\\picks_2026-12-03_004328_450236.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    },
+    {
+      "path": "output\\archive\\2026-12-03\\picks_2026-12-03_073843_747554.csv",
+      "rows": 0,
+      "sha256": "0428206732f616f4caf81a882dd8fe234775d536f1575d6e74d133e8a1d1bce1"
+    }
+  ],
+  "picks": [
+    {
+      "game_date": "2026-10-26",
+      "player": "Brandin Podziemski",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-10-26\\picks_2026-10-26.csv",
+        "output\\archive\\2026-10-26\\picks_2026-10-26_103705.csv",
+        "output\\archive\\2026-10-26\\picks_2026-10-26_105944.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-10-26",
+      "player": "Jarrett Allen",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-10-26\\picks_2026-10-26.csv",
+        "output\\archive\\2026-10-26\\picks_2026-10-26_103705.csv",
+        "output\\archive\\2026-10-26\\picks_2026-10-26_105944.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-10-27",
+      "player": "Victor Wembanyama",
+      "prop": "STL",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-10-27\\picks_2026-10-27.csv",
+        "output\\archive\\2026-10-27\\picks_2026-10-27_155811.csv",
+        "output\\archive\\2026-10-27\\picks_2026-10-27_155859.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-10-27",
+      "player": "Dylan Harper",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 4.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 6.0,
+      "archives": [
+        "output\\archive\\2026-10-27\\picks_2026-10-27.csv",
+        "output\\archive\\2026-10-27\\picks_2026-10-27_155811.csv",
+        "output\\archive\\2026-10-27\\picks_2026-10-27_155859.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-10-28",
+      "player": "Josh Hart",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 4.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 3.0,
+      "archives": [
+        "output\\archive\\2026-10-28\\picks_2026-10-28.csv",
+        "output\\archive\\2026-10-28\\picks_2026-10-28_033918.csv",
+        "output\\archive\\2026-10-28\\picks_2026-10-28_084347.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-10-30",
+      "player": "Darius Garland",
+      "prop": "STL",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-10-30\\picks_2026-10-30.csv",
+        "output\\archive\\2026-10-30\\picks_2026-10-30_175058.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-10-30",
+      "player": "Scottie Barnes",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 0.0,
+      "archives": [
+        "output\\archive\\2026-10-30\\picks_2026-10-30.csv",
+        "output\\archive\\2026-10-30\\picks_2026-10-30_175058.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-10-30",
+      "player": "Duncan Robinson",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-10-30\\picks_2026-10-30.csv",
+        "output\\archive\\2026-10-30\\picks_2026-10-30_175058.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-10-31",
+      "player": "VJ Edgecombe",
+      "prop": "STL",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-10-31\\picks_2026-10-31.csv",
+        "output\\archive\\2026-10-31\\picks_2026-10-31_160351.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-10-31",
+      "player": "Nickeil Alexander-Walker",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-10-31\\picks_2026-10-31.csv",
+        "output\\archive\\2026-10-31\\picks_2026-10-31_160351.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-10-31",
+      "player": "Robert Williams III",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-10-31\\picks_2026-10-31.csv",
+        "output\\archive\\2026-10-31\\picks_2026-10-31_160351.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-11-01",
+      "player": "Brandon Williams",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 3.0,
+      "archives": [
+        "output\\archive\\2026-11-01\\picks_2026-11-01.csv",
+        "output\\archive\\2026-11-01\\picks_2026-11-01_070108.csv",
+        "output\\archive\\2026-11-01\\picks_2026-11-01_074446.csv",
+        "output\\archive\\2026-11-01\\picks_2026-11-01_081740.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-11-01",
+      "player": "Collin Murray-Boyles",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-01\\picks_2026-11-01.csv",
+        "output\\archive\\2026-11-01\\picks_2026-11-01_081740.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-11-01",
+      "player": "Kelly Oubre Jr.",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-01\\picks_2026-11-01.csv",
+        "output\\archive\\2026-11-01\\picks_2026-11-01_081740.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-11-01",
+      "player": "De'Anthony Melton",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 3.0,
+      "archives": [
+        "output\\archive\\2026-11-01\\picks_2026-11-01.csv",
+        "output\\archive\\2026-11-01\\picks_2026-11-01_081740.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-11-02",
+      "player": "Victor Wembanyama",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 3.0,
+      "archives": [
+        "output\\archive\\2026-11-02\\picks_2026-11-02.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_050716.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_074224.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-11-02",
+      "player": "Isaiah Hartenstein",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-02\\picks_2026-11-02.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_050716.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_074224.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-11-02",
+      "player": "Paul Reed",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-02\\picks_2026-11-02.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_050716.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_074224.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-11-02",
+      "player": "Toumani Camara",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-02\\picks_2026-11-02.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_050716.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_074224.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-11-02",
+      "player": "Luka Don\u010di\u0107",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 7.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 13.0,
+      "archives": [
+        "output\\archive\\2026-11-02\\picks_2026-11-02.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_050716.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_074224.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-11-02",
+      "player": "Josh Hart",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 7.0,
+      "archives": [
+        "output\\archive\\2026-11-02\\picks_2026-11-02.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_050716.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_074224.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-11-02",
+      "player": "Kelly Oubre Jr.",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "DNP",
+      "checked_result": "DNP",
+      "checked_actual": null,
+      "archives": [
+        "output\\archive\\2026-11-02\\picks_2026-11-02.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_050716.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_074224.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-11-02",
+      "player": "Amen Thompson",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 4.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 3.0,
+      "archives": [
+        "output\\archive\\2026-11-02\\picks_2026-11-02.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_050716.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_074224.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-11-02",
+      "player": "Austin Reaves",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 5.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-02\\picks_2026-11-02.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_074224.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-11-02",
+      "player": "Donovan Mitchell",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 4.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 11.0,
+      "archives": [
+        "output\\archive\\2026-11-02\\picks_2026-11-02.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_050716.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_074224.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-11-02",
+      "player": "Jalen Brunson",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 6.0,
+      "archives": [
+        "output\\archive\\2026-11-02\\picks_2026-11-02.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_050716.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_074224.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-11-02",
+      "player": "Stephon Castle",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 5.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-02\\picks_2026-11-02.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_050716.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_074224.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-11-02",
+      "player": "Jalen Green",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 8.0,
+      "archives": [
+        "output\\archive\\2026-11-02\\picks_2026-11-02.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_050716.csv",
+        "output\\archive\\2026-11-02\\picks_2026-11-02_074224.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-10-31",
+      "player": "Nickeil Alexander-Walker",
+      "prop": "STL",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-10-31\\picks_2026-10-31_005556.csv",
+        "output\\archive\\2026-10-31\\picks_2026-10-31_084431.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-10-31",
+      "player": "Isaiah Hartenstein",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 0.0,
+      "archives": [
+        "output\\archive\\2026-10-31\\picks_2026-10-31_005556.csv",
+        "output\\archive\\2026-10-31\\picks_2026-10-31_084431.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-10-31",
+      "player": "Rudy Gobert",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "DNP",
+      "checked_result": "DNP",
+      "checked_actual": null,
+      "archives": [
+        "output\\archive\\2026-10-31\\picks_2026-10-31_005556.csv",
+        "output\\archive\\2026-10-31\\picks_2026-10-31_084431.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-11-01",
+      "player": "Darius Garland",
+      "prop": "STL",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-01\\picks_2026-11-01_070108.csv"
+      ],
+      "timing": "missing timestamp evidence"
+    },
+    {
+      "game_date": "2026-11-05",
+      "player": "Desmond Bane",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 0.0,
+      "archives": [
+        "output\\archive\\2026-11-05\\picks_2026-11-05.csv",
+        "output\\archive\\2026-11-05\\picks_2026-11-05_044057.csv",
+        "output\\archive\\2026-11-05\\picks_2026-11-05_073909.csv",
+        "output\\archive\\2026-11-05\\picks_2026-11-05_182111.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-06",
+      "player": "Victor Wembanyama",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-11-06\\picks_2026-11-06.csv",
+        "output\\archive\\2026-11-06\\picks_2026-11-06_055218.csv",
+        "output\\archive\\2026-11-06\\picks_2026-11-06_175336.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-06",
+      "player": "Scoot Henderson",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 0.0,
+      "archives": [
+        "output\\archive\\2026-11-06\\picks_2026-11-06.csv",
+        "output\\archive\\2026-11-06\\picks_2026-11-06_055218.csv",
+        "output\\archive\\2026-11-06\\picks_2026-11-06_175336.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-06",
+      "player": "Alex Sarr",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-11-06\\picks_2026-11-06.csv",
+        "output\\archive\\2026-11-06\\picks_2026-11-06_055218.csv",
+        "output\\archive\\2026-11-06\\picks_2026-11-06_175336.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-06",
+      "player": "Onyeka Okongwu",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-06\\picks_2026-11-06_055218.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-06",
+      "player": "Coby White",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-06\\picks_2026-11-06_055218.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-06",
+      "player": "Isaiah Hartenstein",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 7.0,
+      "archives": [
+        "output\\archive\\2026-11-06\\picks_2026-11-06.csv",
+        "output\\archive\\2026-11-06\\picks_2026-11-06_055218.csv",
+        "output\\archive\\2026-11-06\\picks_2026-11-06_175336.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-06",
+      "player": "RJ Barrett",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 4.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-06\\picks_2026-11-06_055218.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-06",
+      "player": "Nickeil Alexander-Walker",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-11-06\\picks_2026-11-06_055218.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-06",
+      "player": "Shai Gilgeous-Alexander",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-06\\picks_2026-11-06_055218.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-06",
+      "player": "Dyson Daniels",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 5.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 12.0,
+      "archives": [
+        "output\\archive\\2026-11-06\\picks_2026-11-06.csv",
+        "output\\archive\\2026-11-06\\picks_2026-11-06_055218.csv",
+        "output\\archive\\2026-11-06\\picks_2026-11-06_175336.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-06",
+      "player": "Zach LaVine",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 3.0,
+      "archives": [
+        "output\\archive\\2026-11-06\\picks_2026-11-06.csv",
+        "output\\archive\\2026-11-06\\picks_2026-11-06_175336.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-07",
+      "player": "Victor Wembanyama",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-11-07\\picks_2026-11-07.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_020041.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_073944.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-07",
+      "player": "Toumani Camara",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 0.0,
+      "archives": [
+        "output\\archive\\2026-11-07\\picks_2026-11-07.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_020041.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_073944.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-07",
+      "player": "Mikal Bridges",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-07\\picks_2026-11-07.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_020041.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_073944.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-07",
+      "player": "Stephon Castle",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-07\\picks_2026-11-07.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_020041.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_073944.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-07",
+      "player": "Jalen Brunson",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 9.0,
+      "archives": [
+        "output\\archive\\2026-11-07\\picks_2026-11-07.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_020041.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_073944.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-07",
+      "player": "Wendell Carter Jr.",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 0.0,
+      "archives": [
+        "output\\archive\\2026-11-07\\picks_2026-11-07.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_020041.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_073944.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-07",
+      "player": "Aaron Gordon",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 0.0,
+      "archives": [
+        "output\\archive\\2026-11-07\\picks_2026-11-07.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_020041.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_073944.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-07",
+      "player": "Dylan Harper",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 4.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-07\\picks_2026-11-07.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_020041.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_073944.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-07",
+      "player": "Jamal Murray",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 8.0,
+      "archives": [
+        "output\\archive\\2026-11-07\\picks_2026-11-07_020041.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-07",
+      "player": "Amen Thompson",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 0.0,
+      "archives": [
+        "output\\archive\\2026-11-07\\picks_2026-11-07.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_020041.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_073944.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-07",
+      "player": "Alex Sarr",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 0.0,
+      "archives": [
+        "output\\archive\\2026-11-07\\picks_2026-11-07.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_073944.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-07",
+      "player": "Nickeil Alexander-Walker",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-07\\picks_2026-11-07.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_073944.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-07",
+      "player": "James Harden",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-07\\picks_2026-11-07.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_073944.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-07",
+      "player": "Devin Vassell",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 3.0,
+      "archives": [
+        "output\\archive\\2026-11-07\\picks_2026-11-07.csv",
+        "output\\archive\\2026-11-07\\picks_2026-11-07_073944.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-08",
+      "player": "Norman Powell",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "DNP",
+      "checked_result": "DNP",
+      "checked_actual": null,
+      "archives": [
+        "output\\archive\\2026-11-08\\picks_2026-11-08_074800.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-08",
+      "player": "Tyrese Maxey",
+      "prop": "STL",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 0.0,
+      "archives": [
+        "output\\archive\\2026-11-08\\picks_2026-11-08_074800.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-08",
+      "player": "Nolan Traore",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 4.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-11-08\\picks_2026-11-08.csv",
+        "output\\archive\\2026-11-08\\picks_2026-11-08_074800.csv",
+        "output\\archive\\2026-11-08\\picks_2026-11-08_144917.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-08",
+      "player": "Austin Reaves",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 5.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-08\\picks_2026-11-08_074800.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-08",
+      "player": "VJ Edgecombe",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 3.0,
+      "archives": [
+        "output\\archive\\2026-11-08\\picks_2026-11-08_074800.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-08",
+      "player": "Kris Dunn",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 4.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-08\\picks_2026-11-08.csv",
+        "output\\archive\\2026-11-08\\picks_2026-11-08_074800.csv",
+        "output\\archive\\2026-11-08\\picks_2026-11-08_144917.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-08",
+      "player": "Daniel Gafford",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 3.0,
+      "archives": [
+        "output\\archive\\2026-11-08\\picks_2026-11-08.csv",
+        "output\\archive\\2026-11-08\\picks_2026-11-08_144917.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-08",
+      "player": "Neemias Queta",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-08\\picks_2026-11-08.csv",
+        "output\\archive\\2026-11-08\\picks_2026-11-08_144917.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-09",
+      "player": "Coby White",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 9.0,
+      "archives": [
+        "output\\archive\\2026-11-09\\picks_2026-11-09.csv",
+        "output\\archive\\2026-11-09\\picks_2026-11-09_075217.csv",
+        "output\\archive\\2026-11-09\\picks_2026-11-09_140002.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-09",
+      "player": "Victor Wembanyama",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 8.0,
+      "archives": [
+        "output\\archive\\2026-11-09\\picks_2026-11-09.csv",
+        "output\\archive\\2026-11-09\\picks_2026-11-09_075217.csv",
+        "output\\archive\\2026-11-09\\picks_2026-11-09_140002.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-09",
+      "player": "Grayson Allen",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 6.0,
+      "archives": [
+        "output\\archive\\2026-11-09\\picks_2026-11-09.csv",
+        "output\\archive\\2026-11-09\\picks_2026-11-09_075217.csv",
+        "output\\archive\\2026-11-09\\picks_2026-11-09_140002.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-09",
+      "player": "James Harden",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-09\\picks_2026-11-09.csv",
+        "output\\archive\\2026-11-09\\picks_2026-11-09_075217.csv",
+        "output\\archive\\2026-11-09\\picks_2026-11-09_140002.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-09",
+      "player": "RJ Barrett",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 4.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-11-09\\picks_2026-11-09.csv",
+        "output\\archive\\2026-11-09\\picks_2026-11-09_075217.csv",
+        "output\\archive\\2026-11-09\\picks_2026-11-09_140002.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-09",
+      "player": "Amen Thompson",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 3.0,
+      "archives": [
+        "output\\archive\\2026-11-09\\picks_2026-11-09.csv",
+        "output\\archive\\2026-11-09\\picks_2026-11-09_075217.csv",
+        "output\\archive\\2026-11-09\\picks_2026-11-09_140002.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-09",
+      "player": "Brandin Podziemski",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-09\\picks_2026-11-09.csv",
+        "output\\archive\\2026-11-09\\picks_2026-11-09_075217.csv",
+        "output\\archive\\2026-11-09\\picks_2026-11-09_140002.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-10",
+      "player": "Brook Lopez",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 0.0,
+      "archives": [
+        "output\\archive\\2026-11-10\\picks_2026-11-10.csv",
+        "output\\archive\\2026-11-10\\picks_2026-11-10_074227.csv",
+        "output\\archive\\2026-11-10\\picks_2026-11-10_090819.csv",
+        "output\\archive\\2026-11-10\\picks_2026-11-10_092847.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-10",
+      "player": "Shai Gilgeous-Alexander",
+      "prop": "STL",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 0.0,
+      "archives": [
+        "output\\archive\\2026-11-10\\picks_2026-11-10.csv",
+        "output\\archive\\2026-11-10\\picks_2026-11-10_074227.csv",
+        "output\\archive\\2026-11-10\\picks_2026-11-10_090819.csv",
+        "output\\archive\\2026-11-10\\picks_2026-11-10_092847.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-10",
+      "player": "Toumani Camara",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 3.0,
+      "archives": [
+        "output\\archive\\2026-11-10\\picks_2026-11-10.csv",
+        "output\\archive\\2026-11-10\\picks_2026-11-10_074227.csv",
+        "output\\archive\\2026-11-10\\picks_2026-11-10_090819.csv",
+        "output\\archive\\2026-11-10\\picks_2026-11-10_092847.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-10",
+      "player": "Jalen Brunson",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-11-10\\picks_2026-11-10.csv",
+        "output\\archive\\2026-11-10\\picks_2026-11-10_074227.csv",
+        "output\\archive\\2026-11-10\\picks_2026-11-10_090819.csv",
+        "output\\archive\\2026-11-10\\picks_2026-11-10_092847.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-10",
+      "player": "LeBron James",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-10\\picks_2026-11-10.csv",
+        "output\\archive\\2026-11-10\\picks_2026-11-10_074227.csv",
+        "output\\archive\\2026-11-10\\picks_2026-11-10_090819.csv",
+        "output\\archive\\2026-11-10\\picks_2026-11-10_092847.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-10",
+      "player": "Desmond Bane",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-10\\picks_2026-11-10.csv",
+        "output\\archive\\2026-11-10\\picks_2026-11-10_092847.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-10",
+      "player": "Isaiah Hartenstein",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-10\\picks_2026-11-10.csv",
+        "output\\archive\\2026-11-10\\picks_2026-11-10_092847.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-11",
+      "player": "Victor Wembanyama",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-11\\picks_2026-11-11.csv",
+        "output\\archive\\2026-11-11\\picks_2026-11-11_051051.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-11",
+      "player": "Mikal Bridges",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-11-11\\picks_2026-11-11.csv",
+        "output\\archive\\2026-11-11\\picks_2026-11-11_051051.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-11",
+      "player": "Aaron Gordon",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-11-11\\picks_2026-11-11.csv",
+        "output\\archive\\2026-11-11\\picks_2026-11-11_051051.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-11",
+      "player": "Jalen Brunson",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-11\\picks_2026-11-11.csv",
+        "output\\archive\\2026-11-11\\picks_2026-11-11_051051.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-11",
+      "player": "James Harden",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-11\\picks_2026-11-11.csv",
+        "output\\archive\\2026-11-11\\picks_2026-11-11_051051.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-11",
+      "player": "Ajay Mitchell",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "DNP",
+      "checked_result": "DNP",
+      "checked_actual": null,
+      "archives": [
+        "output\\archive\\2026-11-11\\picks_2026-11-11.csv",
+        "output\\archive\\2026-11-11\\picks_2026-11-11_051051.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-11",
+      "player": "De'Aaron Fox",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 9.0,
+      "archives": [
+        "output\\archive\\2026-11-11\\picks_2026-11-11.csv",
+        "output\\archive\\2026-11-11\\picks_2026-11-11_051051.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-11",
+      "player": "Jamal Murray",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 8.0,
+      "archives": [
+        "output\\archive\\2026-11-11\\picks_2026-11-11.csv",
+        "output\\archive\\2026-11-11\\picks_2026-11-11_051051.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-11",
+      "player": "Stephon Castle",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 5.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 3.0,
+      "archives": [
+        "output\\archive\\2026-11-11\\picks_2026-11-11.csv",
+        "output\\archive\\2026-11-11\\picks_2026-11-11_051051.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-11",
+      "player": "Desmond Bane",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-11-11\\picks_2026-11-11.csv",
+        "output\\archive\\2026-11-11\\picks_2026-11-11_051051.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-12",
+      "player": "Alex Sarr",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-12\\picks_2026-11-12.csv",
+        "output\\archive\\2026-11-12\\picks_2026-11-12_085935.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-12",
+      "player": "Ja'Kobe Walter",
+      "prop": "STL",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-12\\picks_2026-11-12.csv",
+        "output\\archive\\2026-11-12\\picks_2026-11-12_085935.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-12",
+      "player": "Grayson Allen",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 4.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 6.0,
+      "archives": [
+        "output\\archive\\2026-11-12\\picks_2026-11-12.csv",
+        "output\\archive\\2026-11-12\\picks_2026-11-12_085935.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-12",
+      "player": "Cade Cunningham",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 8.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 11.0,
+      "archives": [
+        "output\\archive\\2026-11-12\\picks_2026-11-12.csv",
+        "output\\archive\\2026-11-12\\picks_2026-11-12_085935.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-12",
+      "player": "Trae Young",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 8.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 14.0,
+      "archives": [
+        "output\\archive\\2026-11-12\\picks_2026-11-12.csv",
+        "output\\archive\\2026-11-12\\picks_2026-11-12_085935.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-13",
+      "player": "Victor Wembanyama",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-11-13\\picks_2026-11-13.csv",
+        "output\\archive\\2026-11-13\\picks_2026-11-13_170212_457135.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-13",
+      "player": "Shai Gilgeous-Alexander",
+      "prop": "STL",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-13\\picks_2026-11-13.csv",
+        "output\\archive\\2026-11-13\\picks_2026-11-13_170212_457135.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-13",
+      "player": "James Harden",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 8.0,
+      "archives": [
+        "output\\archive\\2026-11-13\\picks_2026-11-13.csv",
+        "output\\archive\\2026-11-13\\picks_2026-11-13_170212_457135.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-13",
+      "player": "Brandin Podziemski",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 4.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 0.0,
+      "archives": [
+        "output\\archive\\2026-11-13\\picks_2026-11-13.csv",
+        "output\\archive\\2026-11-13\\picks_2026-11-13_170212_457135.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-13",
+      "player": "Jalen Brunson",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 11.0,
+      "archives": [
+        "output\\archive\\2026-11-13\\picks_2026-11-13.csv",
+        "output\\archive\\2026-11-13\\picks_2026-11-13_170212_457135.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-13",
+      "player": "Amen Thompson",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 3.0,
+      "archives": [
+        "output\\archive\\2026-11-13\\picks_2026-11-13.csv",
+        "output\\archive\\2026-11-13\\picks_2026-11-13_170212_457135.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-13",
+      "player": "Jaime Jaquez Jr.",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-13\\picks_2026-11-13.csv",
+        "output\\archive\\2026-11-13\\picks_2026-11-13_170212_457135.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-13",
+      "player": "Davion Mitchell",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 8.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 17.0,
+      "archives": [
+        "output\\archive\\2026-11-13\\picks_2026-11-13.csv",
+        "output\\archive\\2026-11-13\\picks_2026-11-13_170212_457135.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-13",
+      "player": "Bam Adebayo",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 3.0,
+      "archives": [
+        "output\\archive\\2026-11-13\\picks_2026-11-13.csv",
+        "output\\archive\\2026-11-13\\picks_2026-11-13_170212_457135.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-13",
+      "player": "Stephon Castle",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 5.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 6.0,
+      "archives": [
+        "output\\archive\\2026-11-13\\picks_2026-11-13.csv",
+        "output\\archive\\2026-11-13\\picks_2026-11-13_170212_457135.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-13",
+      "player": "Josh Hart",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-13\\picks_2026-11-13.csv",
+        "output\\archive\\2026-11-13\\picks_2026-11-13_170212_457135.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-13",
+      "player": "Alex Caruso",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-13\\picks_2026-11-13.csv",
+        "output\\archive\\2026-11-13\\picks_2026-11-13_170212_457135.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-13",
+      "player": "Giannis Antetokounmpo",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 5.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-11-13\\picks_2026-11-13.csv",
+        "output\\archive\\2026-11-13\\picks_2026-11-13_170212_457135.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-14",
+      "player": "James Harden",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "DNP",
+      "checked_result": "DNP",
+      "checked_actual": null,
+      "archives": [
+        "output\\archive\\2026-11-14\\picks_2026-11-14.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_054551_582869.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_073857_347853.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-14",
+      "player": "Nikola Joki\u0107",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 10.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 10.0,
+      "archives": [
+        "output\\archive\\2026-11-14\\picks_2026-11-14.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_054551_582869.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_073857_347853.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-14",
+      "player": "Aaron Gordon",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-14\\picks_2026-11-14.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_054551_582869.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_073857_347853.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-14",
+      "player": "Cade Cunningham",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 9.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 8.0,
+      "archives": [
+        "output\\archive\\2026-11-14\\picks_2026-11-14.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_054551_582869.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_073857_347853.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-14",
+      "player": "Jarrett Allen",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "DNP",
+      "checked_result": "DNP",
+      "checked_actual": null,
+      "archives": [
+        "output\\archive\\2026-11-14\\picks_2026-11-14.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_054551_582869.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_073857_347853.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-14",
+      "player": "Jamal Murray",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 9.0,
+      "archives": [
+        "output\\archive\\2026-11-14\\picks_2026-11-14.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_054551_582869.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_073857_347853.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-14",
+      "player": "Nolan Traore",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-11-14\\picks_2026-11-14.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_054551_582869.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_073857_347853.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-14",
+      "player": "Julius Randle",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 5.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-14\\picks_2026-11-14_054551_582869.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-14",
+      "player": "Christian Braun",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-14\\picks_2026-11-14.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_054551_582869.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_073857_347853.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-14",
+      "player": "Egor D\u00ebmin",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-11-14\\picks_2026-11-14.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_054551_582869.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_073857_347853.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-14",
+      "player": "Jeremiah Fears",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 5.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 7.0,
+      "archives": [
+        "output\\archive\\2026-11-14\\picks_2026-11-14.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_054551_582869.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_073857_347853.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-14",
+      "player": "Donovan Mitchell",
+      "prop": "STL",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "DNP",
+      "checked_result": "DNP",
+      "checked_actual": null,
+      "archives": [
+        "output\\archive\\2026-11-14\\picks_2026-11-14.csv",
+        "output\\archive\\2026-11-14\\picks_2026-11-14_073857_347853.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-15",
+      "player": "Victor Wembanyama",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-15\\picks_2026-11-15.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_073913_120357.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_093824_212191.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-15",
+      "player": "Amen Thompson",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 4.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 7.0,
+      "archives": [
+        "output\\archive\\2026-11-15\\picks_2026-11-15.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_073913_120357.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_093824_212191.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-15",
+      "player": "Reed Sheppard",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 4.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 6.0,
+      "archives": [
+        "output\\archive\\2026-11-15\\picks_2026-11-15.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_073913_120357.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_093824_212191.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-15",
+      "player": "Alperen Sengun",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 7.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 8.0,
+      "archives": [
+        "output\\archive\\2026-11-15\\picks_2026-11-15.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_073913_120357.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_093824_212191.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-15",
+      "player": "Tari Eason",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-15\\picks_2026-11-15.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_073913_120357.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_093824_212191.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-15",
+      "player": "Kyle Kuzma",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-11-15\\picks_2026-11-15.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_073913_120357.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_093824_212191.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-15",
+      "player": "Paul George",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 6.0,
+      "archives": [
+        "output\\archive\\2026-11-15\\picks_2026-11-15.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_073913_120357.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_093824_212191.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-15",
+      "player": "Jaime Jaquez Jr.",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-15\\picks_2026-11-15.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_073913_120357.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_093824_212191.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-15",
+      "player": "Quentin Grimes",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-15\\picks_2026-11-15.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_073913_120357.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_093824_212191.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-15",
+      "player": "Dyson Daniels",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 5.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-15\\picks_2026-11-15.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_073913_120357.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_093824_212191.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-15",
+      "player": "Jaylen Brown",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-11-15\\picks_2026-11-15.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_073913_120357.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_093824_212191.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-15",
+      "player": "LeBron James",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 11.0,
+      "archives": [
+        "output\\archive\\2026-11-15\\picks_2026-11-15.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_073913_120357.csv",
+        "output\\archive\\2026-11-15\\picks_2026-11-15_093824_212191.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-16",
+      "player": "Jeremiah Fears",
+      "prop": "STL",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 0.0,
+      "archives": [
+        "output\\archive\\2026-11-16\\picks_2026-11-16.csv",
+        "output\\archive\\2026-11-16\\picks_2026-11-16_074148_694528.csv",
+        "output\\archive\\2026-11-16\\picks_2026-11-16_112216_387581.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-16",
+      "player": "De'Anthony Melton",
+      "prop": "STL",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 0.0,
+      "archives": [
+        "output\\archive\\2026-11-16\\picks_2026-11-16.csv",
+        "output\\archive\\2026-11-16\\picks_2026-11-16_074148_694528.csv",
+        "output\\archive\\2026-11-16\\picks_2026-11-16_112216_387581.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-16",
+      "player": "Amen Thompson",
+      "prop": "STL",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "DNP",
+      "checked_result": "DNP",
+      "checked_actual": null,
+      "archives": [
+        "output\\archive\\2026-11-16\\picks_2026-11-16.csv",
+        "output\\archive\\2026-11-16\\picks_2026-11-16_074148_694528.csv",
+        "output\\archive\\2026-11-16\\picks_2026-11-16_112216_387581.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-16",
+      "player": "Alex Sarr",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-11-16\\picks_2026-11-16.csv",
+        "output\\archive\\2026-11-16\\picks_2026-11-16_074148_694528.csv",
+        "output\\archive\\2026-11-16\\picks_2026-11-16_112216_387581.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-16",
+      "player": "Brandin Podziemski",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 4.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 3.0,
+      "archives": [
+        "output\\archive\\2026-11-16\\picks_2026-11-16.csv",
+        "output\\archive\\2026-11-16\\picks_2026-11-16_074148_694528.csv",
+        "output\\archive\\2026-11-16\\picks_2026-11-16_112216_387581.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-16",
+      "player": "Nikola Joki\u0107",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 9.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 7.0,
+      "archives": [
+        "output\\archive\\2026-11-16\\picks_2026-11-16.csv",
+        "output\\archive\\2026-11-16\\picks_2026-11-16_074148_694528.csv",
+        "output\\archive\\2026-11-16\\picks_2026-11-16_112216_387581.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-16",
+      "player": "James Harden",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 10.0,
+      "archives": [
+        "output\\archive\\2026-11-16\\picks_2026-11-16.csv",
+        "output\\archive\\2026-11-16\\picks_2026-11-16_074148_694528.csv",
+        "output\\archive\\2026-11-16\\picks_2026-11-16_112216_387581.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-16",
+      "player": "Aaron Gordon",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-16\\picks_2026-11-16.csv",
+        "output\\archive\\2026-11-16\\picks_2026-11-16_074148_694528.csv",
+        "output\\archive\\2026-11-16\\picks_2026-11-16_112216_387581.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-16",
+      "player": "Saddiq Bey",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 3.0,
+      "archives": [
+        "output\\archive\\2026-11-16\\picks_2026-11-16.csv",
+        "output\\archive\\2026-11-16\\picks_2026-11-16_074148_694528.csv",
+        "output\\archive\\2026-11-16\\picks_2026-11-16_112216_387581.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-16",
+      "player": "Desmond Bane",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-16\\picks_2026-11-16.csv",
+        "output\\archive\\2026-11-16\\picks_2026-11-16_074148_694528.csv",
+        "output\\archive\\2026-11-16\\picks_2026-11-16_112216_387581.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-17",
+      "player": "Victor Wembanyama",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-17\\picks_2026-11-17.csv",
+        "output\\archive\\2026-11-17\\picks_2026-11-17_063203_724440.csv",
+        "output\\archive\\2026-11-17\\picks_2026-11-17_073806_841602.csv",
+        "output\\archive\\2026-11-17\\picks_2026-11-17_094656_025352.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-17",
+      "player": "Ayo Dosunmu",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-17\\picks_2026-11-17.csv",
+        "output\\archive\\2026-11-17\\picks_2026-11-17_063203_724440.csv",
+        "output\\archive\\2026-11-17\\picks_2026-11-17_073806_841602.csv",
+        "output\\archive\\2026-11-17\\picks_2026-11-17_094656_025352.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-17",
+      "player": "Darius Garland",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 7.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 7.0,
+      "archives": [
+        "output\\archive\\2026-11-17\\picks_2026-11-17_063203_724440.csv",
+        "output\\archive\\2026-11-17\\picks_2026-11-17_073806_841602.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-17",
+      "player": "Brandon Miller",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-17\\picks_2026-11-17.csv",
+        "output\\archive\\2026-11-17\\picks_2026-11-17_063203_724440.csv",
+        "output\\archive\\2026-11-17\\picks_2026-11-17_073806_841602.csv",
+        "output\\archive\\2026-11-17\\picks_2026-11-17_094656_025352.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-17",
+      "player": "Luka Don\u010di\u0107",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 8.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 7.0,
+      "archives": [
+        "output\\archive\\2026-11-17\\picks_2026-11-17.csv",
+        "output\\archive\\2026-11-17\\picks_2026-11-17_063203_724440.csv",
+        "output\\archive\\2026-11-17\\picks_2026-11-17_073806_841602.csv",
+        "output\\archive\\2026-11-17\\picks_2026-11-17_094656_025352.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-17",
+      "player": "Cade Cunningham",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 8.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 6.0,
+      "archives": [
+        "output\\archive\\2026-11-17\\picks_2026-11-17_063203_724440.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-17",
+      "player": "Jalen Brunson",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-17\\picks_2026-11-17.csv",
+        "output\\archive\\2026-11-17\\picks_2026-11-17_063203_724440.csv",
+        "output\\archive\\2026-11-17\\picks_2026-11-17_073806_841602.csv",
+        "output\\archive\\2026-11-17\\picks_2026-11-17_094656_025352.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-19",
+      "player": "Victor Wembanyama",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-19\\picks_2026-11-19.csv",
+        "output\\archive\\2026-11-19\\picks_2026-11-19_050644_131207.csv",
+        "output\\archive\\2026-11-19\\picks_2026-11-19_073814_062371.csv",
+        "output\\archive\\2026-11-19\\picks_2026-11-19_160338_244275.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-19",
+      "player": "OG Anunoby",
+      "prop": "STL",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-19\\picks_2026-11-19.csv",
+        "output\\archive\\2026-11-19\\picks_2026-11-19_050644_131207.csv",
+        "output\\archive\\2026-11-19\\picks_2026-11-19_160338_244275.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-19",
+      "player": "Brandin Podziemski",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 4.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-11-19\\picks_2026-11-19.csv",
+        "output\\archive\\2026-11-19\\picks_2026-11-19_050644_131207.csv",
+        "output\\archive\\2026-11-19\\picks_2026-11-19_073814_062371.csv",
+        "output\\archive\\2026-11-19\\picks_2026-11-19_160338_244275.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-19",
+      "player": "Kyle Kuzma",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "DNP",
+      "checked_result": "DNP",
+      "checked_actual": null,
+      "archives": [
+        "output\\archive\\2026-11-19\\picks_2026-11-19_050644_131207.csv",
+        "output\\archive\\2026-11-19\\picks_2026-11-19_073814_062371.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-19",
+      "player": "De'Aaron Fox",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-19\\picks_2026-11-19.csv",
+        "output\\archive\\2026-11-19\\picks_2026-11-19_050644_131207.csv",
+        "output\\archive\\2026-11-19\\picks_2026-11-19_073814_062371.csv",
+        "output\\archive\\2026-11-19\\picks_2026-11-19_160338_244275.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-19",
+      "player": "Stephon Castle",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 7.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 12.0,
+      "archives": [
+        "output\\archive\\2026-11-19\\picks_2026-11-19.csv",
+        "output\\archive\\2026-11-19\\picks_2026-11-19_050644_131207.csv",
+        "output\\archive\\2026-11-19\\picks_2026-11-19_073814_062371.csv",
+        "output\\archive\\2026-11-19\\picks_2026-11-19_160338_244275.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-19",
+      "player": "Ayo Dosunmu",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-19\\picks_2026-11-19.csv",
+        "output\\archive\\2026-11-19\\picks_2026-11-19_050644_131207.csv",
+        "output\\archive\\2026-11-19\\picks_2026-11-19_073814_062371.csv",
+        "output\\archive\\2026-11-19\\picks_2026-11-19_160338_244275.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-19",
+      "player": "De'Anthony Melton",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-19\\picks_2026-11-19.csv",
+        "output\\archive\\2026-11-19\\picks_2026-11-19_160338_244275.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-20",
+      "player": "Jeremiah Fears",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-20\\picks_2026-11-20.csv",
+        "output\\archive\\2026-11-20\\picks_2026-11-20_054437_218168.csv",
+        "output\\archive\\2026-11-20\\picks_2026-11-20_073922_106197.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-20",
+      "player": "Royce O'Neale",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 0.0,
+      "archives": [
+        "output\\archive\\2026-11-20\\picks_2026-11-20.csv",
+        "output\\archive\\2026-11-20\\picks_2026-11-20_054437_218168.csv",
+        "output\\archive\\2026-11-20\\picks_2026-11-20_073922_106197.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-20",
+      "player": "Onyeka Okongwu",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-20\\picks_2026-11-20.csv",
+        "output\\archive\\2026-11-20\\picks_2026-11-20_054437_218168.csv",
+        "output\\archive\\2026-11-20\\picks_2026-11-20_073922_106197.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-20",
+      "player": "Cade Cunningham",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 8.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 9.0,
+      "archives": [
+        "output\\archive\\2026-11-20\\picks_2026-11-20.csv",
+        "output\\archive\\2026-11-20\\picks_2026-11-20_054437_218168.csv",
+        "output\\archive\\2026-11-20\\picks_2026-11-20_073922_106197.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-20",
+      "player": "Jaxson Hayes",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 0.0,
+      "archives": [
+        "output\\archive\\2026-11-20\\picks_2026-11-20.csv",
+        "output\\archive\\2026-11-20\\picks_2026-11-20_054437_218168.csv",
+        "output\\archive\\2026-11-20\\picks_2026-11-20_073922_106197.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-20",
+      "player": "Collin Gillespie",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-20\\picks_2026-11-20.csv",
+        "output\\archive\\2026-11-20\\picks_2026-11-20_054437_218168.csv",
+        "output\\archive\\2026-11-20\\picks_2026-11-20_073922_106197.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-20",
+      "player": "Nolan Traore",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-11-20\\picks_2026-11-20.csv",
+        "output\\archive\\2026-11-20\\picks_2026-11-20_054437_218168.csv",
+        "output\\archive\\2026-11-20\\picks_2026-11-20_073922_106197.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-20",
+      "player": "Kyshawn George",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 4.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-20\\picks_2026-11-20.csv",
+        "output\\archive\\2026-11-20\\picks_2026-11-20_054437_218168.csv",
+        "output\\archive\\2026-11-20\\picks_2026-11-20_073922_106197.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-20",
+      "player": "Kenrich Williams",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-20\\picks_2026-11-20.csv",
+        "output\\archive\\2026-11-20\\picks_2026-11-20_054437_218168.csv",
+        "output\\archive\\2026-11-20\\picks_2026-11-20_073922_106197.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-20",
+      "player": "Zion Williamson",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 7.0,
+      "archives": [
+        "output\\archive\\2026-11-20\\picks_2026-11-20.csv",
+        "output\\archive\\2026-11-20\\picks_2026-11-20_054437_218168.csv",
+        "output\\archive\\2026-11-20\\picks_2026-11-20_073922_106197.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-21",
+      "player": "Kyle Kuzma",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-21\\picks_2026-11-21.csv",
+        "output\\archive\\2026-11-21\\picks_2026-11-21_053650_714555.csv",
+        "output\\archive\\2026-11-21\\picks_2026-11-21_073855_623787.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-21",
+      "player": "Jeremiah Fears",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 5.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-21\\picks_2026-11-21.csv",
+        "output\\archive\\2026-11-21\\picks_2026-11-21_053650_714555.csv",
+        "output\\archive\\2026-11-21\\picks_2026-11-21_073855_623787.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-21",
+      "player": "Cedric Coward",
+      "prop": "STL",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-21\\picks_2026-11-21.csv",
+        "output\\archive\\2026-11-21\\picks_2026-11-21_073855_623787.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-22",
+      "player": "Anthony Davis",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-22\\picks_2026-11-22.csv",
+        "output\\archive\\2026-11-22\\picks_2026-11-22_074131_831676.csv",
+        "output\\archive\\2026-11-22\\picks_2026-11-22_075506_599289.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-22",
+      "player": "Alex Sarr",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-22\\picks_2026-11-22.csv",
+        "output\\archive\\2026-11-22\\picks_2026-11-22_074131_831676.csv",
+        "output\\archive\\2026-11-22\\picks_2026-11-22_075506_599289.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-22",
+      "player": "Bam Adebayo",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 12.0,
+      "archives": [
+        "output\\archive\\2026-11-22\\picks_2026-11-22.csv",
+        "output\\archive\\2026-11-22\\picks_2026-11-22_074131_831676.csv",
+        "output\\archive\\2026-11-22\\picks_2026-11-22_075506_599289.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-22",
+      "player": "Jalen Brunson",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 7.0,
+      "archives": [
+        "output\\archive\\2026-11-22\\picks_2026-11-22.csv",
+        "output\\archive\\2026-11-22\\picks_2026-11-22_074131_831676.csv",
+        "output\\archive\\2026-11-22\\picks_2026-11-22_075506_599289.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-22",
+      "player": "Jamal Murray",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 7.0,
+      "archives": [
+        "output\\archive\\2026-11-22\\picks_2026-11-22.csv",
+        "output\\archive\\2026-11-22\\picks_2026-11-22_074131_831676.csv",
+        "output\\archive\\2026-11-22\\picks_2026-11-22_075506_599289.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-22",
+      "player": "Naji Marshall",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 4.0,
+      "archives": [
+        "output\\archive\\2026-11-22\\picks_2026-11-22.csv",
+        "output\\archive\\2026-11-22\\picks_2026-11-22_074131_831676.csv",
+        "output\\archive\\2026-11-22\\picks_2026-11-22_075506_599289.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-22",
+      "player": "Cade Cunningham",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 8.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 15.0,
+      "archives": [
+        "output\\archive\\2026-11-22\\picks_2026-11-22.csv",
+        "output\\archive\\2026-11-22\\picks_2026-11-22_074131_831676.csv",
+        "output\\archive\\2026-11-22\\picks_2026-11-22_075506_599289.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-23",
+      "player": "Rudy Gobert",
+      "prop": "BLK",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 0.0,
+      "archives": [
+        "output\\archive\\2026-11-23\\picks_2026-11-23.csv",
+        "output\\archive\\2026-11-23\\picks_2026-11-23_014013_037712.csv",
+        "output\\archive\\2026-11-23\\picks_2026-11-23_123825_638900.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-23",
+      "player": "Jaden McDaniels",
+      "prop": "STL",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 2.0,
+      "archives": [
+        "output\\archive\\2026-11-23\\picks_2026-11-23.csv",
+        "output\\archive\\2026-11-23\\picks_2026-11-23_014013_037712.csv",
+        "output\\archive\\2026-11-23\\picks_2026-11-23_074028_994909.csv",
+        "output\\archive\\2026-11-23\\picks_2026-11-23_123825_638900.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-23",
+      "player": "Luka Don\u010di\u0107",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 8.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 8.0,
+      "archives": [
+        "output\\archive\\2026-11-23\\picks_2026-11-23_014013_037712.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-23",
+      "player": "Darryn Peterson",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 5.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-23\\picks_2026-11-23_014013_037712.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-23",
+      "player": "Pascal Siakam",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 3.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-23\\picks_2026-11-23_014013_037712.csv",
+        "output\\archive\\2026-11-23\\picks_2026-11-23_074028_994909.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-23",
+      "player": "Jeremiah Fears",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 5.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 11.0,
+      "archives": [
+        "output\\archive\\2026-11-23\\picks_2026-11-23.csv",
+        "output\\archive\\2026-11-23\\picks_2026-11-23_014013_037712.csv",
+        "output\\archive\\2026-11-23\\picks_2026-11-23_074028_994909.csv",
+        "output\\archive\\2026-11-23\\picks_2026-11-23_123825_638900.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-23",
+      "player": "LeBron James",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 3.0,
+      "archives": [
+        "output\\archive\\2026-11-23\\picks_2026-11-23.csv",
+        "output\\archive\\2026-11-23\\picks_2026-11-23_014013_037712.csv",
+        "output\\archive\\2026-11-23\\picks_2026-11-23_123825_638900.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-23",
+      "player": "Devin Booker",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 5.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 8.0,
+      "archives": [
+        "output\\archive\\2026-11-23\\picks_2026-11-23_074028_994909.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-24",
+      "player": "Tristan da Silva",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 1.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 1.0,
+      "archives": [
+        "output\\archive\\2026-11-24\\picks_2026-11-24.csv",
+        "output\\archive\\2026-11-24\\picks_2026-11-24_073845_650968.csv",
+        "output\\archive\\2026-11-24\\picks_2026-11-24_115437_320393.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-24",
+      "player": "Jamal Murray",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 6.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 3.0,
+      "archives": [
+        "output\\archive\\2026-11-24\\picks_2026-11-24.csv",
+        "output\\archive\\2026-11-24\\picks_2026-11-24_073845_650968.csv",
+        "output\\archive\\2026-11-24\\picks_2026-11-24_115437_320393.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-24",
+      "player": "Nikola Joki\u0107",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 9.5,
+      "stored_result": "WIN",
+      "checked_result": "WIN",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-24\\picks_2026-11-24_073845_650968.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-24",
+      "player": "Kevin Huerter",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 2.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 5.0,
+      "archives": [
+        "output\\archive\\2026-11-24\\picks_2026-11-24.csv",
+        "output\\archive\\2026-11-24\\picks_2026-11-24_073845_650968.csv",
+        "output\\archive\\2026-11-24\\picks_2026-11-24_115437_320393.csv"
+      ],
+      "timing": "pre-tip"
+    },
+    {
+      "game_date": "2026-11-24",
+      "player": "Daniss Jenkins",
+      "prop": "AST",
+      "direction": "UNDER",
+      "line": 4.5,
+      "stored_result": "LOSS",
+      "checked_result": "LOSS",
+      "checked_actual": 10.0,
+      "archives": [
+        "output\\archive\\2026-11-24\\picks_2026-11-24_073845_650968.csv"
+      ],
+      "timing": "pre-tip"
+    }
+  ],
+  "limitations": [
+    "Grades independently recomputed against local box-score cache, not newly fetched official data.",
+    "DNP means player absent from that completed date in the stored box-score feed, following the existing rule.",
+    "32 season picks lack a complete published-at/tip timestamp pair; archive membership still exists.",
+    "Candidate rankings reconstructed later are not evidence those exact cards were published."
+  ]
+}

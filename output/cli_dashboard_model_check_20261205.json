@@ -1,0 +1,127 @@
+{
+  "as_of": "2026-12-05 early run, graded through Dec 4",
+  "tracked_record": {
+    "w": 161,
+    "l": 100,
+    "dnp": 13,
+    "pending": 0
+  },
+  "tracked_hypothetical_flat_unit_roi": 0.04767631455380518,
+  "roi_date_bootstrap_95": [
+    -0.0386325971107825,
+    0.13612282576413334
+  ],
+  "ast_candidate": {
+    "always_under_accuracy": 0.48627450980392156,
+    "candidate_accuracy": 0.563921568627451,
+    "candidate_minus_always_under": 0.07764705882352946,
+    "candidate_minus_always_under_ci95": [
+      0.034327618765926465,
+      0.11750608851440249
+    ],
+    "candidate_minus_production": 0.016470588235294126,
+    "candidate_minus_production_ci95": [
+      0.001377363102072368,
+      0.03214645685232532
+    ],
+    "dates": 22,
+    "production_accuracy": 0.5474509803921569,
+    "prop": "ast",
+    "rows": 1275
+  },
+  "whole_candidate": {
+    "always_under_accuracy": 0.5166649361437027,
+    "candidate_accuracy": 0.5171840930329146,
+    "candidate_minus_always_under": 0.0005191568892118914,
+    "candidate_minus_always_under_ci95": [
+      -0.021996840387044633,
+      0.021855041832621207
+    ],
+    "candidate_minus_production": -0.00934482400581449,
+    "candidate_minus_production_ci95": [
+      -0.015931238588266887,
+      -0.003412756263178199
+    ],
+    "dates": 22,
+    "production_accuracy": 0.5265289170387291,
+    "prop": "ALL",
+    "rows": 9631
+  },
+  "availability_holdout": {
+    "availability_brier": 0.11184656148093142,
+    "availability_log_loss": 0.36553851764688194,
+    "availability_auc": 0.8850714110405106,
+    "availability_accuracy": 0.8464338110822707,
+    "unavailable_average_precision": 0.7932305446223394,
+    "unavailable_precision_at_050": 0.7700103650811931,
+    "unavailable_recall_at_050": 0.6598894591393605,
+    "conditional_minutes_mae": 4.82706573899802,
+    "conditional_minutes_rmse": 6.311429820992744,
+    "conditional_baseline_mae": 5.027537663295407,
+    "expected_minutes_mae": 6.2923957914988105,
+    "expected_minutes_rmse": 8.789102435504198,
+    "expected_baseline_mae": 7.275844861467138,
+    "expected_baseline_rmse": 9.932911812834615,
+    "expected_last_status_baseline_mae": 6.157248523492457,
+    "expected_last_status_baseline_rmse": 9.877959248487647,
+    "strongest_expected_baseline_mae": 6.157248523492457,
+    "strongest_expected_baseline_rmse": 9.877959248487647,
+    "hard_gated_minutes_mae": 5.964107508137755,
+    "hard_gated_minutes_rmse": 9.571855140758567,
+    "hard_gated_mae_improvement": 0.19314101535470218,
+    "soft_expected_rmse_improvement": 1.0888568129834493,
+    "conditional_within_3": 0.40779077117572693,
+    "conditional_within_5": 0.6146096713021492,
+    "availability_baseline_brier": 0.14624698042777157,
+    "availability_brier_improvement": 0.03440041894684015,
+    "conditional_mae_improvement": 0.20047192429738647,
+    "expected_mae_improvement": 0.9834490699683274
+  },
+  "availability_live_enabled": false,
+  "replacement": {
+    "dates": 9,
+    "selected_binary": 439,
+    "roi": -0.051523234624145764,
+    "passed": false,
+    "log_loss_difference_95": [
+      -0.0019788470541244074,
+      0.0020997694506520877
+    ]
+  },
+  "caveats": [
+    "Tracked season record spans earlier variable-size cards and later frozen morning confidence cards.",
+    "Flat-unit returns are hypothetical at recorded prices, not actual wager results.",
+    "Per-prop candidate comparisons are multiple hypotheses; AST result warrants fresh validation, not automatic promotion.",
+    "Availability/minutes component gains do not by themselves demonstrate better prop selection."
+  ],
+  "sources": {
+    "tracked_picks_history.csv": "c47af9b1faa416331d4e60afbd669397a48a7ef0b0867bc98ad4888cd28eb638",
+    "candidate_future_holdout_summary.json": "afbd04bcbf45e6431f1532473dabfd30f2791646699000a97473a0d9b949c8ca",
+    "availability_minutes_validation_summary.json": "237d91d4369a79117be1a34588cb218395033f89cbd5aa759085915d9eeb55a0",
+    "two_sided_release.json": "e10e99e35262e2971a3ea92e3f641fd0ee87af80aca1de661023d03ec658cb9e"
+  },
+  "roi_method": {
+    "stake": "hypothetical flat 1 unit per binary result at recorded odds",
+    "exclude": [
+      "DNP",
+      "PUSH",
+      "PENDING"
+    ],
+    "bootstrap_cluster": "game_date",
+    "resamples": 10000,
+    "seed": 1205,
+    "aggregation": "sum resampled date profits / sum resampled date binary-pick counts"
+  },
+  "local_dashboard_comparison": {
+    "generated_at": "2026-12-05T04:44:34",
+    "record": [
+      161,
+      100
+    ],
+    "pending": 0,
+    "matches_cli_record": true,
+    "today_card_date": "2026-12-05",
+    "today_tracked_card_count": 0,
+    "morning_freeze": "07:30 America/Chicago"
+  }
+}

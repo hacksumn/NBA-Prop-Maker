@@ -1,0 +1,24 @@
+{
+  "status": 200,
+  "version_status": 200,
+  "version_matches": true,
+  "version_cache_control": "no-store",
+  "record_status": {
+    "checked_at": "2026-12-03T12:46:16.737667-06:00",
+    "last_graded_slate": "2026-12-02",
+    "latest_logged_slate": "2026-12-03",
+    "expected_completed_slate": "2026-12-02",
+    "overdue_dates": [],
+    "warnings": [],
+    "state": "ok",
+    "totals": {
+      "w": 152,
+      "l": 95,
+      "dnp": 13,
+      "pending": 10
+    },
+    "updated_at": "2026-12-03T12:46:12.728360-06:00"
+  },
+  "page_errors": [],
+  "desktop_mobile_fit": true
+}

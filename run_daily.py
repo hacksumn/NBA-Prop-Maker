@@ -253,7 +253,7 @@ def _summarise_live_pick_outputs():
         return
 
     if len(picks) == 0:
-        _warn("Live card is empty after Step 9")
+        logger.info("  Betting export: 0 filtered picks. The logged confidence card and record follow in Step 10.")
     else:
         _ok(f"Live card: {len(picks)} picks -> {PICKS_LATEST.name}")
         if "publish_tier" in picks.columns:
@@ -316,7 +316,7 @@ def _summarise_live_pick_outputs():
         return
 
     if len(slips) == 0:
-        _warn("No betslips were generated from the current live card")
+        logger.info("  No betting slips exported from the filtered betting card")
     else:
         _ok(f"Live betslips: {len(slips)} slips -> {BETSLIPS_LATEST.name}")
         if "slip_type" in slips.columns:
@@ -1085,7 +1085,7 @@ def _log_last_slate_results(hist):
         pct = f"{n_w / decided * 100:.1f}%" if decided else "n/a"
 
         logger.info("")
-        logger.info(f"  ── Last slate's picks: {last_date} ({len(day)} picks) ─────────────")
+        logger.info(f"  ── Last published betting card: {last_date} ({len(day)} picks) ─────────────")
         logger.info(f"  {'W/L':<4} {'PLAYER':<24} {'PROP':<5} {'DIR':<6} {'LINE':>6} {'ACTUAL':>7}")
         for (_, row), res in zip(day.iterrows(), results):
             mark = marks.get(res, "?")
@@ -1097,7 +1097,7 @@ def _log_last_slate_results(hist):
                 f"  {mark:<4} {player:<24} {str(row.get('prop', '')):<5} "
                 f"{str(row.get('direction', '')):<6} {line:>6} {actual:>7}"
             )
-        summary = f"  Record {last_date}: {n_w}W / {n_l}L / {n_p}P ({pct})"
+        summary = f"  Published card {last_date}: {n_w}W / {n_l}L / {n_p}P ({pct})"
         if n_dnp:
             summary += f", {n_dnp} DNP"
         if n_open:
@@ -2852,6 +2852,11 @@ def _run_pipeline() -> int:
 
     if not args.lines_only and not args.logs_only:
         step9_generate_picks(args, errors)
+        _run_python_step(
+            "10", "Save and check daily logged-pick results",
+            ["scripts/update_tracked_record.py"] + (["--upstream-failed"] if errors else []), errors,
+            "Daily logged-pick results", "Daily logged-pick results saved and checked",
+        )
 
     # ── Summary ───────────────────────────────────────────────────────────────
     elapsed = time.time() - start_time

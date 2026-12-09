@@ -1,0 +1,164 @@
+{
+  "method": "chronological_calibration_fit_then_latest_date_holdout",
+  "oof_path": "C:\\Users\\jakep\\Downloads\\Fresh_Start_NBA\\models\\weekly_candidates\\full_layers_20261129_150252\\probability_oof_advanced.csv",
+  "oof_sha256": "a2b1bac4fad86253d497579b44c432668a0ba8656999396e7e7dccc184bdc719",
+  "development": {
+    "date_min": "2026-02-19",
+    "date_max": "2026-11-06",
+    "dates": 94
+  },
+  "holdout": {
+    "date_min": "2026-11-07",
+    "date_max": "2026-11-28",
+    "dates": 20
+  },
+  "declared_floors": {
+    "ast": 0.6,
+    "blk": 0.7,
+    "stl": 0.7,
+    "trb": 0.55,
+    "tov": 0.55
+  },
+  "production_lanes": [
+    "ast",
+    "blk",
+    "stl"
+  ],
+  "scope_caveat": "These are frozen real-line OOF rows, not a new unseen NBA season and not a PrizePicks-standard-only closing-line panel. The test supports ranking and abstention policy; it is not a guaranteed future win-rate claim.",
+  "results": {
+    "development": {
+      "production_lanes_combined": {
+        "n": 268,
+        "dates": 94,
+        "hit_rate": 0.7761194029850746,
+        "matched_random_under_rate": 0.639206073722655,
+        "lift": 0.13691332926241956,
+        "lift_ci95_low": 0.08963135629109101,
+        "lift_ci95_high": 0.1841953022337481
+      },
+      "all_declared_lanes_combined": {
+        "n": 416,
+        "dates": 94,
+        "hit_rate": 0.7331730769230769,
+        "matched_random_under_rate": 0.5998641178163484,
+        "lift": 0.1333089591067285,
+        "lift_ci95_low": 0.09269381889546194,
+        "lift_ci95_high": 0.17392409931799505
+      },
+      "per_target": {
+        "ast": {
+          "n": 94,
+          "dates": 94,
+          "hit_rate": 0.648936170212766,
+          "matched_random_under_rate": 0.5688829316697163,
+          "lift": 0.08005323854304965,
+          "lift_ci95_low": -0.015260394009666986,
+          "lift_ci95_high": 0.17536687109576626
+        },
+        "blk": {
+          "n": 90,
+          "dates": 90,
+          "hit_rate": 0.8666666666666667,
+          "matched_random_under_rate": 0.6906115759904933,
+          "lift": 0.17605509067617336,
+          "lift_ci95_low": 0.1107979520079396,
+          "lift_ci95_high": 0.24131222934440713
+        },
+        "stl": {
+          "n": 84,
+          "dates": 84,
+          "hit_rate": 0.8214285714285714,
+          "matched_random_under_rate": 0.6628236945425455,
+          "lift": 0.1586048768860259,
+          "lift_ci95_low": 0.07863106128012015,
+          "lift_ci95_high": 0.23857869249193164
+        },
+        "trb": {
+          "n": 94,
+          "dates": 94,
+          "hit_rate": 0.5957446808510638,
+          "matched_random_under_rate": 0.5306402221146361,
+          "lift": 0.06510445873642765,
+          "lift_ci95_low": -0.03507800299796074,
+          "lift_ci95_high": 0.16528692047081603
+        },
+        "tov": {
+          "n": 54,
+          "dates": 54,
+          "hit_rate": 0.7592592592592593,
+          "matched_random_under_rate": 0.5251123032435852,
+          "lift": 0.23414695601567412,
+          "lift_ci95_low": 0.12632281779305093,
+          "lift_ci95_high": 0.3419710942382973
+        }
+      }
+    },
+    "holdout": {
+      "production_lanes_combined": {
+        "n": 54,
+        "dates": 20,
+        "hit_rate": 0.6851851851851852,
+        "matched_random_under_rate": 0.5789791827077646,
+        "lift": 0.10620600247742056,
+        "lift_ci95_low": -0.013685815280889843,
+        "lift_ci95_high": 0.22609782023573094
+      },
+      "all_declared_lanes_combined": {
+        "n": 74,
+        "dates": 20,
+        "hit_rate": 0.7162162162162162,
+        "matched_random_under_rate": 0.5672333740765694,
+        "lift": 0.14898284213964683,
+        "lift_ci95_low": 0.047741029497203546,
+        "lift_ci95_high": 0.2502246547820901
+      },
+      "per_target": {
+        "ast": {
+          "n": 20,
+          "dates": 20,
+          "hit_rate": 0.55,
+          "matched_random_under_rate": 0.4988477228055473,
+          "lift": 0.05115227719445266,
+          "lift_ci95_low": -0.16324170285568979,
+          "lift_ci95_high": 0.2655462572445951
+        },
+        "blk": {
+          "n": 19,
+          "dates": 19,
+          "hit_rate": 0.6842105263157895,
+          "matched_random_under_rate": 0.6206273258904839,
+          "lift": 0.06358320042530569,
+          "lift_ci95_low": -0.1424981162374519,
+          "lift_ci95_high": 0.26966451708806327
+        },
+        "stl": {
+          "n": 15,
+          "dates": 15,
+          "hit_rate": 0.8666666666666667,
+          "matched_random_under_rate": 0.6330668145459434,
+          "lift": 0.23359985212072326,
+          "lift_ci95_low": 0.04029928083022247,
+          "lift_ci95_high": 0.42690042341122403
+        },
+        "trb": {
+          "n": 20,
+          "dates": 20,
+          "hit_rate": 0.8,
+          "matched_random_under_rate": 0.5355196907723421,
+          "lift": 0.26448030922765786,
+          "lift_ci95_low": 0.08075462033885583,
+          "lift_ci95_high": 0.4482059981164599
+        },
+        "tov": {
+          "n": 0,
+          "dates": 0,
+          "hit_rate": null,
+          "matched_random_under_rate": null,
+          "lift": null,
+          "lift_ci95_low": null,
+          "lift_ci95_high": null
+        }
+      }
+    }
+  }
+}

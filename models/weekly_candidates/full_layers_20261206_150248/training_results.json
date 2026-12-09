@@ -1,0 +1,2448 @@
+{
+  "pts": {
+    "target": "pts",
+    "avg_mae": 4.781401078394416,
+    "avg_rmse": 6.187342300468747,
+    "avg_bet_accuracy": 0.4965153145659873,
+    "avg_proxy_bet_accuracy": 0.5294306129624076,
+    "avg_all_line_bet_accuracy": 0.5241033312166931,
+    "n_features_original": 186,
+    "n_features_selected": 29,
+    "n_samples": 58374,
+    "n_real_lines": 9755,
+    "n_proxy_lines": 48619,
+    "n_cal_records": 9755,
+    "oof_bias": -0.005896273386158099,
+    "real_line_summary": {
+      "n_records": 9755,
+      "hit_rate": 0.49707842132239877,
+      "avg_edge": 0.05691594090038124,
+      "avg_abs_edge": 1.497670816385226,
+      "avg_actual_minus_line": 0.24866735007688365,
+      "clv_corr": 0.036472431759242675,
+      "bucket_summary": [
+        {
+          "label": "UNDER >=3",
+          "lower": null,
+          "upper": -3.0,
+          "n": 643,
+          "hit_rate": 0.5443234836702955,
+          "avg_edge": -4.457718316016835,
+          "avg_actual_minus_line": -0.32931570762052875
+        },
+        {
+          "label": "UNDER 2-3",
+          "lower": -3.0,
+          "upper": -2.0,
+          "n": 634,
+          "hit_rate": 0.5205047318611987,
+          "avg_edge": -2.4374060316936847,
+          "avg_actual_minus_line": 0.0583596214511041
+        },
+        {
+          "label": "UNDER 1-2",
+          "lower": -2.0,
+          "upper": -1.0,
+          "n": 1174,
+          "hit_rate": 0.5178875638841567,
+          "avg_edge": -1.4490382468895746,
+          "avg_actual_minus_line": 0.20464224872231687
+        },
+        {
+          "label": "UNDER 0-1",
+          "lower": -1.0,
+          "upper": 0.0,
+          "n": 1963,
+          "hit_rate": 0.5053489556800815,
+          "avg_edge": -0.4658597565136771,
+          "avg_actual_minus_line": 0.24439633214467651
+        },
+        {
+          "label": "OVER  0-1",
+          "lower": 0.0,
+          "upper": 1.0,
+          "n": 2311,
+          "hit_rate": 0.4707918649935093,
+          "avg_edge": 0.5032502552767882,
+          "avg_actual_minus_line": 0.13414106447425356
+        },
+        {
+          "label": "OVER  1-2",
+          "lower": 1.0,
+          "upper": 2.0,
+          "n": 1720,
+          "hit_rate": 0.4994186046511628,
+          "avg_edge": 1.4535524127627788,
+          "avg_actual_minus_line": 0.6097383720930233
+        },
+        {
+          "label": "OVER  2-3",
+          "lower": 2.0,
+          "upper": 3.0,
+          "n": 819,
+          "hit_rate": 0.48717948717948717,
+          "avg_edge": 2.420385043805984,
+          "avg_actual_minus_line": 0.3543956043956044
+        },
+        {
+          "label": "OVER  >=3",
+          "lower": 3.0,
+          "upper": null,
+          "n": 491,
+          "hit_rate": 0.45417515274949083,
+          "avg_edge": 3.945173254351956,
+          "avg_actual_minus_line": 0.4714867617107943
+        }
+      ],
+      "direction_summary": [
+        {
+          "label": "under_edges",
+          "n": 4414,
+          "hit_rate": 0.5165382872677843,
+          "avg_edge": -1.5920439295825395,
+          "avg_actual_minus_line": 0.12352741277752605
+        },
+        {
+          "label": "over_edges",
+          "n": 5341,
+          "hit_rate": 0.48099606815203144,
+          "avg_edge": 1.4196773841341601,
+          "avg_actual_minus_line": 0.35208762404044186
+        },
+        {
+          "label": "strong_edges_abs_ge_2",
+          "n": 2587,
+          "hit_rate": 0.5032856590645536,
+          "avg_edge": -0.19027942888624236,
+          "avg_actual_minus_line": 0.13413219945883262
+        },
+        {
+          "label": "strong_edges_abs_ge_3",
+          "n": 1134,
+          "hit_rate": 0.5052910052910053,
+          "avg_edge": -0.8194292851075968,
+          "avg_actual_minus_line": 0.017416225749559082
+        }
+      ]
+    },
+    "market_edge_summary": {
+      "n_records": 7507,
+      "hit_rate": 0.4898095111229519,
+      "avg_edge": 0.5698352779836292,
+      "avg_abs_edge": 1.3783108353264584,
+      "avg_actual_minus_line": 0.26451978153723193,
+      "clv_corr": 0.009055805529717078,
+      "bucket_summary": [
+        {
+          "label": "UNDER >=3",
+          "lower": null,
+          "upper": -3.0,
+          "n": 175,
+          "hit_rate": 0.5657142857142857,
+          "avg_edge": -4.009465992791312,
+          "avg_actual_minus_line": -0.1657142857142857
+        },
+        {
+          "label": "UNDER 2-3",
+          "lower": -3.0,
+          "upper": -2.0,
+          "n": 262,
+          "hit_rate": 0.4618320610687023,
+          "avg_edge": -2.421824277812288,
+          "avg_actual_minus_line": 0.41030534351145037
+        },
+        {
+          "label": "UNDER 1-2",
+          "lower": -2.0,
+          "upper": -1.0,
+          "n": 701,
+          "hit_rate": 0.5164051355206848,
+          "avg_edge": -1.4209520872921475,
+          "avg_actual_minus_line": 0.39942938659058486
+        },
+        {
+          "label": "UNDER 0-1",
+          "lower": -1.0,
+          "upper": 0.0,
+          "n": 1547,
+          "hit_rate": 0.5164835164835165,
+          "avg_edge": -0.4540084562179799,
+          "avg_actual_minus_line": 0.17550096961861666
+        },
+        {
+          "label": "OVER  0-1",
+          "lower": 0.0,
+          "upper": 1.0,
+          "n": 2032,
+          "hit_rate": 0.47244094488188976,
+          "avg_edge": 0.5049102847592943,
+          "avg_actual_minus_line": 0.3062253937007874
+        },
+        {
+          "label": "OVER  1-2",
+          "lower": 1.0,
+          "upper": 2.0,
+          "n": 1468,
+          "hit_rate": 0.48978201634877383,
+          "avg_edge": 1.455942498728105,
+          "avg_actual_minus_line": 0.24608310626702998
+        },
+        {
+          "label": "OVER  2-3",
+          "lower": 2.0,
+          "upper": 3.0,
+          "n": 781,
+          "hit_rate": 0.471190781049936,
+          "avg_edge": 2.4386113303571597,
+          "avg_actual_minus_line": 0.3313060179257362
+        },
+        {
+          "label": "OVER  >=3",
+          "lower": 3.0,
+          "upper": null,
+          "n": 541,
+          "hit_rate": 0.4602587800369686,
+          "avg_edge": 4.148816452008739,
+          "avg_actual_minus_line": 0.2097966728280961
+        }
+      ],
+      "direction_summary": [
+        {
+          "label": "under_edges",
+          "n": 2685,
+          "hit_rate": 0.5143389199255121,
+          "avg_edge": -1.130209685097322,
+          "avg_actual_minus_line": 0.2346368715083799
+        },
+        {
+          "label": "over_edges",
+          "n": 4822,
+          "hit_rate": 0.4761509746992949,
+          "avg_edge": 1.5164592360658262,
+          "avg_actual_minus_line": 0.28115927001244295
+        },
+        {
+          "label": "strong_edges_abs_ge_2",
+          "n": 1759,
+          "hit_rate": 0.4758385446276293,
+          "avg_edge": 1.599141921557914,
+          "avg_actual_minus_line": 0.2562535531552018
+        },
+        {
+          "label": "strong_edges_abs_ge_3",
+          "n": 716,
+          "hit_rate": 0.4860335195530726,
+          "avg_edge": 2.1548228377070506,
+          "avg_actual_minus_line": 0.1180167597765363
+        }
+      ]
+    },
+    "market_edge_sign_accuracy": 0.4898095111229519,
+    "meta_summary": {
+      "n_records": 5381,
+      "positive_rate": 0.5019513101653967,
+      "auc": 0.4991159299761835,
+      "top_prob_threshold": 0.6,
+      "top_prob_n": 1066,
+      "top_prob_hit_rate": 0.48592870544090055
+    },
+    "blend_summary": {
+      "base_models": [
+        "xgb",
+        "etr",
+        "bayes",
+        "fp"
+      ],
+      "coefficients": {
+        "xgb": 0.027001268797880524,
+        "etr": 0.2596429634235047,
+        "bayes": 0.7186691879088211,
+        "fp": 0.0
+      },
+      "intercept": -0.13929686602337554,
+      "n_oof_rows": 39451
+    },
+    "probability_summary": {
+      "kind": "quantile_probability_sidecar",
+      "n_oof_rows": 47730,
+      "n_real_line_rows": 9755,
+      "pinball_loss": {
+        "q10": 0.8820039529943445,
+        "q25": 1.7415180447196814,
+        "q50": 2.359043171299426,
+        "q75": 2.0183514466925185,
+        "q90": 1.1919210904732647
+      },
+      "raw_probability_metrics": {
+        "n_records": 9755,
+        "positive_rate": 0.4821117375704767,
+        "brier": 0.2624036570951199,
+        "log_loss": 0.7259140189470004,
+        "ece": 0.08934057634486083
+      }
+    }
+  },
+  "trb": {
+    "target": "trb",
+    "avg_mae": 1.9833151342647803,
+    "avg_rmse": 2.5955788349383515,
+    "avg_bet_accuracy": 0.5288611986888119,
+    "avg_proxy_bet_accuracy": 0.5083904107194421,
+    "avg_all_line_bet_accuracy": 0.5154137993143768,
+    "n_features_original": 186,
+    "n_features_selected": 7,
+    "n_samples": 58374,
+    "n_real_lines": 9079,
+    "n_proxy_lines": 49295,
+    "n_cal_records": 9079,
+    "oof_bias": -0.004176204945301699,
+    "real_line_summary": {
+      "n_records": 9079,
+      "hit_rate": 0.5284722987113118,
+      "avg_edge": -0.03415077515065188,
+      "avg_abs_edge": 0.6064152946682971,
+      "avg_actual_minus_line": 0.0351911003414473,
+      "clv_corr": 0.05553064160750245,
+      "bucket_summary": [
+        {
+          "label": "UNDER >=3",
+          "lower": null,
+          "upper": -3.0,
+          "n": 48,
+          "hit_rate": 0.5416666666666666,
+          "avg_edge": -3.942649878972205,
+          "avg_actual_minus_line": 0.7604166666666666
+        },
+        {
+          "label": "UNDER 2-3",
+          "lower": -3.0,
+          "upper": -2.0,
+          "n": 130,
+          "hit_rate": 0.5769230769230769,
+          "avg_edge": -2.3725762587313266,
+          "avg_actual_minus_line": -0.3769230769230769
+        },
+        {
+          "label": "UNDER 1-2",
+          "lower": -2.0,
+          "upper": -1.0,
+          "n": 741,
+          "hit_rate": 0.5883940620782726,
+          "avg_edge": -1.3634743390525448,
+          "avg_actual_minus_line": -0.26619433198380565
+        },
+        {
+          "label": "UNDER 0-1",
+          "lower": -1.0,
+          "upper": 0.0,
+          "n": 3421,
+          "hit_rate": 0.5571470330312774,
+          "avg_edge": -0.409188272692033,
+          "avg_actual_minus_line": -0.08842443729903537
+        },
+        {
+          "label": "OVER  0-1",
+          "lower": 0.0,
+          "upper": 1.0,
+          "n": 4067,
+          "hit_rate": 0.48807474797147776,
+          "avg_edge": 0.40980948437751596,
+          "avg_actual_minus_line": 0.15631915416769118
+        },
+        {
+          "label": "OVER  1-2",
+          "lower": 1.0,
+          "upper": 2.0,
+          "n": 620,
+          "hit_rate": 0.5467741935483871,
+          "avg_edge": 1.3009729508849261,
+          "avg_actual_minus_line": 0.2806451612903226
+        },
+        {
+          "label": "OVER  2-3",
+          "lower": 2.0,
+          "upper": 3.0,
+          "n": 47,
+          "hit_rate": 0.5957446808510638,
+          "avg_edge": 2.2655275534195463,
+          "avg_actual_minus_line": 0.46808510638297873
+        },
+        {
+          "label": "OVER  >=3",
+          "lower": 3.0,
+          "upper": null,
+          "n": 5,
+          "hit_rate": 0.6,
+          "avg_edge": 3.603317765524028,
+          "avg_actual_minus_line": 0.0
+        }
+      ],
+      "direction_summary": [
+        {
+          "label": "under_edges",
+          "n": 4340,
+          "hit_rate": 0.5629032258064516,
+          "avg_edge": -0.6700114456090135,
+          "avg_actual_minus_line": -0.11802995391705069
+        },
+        {
+          "label": "over_edges",
+          "n": 4739,
+          "hit_rate": 0.49694028276007596,
+          "avg_edge": 0.5481736202469615,
+          "avg_actual_minus_line": 0.17551171133150453
+        },
+        {
+          "label": "strong_edges_abs_ge_2",
+          "n": 230,
+          "hit_rate": 0.5739130434782609,
+          "avg_edge": -1.6225466260321717,
+          "avg_actual_minus_line": 0.041304347826086954
+        },
+        {
+          "label": "strong_edges_abs_ge_3",
+          "n": 53,
+          "hit_rate": 0.5471698113207547,
+          "avg_edge": -3.2307661389253903,
+          "avg_actual_minus_line": 0.6886792452830188
+        }
+      ]
+    },
+    "market_edge_summary": {
+      "n_records": 6898,
+      "hit_rate": 0.5020295737895042,
+      "avg_edge": 0.09984854366053808,
+      "avg_abs_edge": 0.5256509548043019,
+      "avg_actual_minus_line": 0.011452594955059438,
+      "clv_corr": 0.012458347133885099,
+      "bucket_summary": [
+        {
+          "label": "UNDER >=3",
+          "lower": null,
+          "upper": -3.0,
+          "n": 2,
+          "hit_rate": 0.5,
+          "avg_edge": -3.358233094215393,
+          "avg_actual_minus_line": 1.0
+        },
+        {
+          "label": "UNDER 2-3",
+          "lower": -3.0,
+          "upper": -2.0,
+          "n": 29,
+          "hit_rate": 0.5862068965517241,
+          "avg_edge": -2.3440717170978416,
+          "avg_actual_minus_line": -0.8103448275862069
+        },
+        {
+          "label": "UNDER 1-2",
+          "lower": -2.0,
+          "upper": -1.0,
+          "n": 334,
+          "hit_rate": 0.5299401197604791,
+          "avg_edge": -1.3065029903800187,
+          "avg_actual_minus_line": 0.04565868263473054
+        },
+        {
+          "label": "UNDER 0-1",
+          "lower": -1.0,
+          "upper": 0.0,
+          "n": 2702,
+          "hit_rate": 0.542561065877128,
+          "avg_edge": -0.3543767473218531,
+          "avg_actual_minus_line": -0.02461139896373057
+        },
+        {
+          "label": "OVER  0-1",
+          "lower": 0.0,
+          "upper": 1.0,
+          "n": 3265,
+          "hit_rate": 0.46339969372128637,
+          "avg_edge": 0.38570722810436286,
+          "avg_actual_minus_line": 0.03215926493108729
+        },
+        {
+          "label": "OVER  1-2",
+          "lower": 1.0,
+          "upper": 2.0,
+          "n": 465,
+          "hit_rate": 0.5010752688172043,
+          "avg_edge": 1.332716296308784,
+          "avg_actual_minus_line": 0.09408602150537634
+        },
+        {
+          "label": "OVER  2-3",
+          "lower": 2.0,
+          "upper": 3.0,
+          "n": 68,
+          "hit_rate": 0.5735294117647058,
+          "avg_edge": 2.4254638587727264,
+          "avg_actual_minus_line": 0.2867647058823529
+        },
+        {
+          "label": "OVER  >=3",
+          "lower": 3.0,
+          "upper": null,
+          "n": 33,
+          "hit_rate": 0.5151515151515151,
+          "avg_edge": 3.435425765586622,
+          "avg_actual_minus_line": -0.5
+        }
+      ],
+      "direction_summary": [
+        {
+          "label": "under_edges",
+          "n": 3067,
+          "hit_rate": 0.5415715683077926,
+          "avg_edge": -0.47883681644435655,
+          "avg_actual_minus_line": -0.023720247799152265
+        },
+        {
+          "label": "over_edges",
+          "n": 3831,
+          "hit_rate": 0.4703732706865048,
+          "avg_edge": 0.5631291491008179,
+          "avg_actual_minus_line": 0.039611067606369094
+        },
+        {
+          "label": "strong_edges_abs_ge_2",
+          "n": 132,
+          "hit_rate": 0.5606060606060606,
+          "avg_edge": 1.5424700505805737,
+          "avg_actual_minus_line": -0.14015151515151514
+        },
+        {
+          "label": "strong_edges_abs_ge_3",
+          "n": 35,
+          "hit_rate": 0.5142857142857142,
+          "avg_edge": 3.0472166878836497,
+          "avg_actual_minus_line": -0.4142857142857143
+        }
+      ]
+    },
+    "market_edge_sign_accuracy": 0.5020295737895042,
+    "meta_summary": {
+      "n_records": 4862,
+      "positive_rate": 0.5002056766762649,
+      "auc": 0.5278355635423435,
+      "top_prob_threshold": 0.6,
+      "top_prob_n": 692,
+      "top_prob_hit_rate": 0.5491329479768786
+    },
+    "blend_summary": {
+      "base_models": [
+        "xgb",
+        "etr",
+        "bayes",
+        "fp"
+      ],
+      "coefficients": {
+        "xgb": 0.04636502635072396,
+        "etr": 0.3115307559362851,
+        "bayes": 0.5387368886492526,
+        "fp": 0.09600833284357853
+      },
+      "intercept": -0.0019584808723935865,
+      "n_oof_rows": 39451
+    },
+    "probability_summary": {
+      "kind": "quantile_probability_sidecar",
+      "n_oof_rows": 47730,
+      "n_real_line_rows": 9079,
+      "pinball_loss": {
+        "q10": 0.3530105334835652,
+        "q25": 0.707105312195106,
+        "q50": 0.9686161164864299,
+        "q75": 0.8425079366299678,
+        "q90": 0.5038276585010902
+      },
+      "raw_probability_metrics": {
+        "n_records": 9079,
+        "positive_rate": 0.46833351690714836,
+        "brier": 0.2541788530257732,
+        "log_loss": 0.7122813065667475,
+        "ece": 0.06031097101035529
+      }
+    }
+  },
+  "ast": {
+    "target": "ast",
+    "avg_mae": 1.398345442396867,
+    "avg_rmse": 1.8654756363527674,
+    "avg_bet_accuracy": 0.5517938267114544,
+    "avg_proxy_bet_accuracy": 0.4922708349551458,
+    "avg_all_line_bet_accuracy": 0.5044411182176385,
+    "n_features_original": 186,
+    "n_features_selected": 8,
+    "n_samples": 58374,
+    "n_real_lines": 7655,
+    "n_proxy_lines": 50719,
+    "n_cal_records": 7655,
+    "oof_bias": -0.0034680216656708084,
+    "real_line_summary": {
+      "n_records": 7655,
+      "hit_rate": 0.5523187459177008,
+      "avg_edge": -0.039262289592862015,
+      "avg_abs_edge": 0.5206939758052832,
+      "avg_actual_minus_line": 0.010940561724363161,
+      "clv_corr": 0.10906692181697827,
+      "bucket_summary": [
+        {
+          "label": "UNDER >=3",
+          "lower": null,
+          "upper": -3.0,
+          "n": 22,
+          "hit_rate": 0.6363636363636364,
+          "avg_edge": -3.8678939683970683,
+          "avg_actual_minus_line": -0.5909090909090909
+        },
+        {
+          "label": "UNDER 2-3",
+          "lower": -3.0,
+          "upper": -2.0,
+          "n": 76,
+          "hit_rate": 0.5657894736842105,
+          "avg_edge": -2.3760020820691166,
+          "avg_actual_minus_line": -0.08552631578947369
+        },
+        {
+          "label": "UNDER 1-2",
+          "lower": -2.0,
+          "upper": -1.0,
+          "n": 535,
+          "hit_rate": 0.6317757009345795,
+          "avg_edge": -1.338682591219176,
+          "avg_actual_minus_line": -0.3794392523364486
+        },
+        {
+          "label": "UNDER 0-1",
+          "lower": -1.0,
+          "upper": 0.0,
+          "n": 3136,
+          "hit_rate": 0.6055484693877551,
+          "avg_edge": -0.3703340541987096,
+          "avg_actual_minus_line": -0.1981823979591837
+        },
+        {
+          "label": "OVER  0-1",
+          "lower": 0.0,
+          "upper": 1.0,
+          "n": 3503,
+          "hit_rate": 0.49557522123893805,
+          "avg_edge": 0.382850876802062,
+          "avg_actual_minus_line": 0.21531544390522409
+        },
+        {
+          "label": "OVER  1-2",
+          "lower": 1.0,
+          "upper": 2.0,
+          "n": 366,
+          "hit_rate": 0.5191256830601093,
+          "avg_edge": 1.2539768031728253,
+          "avg_actual_minus_line": 0.47540983606557374
+        },
+        {
+          "label": "OVER  2-3",
+          "lower": 2.0,
+          "upper": 3.0,
+          "n": 14,
+          "hit_rate": 0.35714285714285715,
+          "avg_edge": 2.361345024268974,
+          "avg_actual_minus_line": -0.2857142857142857
+        },
+        {
+          "label": "OVER  >=3",
+          "lower": 3.0,
+          "upper": null,
+          "n": 3,
+          "hit_rate": 1.0,
+          "avg_edge": 3.179605746466418,
+          "avg_actual_minus_line": 1.1666666666666667
+        }
+      ],
+      "direction_summary": [
+        {
+          "label": "under_edges",
+          "n": 3769,
+          "hit_rate": 0.6086495091536217,
+          "avg_edge": -0.5686475473100028,
+          "avg_actual_minus_line": -0.22393207747413107
+        },
+        {
+          "label": "over_edges",
+          "n": 3886,
+          "hit_rate": 0.49768399382398354,
+          "avg_edge": 0.47418419428153424,
+          "avg_actual_minus_line": 0.23874163664436437
+        },
+        {
+          "label": "strong_edges_abs_ge_2",
+          "n": 115,
+          "hit_rate": 0.5652173913043478,
+          "avg_edge": -1.9397580692419427,
+          "avg_actual_minus_line": -0.17391304347826086
+        },
+        {
+          "label": "strong_edges_abs_ge_3",
+          "n": 25,
+          "hit_rate": 0.68,
+          "avg_edge": -3.022194002613449,
+          "avg_actual_minus_line": -0.38
+        }
+      ]
+    },
+    "market_edge_summary": {
+      "n_records": 5857,
+      "hit_rate": 0.4971828581184907,
+      "avg_edge": 0.08389973055610433,
+      "avg_abs_edge": 0.39519052551599754,
+      "avg_actual_minus_line": -0.01515280860508793,
+      "clv_corr": 0.026783185684199774,
+      "bucket_summary": [
+        {
+          "label": "UNDER >=3",
+          "lower": null,
+          "upper": -3.0,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        },
+        {
+          "label": "UNDER 2-3",
+          "lower": -3.0,
+          "upper": -2.0,
+          "n": 8,
+          "hit_rate": 0.75,
+          "avg_edge": -2.246838927268982,
+          "avg_actual_minus_line": -0.625
+        },
+        {
+          "label": "UNDER 1-2",
+          "lower": -2.0,
+          "upper": -1.0,
+          "n": 111,
+          "hit_rate": 0.6126126126126126,
+          "avg_edge": -1.2462277960132908,
+          "avg_actual_minus_line": -0.36936936936936937
+        },
+        {
+          "label": "UNDER 0-1",
+          "lower": -1.0,
+          "upper": 0.0,
+          "n": 2504,
+          "hit_rate": 0.5654952076677316,
+          "avg_edge": -0.30164101288515177,
+          "avg_actual_minus_line": -0.036841054313099045
+        },
+        {
+          "label": "OVER  0-1",
+          "lower": 0.0,
+          "upper": 1.0,
+          "n": 2958,
+          "hit_rate": 0.4398242055442867,
+          "avg_edge": 0.3463691707982753,
+          "avg_actual_minus_line": 0.02281947261663286
+        },
+        {
+          "label": "OVER  1-2",
+          "lower": 1.0,
+          "upper": 2.0,
+          "n": 262,
+          "hit_rate": 0.4351145038167939,
+          "avg_edge": 1.3086057500984833,
+          "avg_actual_minus_line": -0.07633587786259542
+        },
+        {
+          "label": "OVER  2-3",
+          "lower": 2.0,
+          "upper": 3.0,
+          "n": 12,
+          "hit_rate": 0.4166666666666667,
+          "avg_edge": 2.4349589149157205,
+          "avg_actual_minus_line": 0.0
+        },
+        {
+          "label": "OVER  >=3",
+          "lower": 3.0,
+          "upper": null,
+          "n": 2,
+          "hit_rate": 1.0,
+          "avg_edge": 3.1907970905303955,
+          "avg_actual_minus_line": 1.0
+        }
+      ],
+      "direction_summary": [
+        {
+          "label": "under_edges",
+          "n": 2623,
+          "hit_rate": 0.5680518490278307,
+          "avg_edge": -0.34754673772018574,
+          "avg_actual_minus_line": -0.05270682424704537
+        },
+        {
+          "label": "over_edges",
+          "n": 3234,
+          "hit_rate": 0.4397031539888683,
+          "avg_edge": 0.43383296688532785,
+          "avg_actual_minus_line": 0.015306122448979591
+        },
+        {
+          "label": "strong_edges_abs_ge_2",
+          "n": 22,
+          "hit_rate": 0.5909090909090909,
+          "avg_edge": 0.8011995337226174,
+          "avg_actual_minus_line": -0.13636363636363635
+        },
+        {
+          "label": "strong_edges_abs_ge_3",
+          "n": 2,
+          "hit_rate": 1.0,
+          "avg_edge": 3.1907970905303955,
+          "avg_actual_minus_line": 1.0
+        }
+      ]
+    },
+    "market_edge_sign_accuracy": 0.4971828581184907,
+    "meta_summary": {
+      "n_records": 4082,
+      "positive_rate": 0.5026947574718276,
+      "auc": 0.5347170608513622,
+      "top_prob_threshold": 0.6,
+      "top_prob_n": 842,
+      "top_prob_hit_rate": 0.5391923990498813
+    },
+    "blend_summary": {
+      "base_models": [
+        "xgb",
+        "etr",
+        "bayes",
+        "fp"
+      ],
+      "coefficients": {
+        "xgb": 0.0,
+        "etr": 0.2674203975043623,
+        "bayes": 0.6448092499583491,
+        "fp": 0.08035852899335569
+      },
+      "intercept": -0.00632186077168706,
+      "n_oof_rows": 39451
+    },
+    "probability_summary": {
+      "kind": "quantile_probability_sidecar",
+      "n_oof_rows": 47730,
+      "n_real_line_rows": 7655,
+      "pinball_loss": {
+        "q10": 0.26237759734155724,
+        "q25": 0.48081593097055497,
+        "q50": 0.6846795099922641,
+        "q75": 0.6050312598911511,
+        "q90": 0.3654803937977413
+      },
+      "raw_probability_metrics": {
+        "n_records": 7655,
+        "positive_rate": 0.44532984977139123,
+        "brier": 0.24784243784197096,
+        "log_loss": 0.698887246364201,
+        "ece": 0.04923385093341763
+      }
+    }
+  },
+  "pra": {
+    "target": "pra",
+    "avg_mae": 6.302303409576416,
+    "avg_rmse": 8.020819879694194,
+    "avg_bet_accuracy": 0.5050848071996554,
+    "avg_proxy_bet_accuracy": 0.5413561866239741,
+    "avg_all_line_bet_accuracy": 0.5327030497535661,
+    "n_features_original": 186,
+    "n_features_selected": 15,
+    "n_samples": 58374,
+    "n_real_lines": 8960,
+    "n_proxy_lines": 49414,
+    "n_cal_records": 8960,
+    "oof_bias": 0.24060125150396816,
+    "real_line_summary": {
+      "n_records": 8960,
+      "hit_rate": 0.5064732142857142,
+      "avg_edge": -0.1666289946330445,
+      "avg_abs_edge": 2.3242428009531326,
+      "avg_actual_minus_line": 0.020675223214285714,
+      "clv_corr": 0.02450131649169111,
+      "bucket_summary": [
+        {
+          "label": "UNDER >=3",
+          "lower": null,
+          "upper": -3.0,
+          "n": 1415,
+          "hit_rate": 0.5349823321554771,
+          "avg_edge": -5.075615006706319,
+          "avg_actual_minus_line": -0.21607773851590106
+        },
+        {
+          "label": "UNDER 2-3",
+          "lower": -3.0,
+          "upper": -2.0,
+          "n": 731,
+          "hit_rate": 0.5170998632010944,
+          "avg_edge": -2.472719522572738,
+          "avg_actual_minus_line": -0.1771545827633379
+        },
+        {
+          "label": "UNDER 1-2",
+          "lower": -2.0,
+          "upper": -1.0,
+          "n": 1042,
+          "hit_rate": 0.5335892514395394,
+          "avg_edge": -1.4787417281840904,
+          "avg_actual_minus_line": -0.2003358925143954
+        },
+        {
+          "label": "UNDER 0-1",
+          "lower": -1.0,
+          "upper": 0.0,
+          "n": 1298,
+          "hit_rate": 0.522342064714946,
+          "avg_edge": -0.48436329581520776,
+          "avg_actual_minus_line": -0.12384437596302003
+        },
+        {
+          "label": "OVER  0-1",
+          "lower": 0.0,
+          "upper": 1.0,
+          "n": 1343,
+          "hit_rate": 0.47728965003723006,
+          "avg_edge": 0.49922286301340885,
+          "avg_actual_minus_line": -0.023641102010424422
+        },
+        {
+          "label": "OVER  1-2",
+          "lower": 1.0,
+          "upper": 2.0,
+          "n": 1152,
+          "hit_rate": 0.4800347222222222,
+          "avg_edge": 1.4954461596078343,
+          "avg_actual_minus_line": 0.13541666666666666
+        },
+        {
+          "label": "OVER  2-3",
+          "lower": 2.0,
+          "upper": 3.0,
+          "n": 847,
+          "hit_rate": 0.4852420306965762,
+          "avg_edge": 2.459810074555128,
+          "avg_actual_minus_line": 0.4873081463990555
+        },
+        {
+          "label": "OVER  >=3",
+          "lower": 3.0,
+          "upper": null,
+          "n": 1132,
+          "hit_rate": 0.49823321554770317,
+          "avg_edge": 4.5843113412284175,
+          "avg_actual_minus_line": 0.4001766784452297
+        }
+      ],
+      "direction_summary": [
+        {
+          "label": "under_edges",
+          "n": 4486,
+          "hit_rate": 0.5280873829692376,
+          "avg_edge": -2.487540268440944,
+          "avg_actual_minus_line": -0.1793914400356665
+        },
+        {
+          "label": "over_edges",
+          "n": 4474,
+          "hit_rate": 0.48480107286544477,
+          "avg_edge": 2.160507342940097,
+          "avg_actual_minus_line": 0.2212784979883773
+        },
+        {
+          "label": "strong_edges_abs_ge_2",
+          "n": 4125,
+          "hit_rate": 0.5115151515151515,
+          "avg_edge": -0.4161584567445697,
+          "avg_actual_minus_line": 0.10436363636363637
+        },
+        {
+          "label": "strong_edges_abs_ge_3",
+          "n": 2547,
+          "hit_rate": 0.5186493914409108,
+          "avg_edge": -0.7823144076242136,
+          "avg_actual_minus_line": 0.05781311346682371
+        }
+      ]
+    },
+    "market_edge_summary": {
+      "n_records": 6789,
+      "hit_rate": 0.4960966268964501,
+      "avg_edge": 0.26259954373806915,
+      "avg_abs_edge": 1.6766449697674592,
+      "avg_actual_minus_line": 0.015797613787008394,
+      "clv_corr": -0.010705306533749437,
+      "bucket_summary": [
+        {
+          "label": "UNDER >=3",
+          "lower": null,
+          "upper": -3.0,
+          "n": 388,
+          "hit_rate": 0.5489690721649485,
+          "avg_edge": -4.250476996308749,
+          "avg_actual_minus_line": -0.5186855670103093
+        },
+        {
+          "label": "UNDER 2-3",
+          "lower": -3.0,
+          "upper": -2.0,
+          "n": 499,
+          "hit_rate": 0.503006012024048,
+          "avg_edge": -2.4367277335547253,
+          "avg_actual_minus_line": 0.7525050100200401
+        },
+        {
+          "label": "UNDER 1-2",
+          "lower": -2.0,
+          "upper": -1.0,
+          "n": 901,
+          "hit_rate": 0.5149833518312985,
+          "avg_edge": -1.459969735965877,
+          "avg_actual_minus_line": 0.019145394006659266
+        },
+        {
+          "label": "UNDER 0-1",
+          "lower": -1.0,
+          "upper": 0.0,
+          "n": 1309,
+          "hit_rate": 0.5255920550038197,
+          "avg_edge": -0.47321027726501674,
+          "avg_actual_minus_line": -0.02291825821237586
+        },
+        {
+          "label": "OVER  0-1",
+          "lower": 0.0,
+          "upper": 1.0,
+          "n": 1313,
+          "hit_rate": 0.4805788271134806,
+          "avg_edge": 0.49384335848777317,
+          "avg_actual_minus_line": 0.12795125666412796
+        },
+        {
+          "label": "OVER  1-2",
+          "lower": 1.0,
+          "upper": 2.0,
+          "n": 1063,
+          "hit_rate": 0.5051740357478833,
+          "avg_edge": 1.4657148505199213,
+          "avg_actual_minus_line": 0.22789275634995296
+        },
+        {
+          "label": "OVER  2-3",
+          "lower": 2.0,
+          "upper": 3.0,
+          "n": 675,
+          "hit_rate": 0.4266666666666667,
+          "avg_edge": 2.445916605702153,
+          "avg_actual_minus_line": -0.6925925925925925
+        },
+        {
+          "label": "OVER  >=3",
+          "lower": 3.0,
+          "upper": null,
+          "n": 641,
+          "hit_rate": 0.46177847113884557,
+          "avg_edge": 4.25163896481816,
+          "avg_actual_minus_line": 0.0046801872074883
+        }
+      ],
+      "direction_summary": [
+        {
+          "label": "under_edges",
+          "n": 3097,
+          "hit_rate": 0.5217952857604133,
+          "avg_edge": -1.5498796250102567,
+          "avg_actual_minus_line": 0.05214723926380368
+        },
+        {
+          "label": "over_edges",
+          "n": 3692,
+          "hit_rate": 0.4745395449620802,
+          "avg_edge": 1.7829809049551777,
+          "avg_actual_minus_line": -0.014693932827735645
+        },
+        {
+          "label": "strong_edges_abs_ge_2",
+          "n": 2203,
+          "hit_rate": 0.47571493418066274,
+          "avg_edge": 0.6859655341288202,
+          "avg_actual_minus_line": -0.1317521561507036
+        },
+        {
+          "label": "strong_edges_abs_ge_3",
+          "n": 1029,
+          "hit_rate": 0.4946550048590865,
+          "avg_edge": 1.045787659747955,
+          "avg_actual_minus_line": -0.19266277939747328
+        }
+      ]
+    },
+    "market_edge_sign_accuracy": 0.4960966268964501,
+    "meta_summary": {
+      "n_records": 4647,
+      "positive_rate": 0.49903163331181405,
+      "auc": 0.5186431488569697,
+      "top_prob_threshold": 0.6,
+      "top_prob_n": 878,
+      "top_prob_hit_rate": 0.5125284738041003
+    },
+    "blend_summary": null,
+    "probability_summary": {
+      "kind": "quantile_probability_sidecar",
+      "n_oof_rows": 47730,
+      "n_real_line_rows": 8960,
+      "pinball_loss": {
+        "q10": 1.2177533723068024,
+        "q25": 2.3353947927684104,
+        "q50": 3.105476170113694,
+        "q75": 2.622387422496121,
+        "q90": 1.5287945836797
+      },
+      "raw_probability_metrics": {
+        "n_records": 8960,
+        "positive_rate": 0.4783482142857143,
+        "brier": 0.2694679171618763,
+        "log_loss": 0.759750612702008,
+        "ece": 0.11069706579734671
+      }
+    }
+  },
+  "pr": {
+    "target": "pr",
+    "avg_mae": 5.784533596038818,
+    "avg_rmse": 7.380197589575947,
+    "avg_bet_accuracy": 0.5049523977757415,
+    "avg_proxy_bet_accuracy": 0.5360611076293968,
+    "avg_all_line_bet_accuracy": 0.5290141455658295,
+    "n_features_original": 186,
+    "n_features_selected": 17,
+    "n_samples": 58374,
+    "n_real_lines": 9102,
+    "n_proxy_lines": 49272,
+    "n_cal_records": 9102,
+    "oof_bias": 0.2028336217586734,
+    "real_line_summary": {
+      "n_records": 9102,
+      "hit_rate": 0.505053834322127,
+      "avg_edge": -0.14939596217638895,
+      "avg_abs_edge": 1.9906693255081462,
+      "avg_actual_minus_line": 0.14051856734783563,
+      "clv_corr": 0.035409999354486014,
+      "bucket_summary": [
+        {
+          "label": "UNDER >=3",
+          "lower": null,
+          "upper": -3.0,
+          "n": 1136,
+          "hit_rate": 0.5536971830985915,
+          "avg_edge": -4.788292264434653,
+          "avg_actual_minus_line": -0.5501760563380281
+        },
+        {
+          "label": "UNDER 2-3",
+          "lower": -3.0,
+          "upper": -2.0,
+          "n": 751,
+          "hit_rate": 0.48202396804260983,
+          "avg_edge": -2.469495490768778,
+          "avg_actual_minus_line": 0.11418109187749667
+        },
+        {
+          "label": "UNDER 1-2",
+          "lower": -2.0,
+          "upper": -1.0,
+          "n": 1181,
+          "hit_rate": 0.5368331922099915,
+          "avg_edge": -1.4774569641423367,
+          "avg_actual_minus_line": -0.18712955122777308
+        },
+        {
+          "label": "UNDER 0-1",
+          "lower": -1.0,
+          "upper": 0.0,
+          "n": 1466,
+          "hit_rate": 0.5054570259208732,
+          "avg_edge": -0.47780990698165166,
+          "avg_actual_minus_line": 0.4607776261937244
+        },
+        {
+          "label": "OVER  0-1",
+          "lower": 0.0,
+          "upper": 1.0,
+          "n": 1528,
+          "hit_rate": 0.487565445026178,
+          "avg_edge": 0.49245165093406956,
+          "avg_actual_minus_line": 0.3841623036649215
+        },
+        {
+          "label": "OVER  1-2",
+          "lower": 1.0,
+          "upper": 2.0,
+          "n": 1347,
+          "hit_rate": 0.5003711952487008,
+          "avg_edge": 1.4667250775547496,
+          "avg_actual_minus_line": 0.2828507795100223
+        },
+        {
+          "label": "OVER  2-3",
+          "lower": 2.0,
+          "upper": 3.0,
+          "n": 884,
+          "hit_rate": 0.47737556561085975,
+          "avg_edge": 2.4598143629358904,
+          "avg_actual_minus_line": 0.19315610859728508
+        },
+        {
+          "label": "OVER  >=3",
+          "lower": 3.0,
+          "upper": null,
+          "n": 809,
+          "hit_rate": 0.4820766378244747,
+          "avg_edge": 4.297916412353516,
+          "avg_actual_minus_line": 0.27812113720642767
+        }
+      ],
+      "direction_summary": [
+        {
+          "label": "under_edges",
+          "n": 4534,
+          "hit_rate": 0.521835024261138,
+          "avg_edge": -2.14808935250382,
+          "avg_actual_minus_line": -0.018692104102337893
+        },
+        {
+          "label": "over_edges",
+          "n": 4568,
+          "hit_rate": 0.48839754816112085,
+          "avg_edge": 1.8344209887309166,
+          "avg_actual_minus_line": 0.2985442206654991
+        },
+        {
+          "label": "strong_edges_abs_ge_2",
+          "n": 3580,
+          "hit_rate": 0.5036312849162011,
+          "avg_edge": -0.4588270535016193,
+          "avg_actual_minus_line": -0.040083798882681564
+        },
+        {
+          "label": "strong_edges_abs_ge_3",
+          "n": 1945,
+          "hit_rate": 0.5239074550128535,
+          "avg_edge": -1.008990043600911,
+          "avg_actual_minus_line": -0.20565552699228792
+        }
+      ]
+    },
+    "market_edge_summary": {
+      "n_records": 7112,
+      "hit_rate": 0.4987345331833521,
+      "avg_edge": 0.14032878714614402,
+      "avg_abs_edge": 1.5021968302828326,
+      "avg_actual_minus_line": 0.15178571428571427,
+      "clv_corr": -0.004634023116335638,
+      "bucket_summary": [
+        {
+          "label": "UNDER >=3",
+          "lower": null,
+          "upper": -3.0,
+          "n": 401,
+          "hit_rate": 0.5511221945137157,
+          "avg_edge": -4.258124211779854,
+          "avg_actual_minus_line": -0.03740648379052369
+        },
+        {
+          "label": "UNDER 2-3",
+          "lower": -3.0,
+          "upper": -2.0,
+          "n": 443,
+          "hit_rate": 0.5079006772009029,
+          "avg_edge": -2.421256237589748,
+          "avg_actual_minus_line": 0.4142212189616253
+        },
+        {
+          "label": "UNDER 1-2",
+          "lower": -2.0,
+          "upper": -1.0,
+          "n": 956,
+          "hit_rate": 0.5156903765690377,
+          "avg_edge": -1.440368505950752,
+          "avg_actual_minus_line": -0.015167364016736401
+        },
+        {
+          "label": "UNDER 0-1",
+          "lower": -1.0,
+          "upper": 0.0,
+          "n": 1468,
+          "hit_rate": 0.5197547683923706,
+          "avg_edge": -0.46708865635501784,
+          "avg_actual_minus_line": 0.2803133514986376
+        },
+        {
+          "label": "OVER  0-1",
+          "lower": 0.0,
+          "upper": 1.0,
+          "n": 1608,
+          "hit_rate": 0.48756218905472637,
+          "avg_edge": 0.4864129124537101,
+          "avg_actual_minus_line": 0.2531094527363184
+        },
+        {
+          "label": "OVER  1-2",
+          "lower": 1.0,
+          "upper": 2.0,
+          "n": 1192,
+          "hit_rate": 0.4697986577181208,
+          "avg_edge": 1.4720288918122348,
+          "avg_actual_minus_line": 0.17869127516778524
+        },
+        {
+          "label": "OVER  2-3",
+          "lower": 2.0,
+          "upper": 3.0,
+          "n": 598,
+          "hit_rate": 0.5016722408026756,
+          "avg_edge": 2.419833321635141,
+          "avg_actual_minus_line": 0.26421404682274247
+        },
+        {
+          "label": "OVER  >=3",
+          "lower": 3.0,
+          "upper": null,
+          "n": 446,
+          "hit_rate": 0.45067264573991034,
+          "avg_edge": 4.163565845232908,
+          "avg_actual_minus_line": -0.5919282511210763
+        }
+      ],
+      "direction_summary": [
+        {
+          "label": "under_edges",
+          "n": 3268,
+          "hit_rate": 0.5208078335373317,
+          "avg_edge": -1.4818857899002646,
+          "avg_actual_minus_line": 0.17304161566707466
+        },
+        {
+          "label": "over_edges",
+          "n": 3844,
+          "hit_rate": 0.4799687825182102,
+          "avg_edge": 1.519464384905682,
+          "avg_actual_minus_line": 0.13371488033298648
+        },
+        {
+          "label": "strong_edges_abs_ge_2",
+          "n": 1888,
+          "hit_rate": 0.5015889830508474,
+          "avg_edge": 0.2774821881015422,
+          "avg_actual_minus_line": 0.033103813559322036
+        },
+        {
+          "label": "strong_edges_abs_ge_3",
+          "n": 847,
+          "hit_rate": 0.4982290436835891,
+          "avg_edge": 0.17643749474634668,
+          "avg_actual_minus_line": -0.3293978748524203
+        }
+      ]
+    },
+    "market_edge_sign_accuracy": 0.4987345331833521,
+    "meta_summary": {
+      "n_records": 5102,
+      "positive_rate": 0.5005880047040376,
+      "auc": 0.5156433439588715,
+      "top_prob_threshold": 0.6,
+      "top_prob_n": 842,
+      "top_prob_hit_rate": 0.5368171021377672
+    },
+    "blend_summary": null,
+    "probability_summary": {
+      "kind": "quantile_probability_sidecar",
+      "n_oof_rows": 47730,
+      "n_real_line_rows": 9102,
+      "pinball_loss": {
+        "q10": 1.0903128661073065,
+        "q25": 2.108468933774493,
+        "q50": 2.826074333095129,
+        "q75": 2.395943050789361,
+        "q90": 1.4069584486370796
+      },
+      "raw_probability_metrics": {
+        "n_records": 9102,
+        "positive_rate": 0.48330037354427596,
+        "brier": 0.26370120427805593,
+        "log_loss": 0.7342161762430294,
+        "ece": 0.08854064523441751
+      }
+    }
+  },
+  "pa": {
+    "target": "pa",
+    "avg_mae": 5.28888521194458,
+    "avg_rmse": 6.788716710528627,
+    "avg_bet_accuracy": 0.5102062741727547,
+    "avg_proxy_bet_accuracy": 0.5393179170104994,
+    "avg_all_line_bet_accuracy": 0.5323444757330075,
+    "n_features_original": 186,
+    "n_features_selected": 13,
+    "n_samples": 58374,
+    "n_real_lines": 7818,
+    "n_proxy_lines": 50556,
+    "n_cal_records": 7818,
+    "oof_bias": 0.16752601417385254,
+    "real_line_summary": {
+      "n_records": 7818,
+      "hit_rate": 0.5121514453824507,
+      "avg_edge": -0.2100366063665691,
+      "avg_abs_edge": 1.933920473081433,
+      "avg_actual_minus_line": 0.06267587618316706,
+      "clv_corr": 0.04046631588067912,
+      "bucket_summary": [
+        {
+          "label": "UNDER >=3",
+          "lower": null,
+          "upper": -3.0,
+          "n": 965,
+          "hit_rate": 0.5471502590673575,
+          "avg_edge": -4.8180688467668125,
+          "avg_actual_minus_line": -0.4655440414507772
+        },
+        {
+          "label": "UNDER 2-3",
+          "lower": -3.0,
+          "upper": -2.0,
+          "n": 671,
+          "hit_rate": 0.5230998509687034,
+          "avg_edge": -2.4507980126382343,
+          "avg_actual_minus_line": 0.13971684053651268
+        },
+        {
+          "label": "UNDER 1-2",
+          "lower": -2.0,
+          "upper": -1.0,
+          "n": 981,
+          "hit_rate": 0.545361875637105,
+          "avg_edge": -1.4778519366980813,
+          "avg_actual_minus_line": -0.11085626911314984
+        },
+        {
+          "label": "UNDER 0-1",
+          "lower": -1.0,
+          "upper": 0.0,
+          "n": 1301,
+          "hit_rate": 0.5157571099154497,
+          "avg_edge": -0.4896491699086804,
+          "avg_actual_minus_line": -0.2248270561106841
+        },
+        {
+          "label": "OVER  0-1",
+          "lower": 0.0,
+          "upper": 1.0,
+          "n": 1423,
+          "hit_rate": 0.4877020379479972,
+          "avg_edge": 0.4880509041433006,
+          "avg_actual_minus_line": 0.2572030920590302
+        },
+        {
+          "label": "OVER  1-2",
+          "lower": 1.0,
+          "upper": 2.0,
+          "n": 1136,
+          "hit_rate": 0.477112676056338,
+          "avg_edge": 1.4659613328920285,
+          "avg_actual_minus_line": 0.045554577464788734
+        },
+        {
+          "label": "OVER  2-3",
+          "lower": 2.0,
+          "upper": 3.0,
+          "n": 714,
+          "hit_rate": 0.5196078431372549,
+          "avg_edge": 2.4425976022618827,
+          "avg_actual_minus_line": 0.5773809523809523
+        },
+        {
+          "label": "OVER  >=3",
+          "lower": 3.0,
+          "upper": null,
+          "n": 627,
+          "hit_rate": 0.49760765550239233,
+          "avg_edge": 4.202262896670109,
+          "avg_actual_minus_line": 0.6646730462519936
+        }
+      ],
+      "direction_summary": [
+        {
+          "label": "under_edges",
+          "n": 3918,
+          "hit_rate": 0.5321592649310873,
+          "avg_edge": -2.1390322163252273,
+          "avg_actual_minus_line": -0.19314701378254212
+        },
+        {
+          "label": "over_edges",
+          "n": 3900,
+          "hit_rate": 0.49205128205128207,
+          "avg_edge": 1.7278620602534367,
+          "avg_actual_minus_line": 0.3196794871794872
+        },
+        {
+          "label": "strong_edges_abs_ge_2",
+          "n": 2977,
+          "hit_rate": 0.524689284514612,
+          "avg_edge": -0.6432947193090652,
+          "avg_actual_minus_line": 0.15905273765535774
+        },
+        {
+          "label": "strong_edges_abs_ge_3",
+          "n": 1592,
+          "hit_rate": 0.5276381909547738,
+          "avg_edge": -1.2654633171594323,
+          "avg_actual_minus_line": -0.02041457286432161
+        }
+      ]
+    },
+    "market_edge_summary": {
+      "n_records": 6059,
+      "hit_rate": 0.5015679154976068,
+      "avg_edge": 0.07302420603835817,
+      "avg_abs_edge": 1.553023248586924,
+      "avg_actual_minus_line": 0.06791549760686581,
+      "clv_corr": 0.0013107500707881916,
+      "bucket_summary": [
+        {
+          "label": "UNDER >=3",
+          "lower": null,
+          "upper": -3.0,
+          "n": 366,
+          "hit_rate": 0.5737704918032787,
+          "avg_edge": -4.084523941649765,
+          "avg_actual_minus_line": -0.5587431693989071
+        },
+        {
+          "label": "UNDER 2-3",
+          "lower": -3.0,
+          "upper": -2.0,
+          "n": 485,
+          "hit_rate": 0.5381443298969072,
+          "avg_edge": -2.4289417807588873,
+          "avg_actual_minus_line": 0.059278350515463915
+        },
+        {
+          "label": "UNDER 1-2",
+          "lower": -2.0,
+          "upper": -1.0,
+          "n": 811,
+          "hit_rate": 0.5191122071516646,
+          "avg_edge": -1.4607368500400266,
+          "avg_actual_minus_line": 0.3067200986436498
+        },
+        {
+          "label": "UNDER 0-1",
+          "lower": -1.0,
+          "upper": 0.0,
+          "n": 1324,
+          "hit_rate": 0.5060422960725075,
+          "avg_edge": -0.472830051137873,
+          "avg_actual_minus_line": 0.25660876132930516
+        },
+        {
+          "label": "OVER  0-1",
+          "lower": 0.0,
+          "upper": 1.0,
+          "n": 1290,
+          "hit_rate": 0.49844961240310076,
+          "avg_edge": 0.47937543003985933,
+          "avg_actual_minus_line": 0.2486434108527132
+        },
+        {
+          "label": "OVER  1-2",
+          "lower": 1.0,
+          "upper": 2.0,
+          "n": 931,
+          "hit_rate": 0.4640171858216971,
+          "avg_edge": 1.4635983686313978,
+          "avg_actual_minus_line": -0.109828141783029
+        },
+        {
+          "label": "OVER  2-3",
+          "lower": 2.0,
+          "upper": 3.0,
+          "n": 403,
+          "hit_rate": 0.4491315136476427,
+          "avg_edge": 2.4475998665499628,
+          "avg_actual_minus_line": -0.47580645161290325
+        },
+        {
+          "label": "OVER  >=3",
+          "lower": 3.0,
+          "upper": null,
+          "n": 449,
+          "hit_rate": 0.4922048997772829,
+          "avg_edge": 4.362413433453023,
+          "avg_actual_minus_line": -0.062360801781737196
+        }
+      ],
+      "direction_summary": [
+        {
+          "label": "under_edges",
+          "n": 2986,
+          "hit_rate": 0.5231078365706631,
+          "avg_edge": -1.5015596448094037,
+          "avg_actual_minus_line": 0.13822839919624916
+        },
+        {
+          "label": "over_edges",
+          "n": 3073,
+          "hit_rate": 0.4806378132118451,
+          "avg_edge": 1.6030298613040326,
+          "avg_actual_minus_line": -0.00040676863000325416
+        },
+        {
+          "label": "strong_edges_abs_ge_2",
+          "n": 1703,
+          "hit_rate": 0.5126247798003524,
+          "avg_edge": 0.15979674194255297,
+          "avg_actual_minus_line": -0.23223722842043454
+        },
+        {
+          "label": "strong_edges_abs_ge_3",
+          "n": 815,
+          "hit_rate": 0.5288343558282208,
+          "avg_edge": 0.5690648699099301,
+          "avg_actual_minus_line": -0.2852760736196319
+        }
+      ]
+    },
+    "market_edge_sign_accuracy": 0.5015679154976068,
+    "meta_summary": {
+      "n_records": 4225,
+      "positive_rate": 0.4982248520710059,
+      "auc": 0.5040264643929548,
+      "top_prob_threshold": 0.6,
+      "top_prob_n": 635,
+      "top_prob_hit_rate": 0.5007874015748032
+    },
+    "blend_summary": null,
+    "probability_summary": {
+      "kind": "quantile_probability_sidecar",
+      "n_oof_rows": 47730,
+      "n_real_line_rows": 7818,
+      "pinball_loss": {
+        "q10": 0.9966354423424256,
+        "q25": 1.9390022817999488,
+        "q50": 2.600681248741905,
+        "q75": 2.2066856892265596,
+        "q90": 1.2946642693543216
+      },
+      "raw_probability_metrics": {
+        "n_records": 7818,
+        "positive_rate": 0.4799181376311077,
+        "brier": 0.2644654172782262,
+        "log_loss": 0.7379385329692952,
+        "ece": 0.09132388115187448
+      }
+    }
+  },
+  "stl": {
+    "target": "stl",
+    "avg_mae": 0.7501448154449463,
+    "avg_rmse": 0.9589146723344759,
+    "avg_bet_accuracy": 0.698631346365373,
+    "avg_proxy_bet_accuracy": 0.5233360821972013,
+    "avg_all_line_bet_accuracy": 0.5401317493181187,
+    "n_features_original": 186,
+    "n_features_selected": 40,
+    "n_samples": 58374,
+    "n_real_lines": 4232,
+    "n_proxy_lines": 54142,
+    "n_cal_records": 4232,
+    "oof_bias": 0.01292765287921635,
+    "real_line_summary": {
+      "n_records": 4232,
+      "hit_rate": 0.7010869565217391,
+      "avg_edge": -0.3141882206139019,
+      "avg_abs_edge": 0.4070135416473581,
+      "avg_actual_minus_line": -0.26736767485822305,
+      "clv_corr": 0.28371808996428777,
+      "bucket_summary": [
+        {
+          "label": "UNDER >=3",
+          "lower": null,
+          "upper": -3.0,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        },
+        {
+          "label": "UNDER 2-3",
+          "lower": -3.0,
+          "upper": -2.0,
+          "n": 2,
+          "hit_rate": 1.0,
+          "avg_edge": -2.1008225679397583,
+          "avg_actual_minus_line": -3.0
+        },
+        {
+          "label": "UNDER 1-2",
+          "lower": -2.0,
+          "upper": -1.0,
+          "n": 79,
+          "hit_rate": 0.8734177215189873,
+          "avg_edge": -1.2488062928749035,
+          "avg_actual_minus_line": -0.9873417721518988
+        },
+        {
+          "label": "UNDER 0-1",
+          "lower": -1.0,
+          "upper": 0.0,
+          "n": 3510,
+          "hit_rate": 0.7321937321937322,
+          "avg_edge": -0.40547167711448123,
+          "avg_actual_minus_line": -0.34943019943019943
+        },
+        {
+          "label": "OVER  0-1",
+          "lower": 0.0,
+          "upper": 1.0,
+          "n": 639,
+          "hit_rate": 0.5086071987480438,
+          "avg_edge": 0.3037228968594929,
+          "avg_actual_minus_line": 0.28169014084507044
+        },
+        {
+          "label": "OVER  1-2",
+          "lower": 1.0,
+          "upper": 2.0,
+          "n": 2,
+          "hit_rate": 0.5,
+          "avg_edge": 1.1697241067886353,
+          "avg_actual_minus_line": -0.5
+        },
+        {
+          "label": "OVER  2-3",
+          "lower": 2.0,
+          "upper": 3.0,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        },
+        {
+          "label": "OVER  >=3",
+          "lower": 3.0,
+          "upper": null,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        }
+      ],
+      "direction_summary": [
+        {
+          "label": "under_edges",
+          "n": 3591,
+          "hit_rate": 0.7354497354497355,
+          "avg_edge": -0.4249687911291635,
+          "avg_actual_minus_line": -0.36494012809802284
+        },
+        {
+          "label": "over_edges",
+          "n": 641,
+          "hit_rate": 0.5085803432137286,
+          "avg_edge": 0.30642492871574606,
+          "avg_actual_minus_line": 0.2792511700468019
+        },
+        {
+          "label": "strong_edges_abs_ge_2",
+          "n": 2,
+          "hit_rate": 1.0,
+          "avg_edge": -2.1008225679397583,
+          "avg_actual_minus_line": -3.0
+        },
+        {
+          "label": "strong_edges_abs_ge_3",
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        }
+      ]
+    },
+    "market_edge_summary": {
+      "n_records": 3741,
+      "hit_rate": 0.6206896551724138,
+      "avg_edge": -0.17410402509045722,
+      "avg_abs_edge": 0.33993499026440177,
+      "avg_actual_minus_line": -0.30339481422079656,
+      "clv_corr": 0.10688074661254833,
+      "bucket_summary": [
+        {
+          "label": "UNDER >=3",
+          "lower": null,
+          "upper": -3.0,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        },
+        {
+          "label": "UNDER 2-3",
+          "lower": -3.0,
+          "upper": -2.0,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        },
+        {
+          "label": "UNDER 1-2",
+          "lower": -2.0,
+          "upper": -1.0,
+          "n": 52,
+          "hit_rate": 0.8846153846153846,
+          "avg_edge": -1.2014225010688488,
+          "avg_actual_minus_line": -1.125
+        },
+        {
+          "label": "UNDER 0-1",
+          "lower": -1.0,
+          "upper": 0.0,
+          "n": 2622,
+          "hit_rate": 0.7330282227307399,
+          "avg_edge": -0.34288177275579085,
+          "avg_actual_minus_line": -0.34210526315789475
+        },
+        {
+          "label": "OVER  0-1",
+          "lower": 0.0,
+          "upper": 1.0,
+          "n": 1048,
+          "hit_rate": 0.3291984732824427,
+          "avg_edge": 0.27247927966333246,
+          "avg_actual_minus_line": -0.17127862595419846
+        },
+        {
+          "label": "OVER  1-2",
+          "lower": 1.0,
+          "upper": 2.0,
+          "n": 18,
+          "hit_rate": 0.4444444444444444,
+          "avg_edge": 1.2492539750205145,
+          "avg_actual_minus_line": -0.08333333333333333
+        },
+        {
+          "label": "OVER  2-3",
+          "lower": 2.0,
+          "upper": 3.0,
+          "n": 1,
+          "hit_rate": 1.0,
+          "avg_edge": 2.1419637203216553,
+          "avg_actual_minus_line": 1.5
+        },
+        {
+          "label": "OVER  >=3",
+          "lower": 3.0,
+          "upper": null,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        }
+      ],
+      "direction_summary": [
+        {
+          "label": "under_edges",
+          "n": 2674,
+          "hit_rate": 0.7359760658189978,
+          "avg_edge": -0.35957740397205074,
+          "avg_actual_minus_line": -0.35732984293193715
+        },
+        {
+          "label": "over_edges",
+          "n": 1067,
+          "hit_rate": 0.33177132146204313,
+          "avg_edge": 0.29070929743005,
+          "avg_actual_minus_line": -0.1682286785379569
+        },
+        {
+          "label": "strong_edges_abs_ge_2",
+          "n": 1,
+          "hit_rate": 1.0,
+          "avg_edge": 2.1419637203216553,
+          "avg_actual_minus_line": 1.5
+        },
+        {
+          "label": "strong_edges_abs_ge_3",
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        }
+      ]
+    },
+    "market_edge_sign_accuracy": 0.6206896551724138,
+    "meta_summary": {
+      "n_records": 2493,
+      "positive_rate": 0.6409947853991176,
+      "auc": 0.6629865544220779,
+      "top_prob_threshold": 0.6,
+      "top_prob_n": 1748,
+      "top_prob_hit_rate": 0.7265446224256293
+    },
+    "blend_summary": null,
+    "probability_summary": {
+      "kind": "ordinal_tail_probability_sidecar",
+      "n_oof_rows": 47730,
+      "n_real_line_rows": 4232,
+      "thresholds": [
+        1,
+        2,
+        3
+      ],
+      "raw_probability_metrics": {
+        "n_records": 4232,
+        "positive_rate": 0.30151228733459357,
+        "brier": 0.19432257654085291,
+        "log_loss": 0.5728195441404329,
+        "ece": 0.018641506670314004
+      }
+    }
+  },
+  "blk": {
+    "target": "blk",
+    "avg_mae": 0.547033941745758,
+    "avg_rmse": 0.7487894453806117,
+    "avg_bet_accuracy": 0.6985641667416567,
+    "avg_proxy_bet_accuracy": 0.43382657907496636,
+    "avg_all_line_bet_accuracy": 0.4619283973314249,
+    "n_features_original": 186,
+    "n_features_selected": 40,
+    "n_samples": 58374,
+    "n_real_lines": 5287,
+    "n_proxy_lines": 53087,
+    "n_cal_records": 5287,
+    "oof_bias": 0.018273594800621684,
+    "real_line_summary": {
+      "n_records": 5287,
+      "hit_rate": 0.6782674484584831,
+      "avg_edge": -0.13378179690997724,
+      "avg_abs_edge": 0.2679872095221289,
+      "avg_actual_minus_line": -0.12691507471155664,
+      "clv_corr": 0.2745415605180252,
+      "bucket_summary": [
+        {
+          "label": "UNDER >=3",
+          "lower": null,
+          "upper": -3.0,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        },
+        {
+          "label": "UNDER 2-3",
+          "lower": -3.0,
+          "upper": -2.0,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        },
+        {
+          "label": "UNDER 1-2",
+          "lower": -2.0,
+          "upper": -1.0,
+          "n": 44,
+          "hit_rate": 0.7727272727272727,
+          "avg_edge": -1.2386120476505973,
+          "avg_actual_minus_line": -0.5909090909090909
+        },
+        {
+          "label": "UNDER 0-1",
+          "lower": -1.0,
+          "upper": 0.0,
+          "n": 3758,
+          "hit_rate": 0.756785524215008,
+          "avg_edge": -0.268115337521726,
+          "avg_actual_minus_line": -0.2513304949441192
+        },
+        {
+          "label": "OVER  0-1",
+          "lower": 0.0,
+          "upper": 1.0,
+          "n": 1481,
+          "hit_rate": 0.47670492910195816,
+          "avg_edge": 0.2364452950540706,
+          "avg_actual_minus_line": 0.19682646860229575
+        },
+        {
+          "label": "OVER  1-2",
+          "lower": 1.0,
+          "upper": 2.0,
+          "n": 4,
+          "hit_rate": 0.5,
+          "avg_edge": 1.149131566286087,
+          "avg_actual_minus_line": 2.0
+        },
+        {
+          "label": "OVER  2-3",
+          "lower": 2.0,
+          "upper": 3.0,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        },
+        {
+          "label": "OVER  >=3",
+          "lower": 3.0,
+          "upper": null,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        }
+      ],
+      "direction_summary": [
+        {
+          "label": "under_edges",
+          "n": 3802,
+          "hit_rate": 0.7569700157811678,
+          "avg_edge": -0.27934675657634733,
+          "avg_actual_minus_line": -0.2552603892688059
+        },
+        {
+          "label": "over_edges",
+          "n": 1485,
+          "hit_rate": 0.4767676767676768,
+          "avg_edge": 0.23890370925267537,
+          "avg_actual_minus_line": 0.2016835016835017
+        },
+        {
+          "label": "strong_edges_abs_ge_2",
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        },
+        {
+          "label": "strong_edges_abs_ge_3",
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        }
+      ]
+    },
+    "market_edge_summary": {
+      "n_records": 4009,
+      "hit_rate": 0.5859316537789973,
+      "avg_edge": -0.08427176126982612,
+      "avg_abs_edge": 0.18525470849771014,
+      "avg_actual_minus_line": -0.16375654776752308,
+      "clv_corr": -0.0016730819516098663,
+      "bucket_summary": [
+        {
+          "label": "UNDER >=3",
+          "lower": null,
+          "upper": -3.0,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        },
+        {
+          "label": "UNDER 2-3",
+          "lower": -3.0,
+          "upper": -2.0,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        },
+        {
+          "label": "UNDER 1-2",
+          "lower": -2.0,
+          "upper": -1.0,
+          "n": 2,
+          "hit_rate": 1.0,
+          "avg_edge": -1.0373491644859314,
+          "avg_actual_minus_line": -1.0
+        },
+        {
+          "label": "UNDER 0-1",
+          "lower": -1.0,
+          "upper": 0.0,
+          "n": 2854,
+          "hit_rate": 0.7032235459004905,
+          "avg_edge": -0.18857432036441996,
+          "avg_actual_minus_line": -0.16327960756832516
+        },
+        {
+          "label": "OVER  0-1",
+          "lower": 0.0,
+          "upper": 1.0,
+          "n": 1141,
+          "hit_rate": 0.2962313759859772,
+          "avg_edge": 0.1640308270607173,
+          "avg_actual_minus_line": -0.15293602103418055
+        },
+        {
+          "label": "OVER  1-2",
+          "lower": 1.0,
+          "upper": 2.0,
+          "n": 12,
+          "hit_rate": 0.16666666666666666,
+          "avg_edge": 1.2717620035012562,
+          "avg_actual_minus_line": -1.1666666666666667
+        },
+        {
+          "label": "OVER  2-3",
+          "lower": 2.0,
+          "upper": 3.0,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        },
+        {
+          "label": "OVER  >=3",
+          "lower": 3.0,
+          "upper": null,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        }
+      ],
+      "direction_summary": [
+        {
+          "label": "under_edges",
+          "n": 2856,
+          "hit_rate": 0.7034313725490197,
+          "avg_edge": -0.1891687005073622,
+          "avg_actual_minus_line": -0.1638655462184874
+        },
+        {
+          "label": "over_edges",
+          "n": 1153,
+          "hit_rate": 0.2948829141370338,
+          "avg_edge": 0.17555968579210193,
+          "avg_actual_minus_line": -0.1634865568083261
+        },
+        {
+          "label": "strong_edges_abs_ge_2",
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        },
+        {
+          "label": "strong_edges_abs_ge_3",
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        }
+      ]
+    },
+    "market_edge_sign_accuracy": 0.5859316537789973,
+    "meta_summary": {
+      "n_records": 2305,
+      "positive_rate": 0.6373101952277658,
+      "auc": 0.6849897889720898,
+      "top_prob_threshold": 0.6,
+      "top_prob_n": 1209,
+      "top_prob_hit_rate": 0.7568238213399504
+    },
+    "blend_summary": null,
+    "probability_summary": {
+      "kind": "ordinal_tail_probability_sidecar",
+      "n_oof_rows": 47730,
+      "n_real_line_rows": 5287,
+      "thresholds": [
+        1,
+        2,
+        3
+      ],
+      "raw_probability_metrics": {
+        "n_records": 5287,
+        "positive_rate": 0.3086816720257235,
+        "brier": 0.1961694591984425,
+        "log_loss": 0.5768347078353356,
+        "ece": 0.012052685633606125
+      }
+    }
+  },
+  "tov": {
+    "target": "tov",
+    "avg_mae": 0.9219635605812073,
+    "avg_rmse": 1.1983344032697514,
+    "avg_bet_accuracy": 0.5646516419275945,
+    "avg_proxy_bet_accuracy": 0.5499542536089626,
+    "avg_all_line_bet_accuracy": 0.550714899396714,
+    "n_features_original": 186,
+    "n_features_selected": 24,
+    "n_samples": 58374,
+    "n_real_lines": 2452,
+    "n_proxy_lines": 55922,
+    "n_cal_records": 2452,
+    "oof_bias": 0.018875325495826357,
+    "real_line_summary": {
+      "n_records": 2452,
+      "hit_rate": 0.5611745513866232,
+      "avg_edge": 0.09589643583163546,
+      "avg_abs_edge": 0.3790925658181869,
+      "avg_actual_minus_line": 0.10909461663947798,
+      "clv_corr": 0.19188393324354672,
+      "bucket_summary": [
+        {
+          "label": "UNDER >=3",
+          "lower": null,
+          "upper": -3.0,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        },
+        {
+          "label": "UNDER 2-3",
+          "lower": -3.0,
+          "upper": -2.0,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        },
+        {
+          "label": "UNDER 1-2",
+          "lower": -2.0,
+          "upper": -1.0,
+          "n": 29,
+          "hit_rate": 0.6206896551724138,
+          "avg_edge": -1.311793000533663,
+          "avg_actual_minus_line": -0.39655172413793105
+        },
+        {
+          "label": "UNDER 0-1",
+          "lower": -1.0,
+          "upper": 0.0,
+          "n": 953,
+          "hit_rate": 0.6044071353620147,
+          "avg_edge": -0.32440341904305964,
+          "avg_actual_minus_line": -0.15005246589716684
+        },
+        {
+          "label": "OVER  0-1",
+          "lower": 0.0,
+          "upper": 1.0,
+          "n": 1418,
+          "hit_rate": 0.5296191819464033,
+          "avg_edge": 0.3683490332830776,
+          "avg_actual_minus_line": 0.2820874471086037
+        },
+        {
+          "label": "OVER  1-2",
+          "lower": 1.0,
+          "upper": 2.0,
+          "n": 52,
+          "hit_rate": 0.5961538461538461,
+          "avg_edge": 1.1541843620630412,
+          "avg_actual_minus_line": 0.4230769230769231
+        },
+        {
+          "label": "OVER  2-3",
+          "lower": 2.0,
+          "upper": 3.0,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        },
+        {
+          "label": "OVER  >=3",
+          "lower": 3.0,
+          "upper": null,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        }
+      ],
+      "direction_summary": [
+        {
+          "label": "under_edges",
+          "n": 982,
+          "hit_rate": 0.604887983706721,
+          "avg_edge": -0.3535625818365703,
+          "avg_actual_minus_line": -0.15733197556008147
+        },
+        {
+          "label": "over_edges",
+          "n": 1470,
+          "hit_rate": 0.5319727891156463,
+          "avg_edge": 0.39614728981134845,
+          "avg_actual_minus_line": 0.2870748299319728
+        },
+        {
+          "label": "strong_edges_abs_ge_2",
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        },
+        {
+          "label": "strong_edges_abs_ge_3",
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        }
+      ]
+    },
+    "market_edge_summary": {
+      "n_records": 1682,
+      "hit_rate": 0.5083234244946492,
+      "avg_edge": 0.14781807044386147,
+      "avg_abs_edge": 0.32715301673779623,
+      "avg_actual_minus_line": 0.0894768133174792,
+      "clv_corr": 0.004613357945798604,
+      "bucket_summary": [
+        {
+          "label": "UNDER >=3",
+          "lower": null,
+          "upper": -3.0,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        },
+        {
+          "label": "UNDER 2-3",
+          "lower": -3.0,
+          "upper": -2.0,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        },
+        {
+          "label": "UNDER 1-2",
+          "lower": -2.0,
+          "upper": -1.0,
+          "n": 1,
+          "hit_rate": 0.0,
+          "avg_edge": -1.0756598711013794,
+          "avg_actual_minus_line": 1.5
+        },
+        {
+          "label": "UNDER 0-1",
+          "lower": -1.0,
+          "upper": 0.0,
+          "n": 586,
+          "hit_rate": 0.5563139931740614,
+          "avg_edge": -0.2555375937919757,
+          "avg_actual_minus_line": 0.03583617747440273
+        },
+        {
+          "label": "OVER  0-1",
+          "lower": 0.0,
+          "upper": 1.0,
+          "n": 1058,
+          "hit_rate": 0.4829867674858223,
+          "avg_edge": 0.3310969518229655,
+          "avg_actual_minus_line": 0.11767485822306238
+        },
+        {
+          "label": "OVER  1-2",
+          "lower": 1.0,
+          "upper": 2.0,
+          "n": 34,
+          "hit_rate": 0.47058823529411764,
+          "avg_edge": 1.25414179353153,
+          "avg_actual_minus_line": 0.029411764705882353
+        },
+        {
+          "label": "OVER  2-3",
+          "lower": 2.0,
+          "upper": 3.0,
+          "n": 3,
+          "hit_rate": 0.6666666666666666,
+          "avg_edge": 2.1697627703348794,
+          "avg_actual_minus_line": 0.8333333333333334
+        },
+        {
+          "label": "OVER  >=3",
+          "lower": 3.0,
+          "upper": null,
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        }
+      ],
+      "direction_summary": [
+        {
+          "label": "under_edges",
+          "n": 587,
+          "hit_rate": 0.555366269165247,
+          "avg_edge": -0.25693473566132735,
+          "avg_actual_minus_line": 0.03833049403747871
+        },
+        {
+          "label": "over_edges",
+          "n": 1095,
+          "hit_rate": 0.4831050228310502,
+          "avg_edge": 0.36479514549751063,
+          "avg_actual_minus_line": 0.11689497716894977
+        },
+        {
+          "label": "strong_edges_abs_ge_2",
+          "n": 3,
+          "hit_rate": 0.6666666666666666,
+          "avg_edge": 2.1697627703348794,
+          "avg_actual_minus_line": 0.8333333333333334
+        },
+        {
+          "label": "strong_edges_abs_ge_3",
+          "n": 0,
+          "hit_rate": null,
+          "avg_edge": null,
+          "avg_actual_minus_line": null
+        }
+      ]
+    },
+    "market_edge_sign_accuracy": 0.5083234244946492,
+    "meta_summary": {
+      "n_records": 1097,
+      "positive_rate": 0.5141294439380127,
+      "auc": 0.4617879525767435,
+      "top_prob_threshold": 0.6,
+      "top_prob_n": 404,
+      "top_prob_hit_rate": 0.48514851485148514
+    },
+    "blend_summary": null,
+    "probability_summary": {
+      "kind": "poisson_probability_sidecar",
+      "n_oof_rows": 47730,
+      "n_real_line_rows": 2452,
+      "raw_probability_metrics": {
+        "n_records": 2452,
+        "positive_rate": 0.47716150081566067,
+        "brier": 0.2440842772743284,
+        "log_loss": 0.6826658254307157,
+        "ece": 0.03324746126287207
+      }
+    }
+  }
+}

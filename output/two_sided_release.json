@@ -3,50 +3,62 @@
   "model_sha256": "3c338c031c1248a634284313af5f146d6f53ea162ed58725647950bbfec6af49",
   "runtime_sha256": "0aafbe938e098c11831ee0aadc978f594ac1cb1ec48b3e116c6bac917a9e8c04",
   "prospective_start": "2026-11-25",
-  "prospective_dates": 1,
-  "qualified_binary": 43,
+  "prospective_dates": 12,
+  "qualified_binary": 505,
   "passed": false,
   "log_loss_difference_95": [
-    0.004083888483728567,
-    0.004083888483728567
+    -0.0016639764075842703,
+    0.002075341559445008
   ],
   "roi_95": [
-    -0.16345581395348838,
-    -0.16345581395348838
+    -0.1823121722069529,
+    0.07681775184828528
   ],
-  "comparable_contracts": 530,
-  "log_loss_difference": 0.004083888483728567,
-  "roi": -0.16345581395348835,
+  "comparable_contracts": 5037,
+  "log_loss_difference": 0.00044748919940685054,
+  "roi": -0.059137029702970294,
   "by_direction": {
+    "OVER": {
+      "selected": 2,
+      "roi": -1.0
+    },
     "UNDER": {
-      "selected": 43,
-      "roi": -0.16345581395348835
+      "selected": 503,
+      "roi": -0.05539602385685884
     }
   },
   "by_prop": {
     "AST": {
-      "contracts": 78,
-      "log_loss_difference": 0.004431957235142016
+      "contracts": 688,
+      "log_loss_difference": 0.0050930983454670065
+    },
+    "BLK": {
+      "contracts": 46,
+      "log_loss_difference": -0.00028957942576619643
     },
     "PA": {
-      "contracts": 81,
-      "log_loss_difference": 0.00546407854436382
+      "contracts": 718,
+      "log_loss_difference": -0.0004983693905023549
     },
     "PR": {
-      "contracts": 95,
-      "log_loss_difference": 0.004085805075743372
+      "contracts": 906,
+      "log_loss_difference": 0.0009713533294700476
     },
     "PRA": {
-      "contracts": 83,
-      "log_loss_difference": 0.004979212153661453
+      "contracts": 730,
+      "log_loss_difference": 0.0005393904680419231
     },
     "PTS": {
-      "contracts": 104,
-      "log_loss_difference": 0.0014922654525271516
+      "contracts": 945,
+      "log_loss_difference": -0.00014027540468145952
+    },
+    "STL": {
+      "contracts": 153,
+      "log_loss_difference": -0.006355887059695447
     },
     "TRB": {
-      "contracts": 89,
-      "log_loss_difference": 0.004714114291339878
+      "contracts": 851,
+      "log_loss_difference": -0.00123112675548313
     }
   }
 }

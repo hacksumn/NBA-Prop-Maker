@@ -22,7 +22,7 @@ $Definitions = @(
     @{
         Name = 'FreshStartNBA-DailySafe'
         Action = 'DailySafe'
-        Trigger = New-ScheduledTaskTrigger -Daily -At '8:30 AM'
+        Trigger = New-ScheduledTaskTrigger -Daily -At '7:30 AM'
         Description = 'Refresh completed NBA data, live layers, FanDuel lines, picks, and frozen shadow grading.'
     },
     @{

@@ -1,0 +1,76 @@
+{
+  "policy": "Continue saved historical tracked cards, then highest 10 original confidence scores from first retained daily snapshot at/after 07:30 Chicago; no outcome-based ranking.",
+  "baseline": {
+    "w": 105,
+    "l": 76,
+    "dnp": 9,
+    "push": 0,
+    "rows": 190
+  },
+  "baseline_evidence": "output/published_record_audit_20261203.json",
+  "additional_counts": {
+    "WIN": 47,
+    "LOSS": 19,
+    "PENDING": 10,
+    "DNP": 4
+  },
+  "combined_record": {
+    "w": 152,
+    "l": 95,
+    "dnp": 13,
+    "pending": 10
+  },
+  "daily": [
+    {
+      "date": "2026-11-25",
+      "LOSS": 5,
+      "WIN": 5
+    },
+    {
+      "date": "2026-11-27",
+      "WIN": 6,
+      "LOSS": 4
+    },
+    {
+      "date": "2026-11-28",
+      "WIN": 8,
+      "DNP": 2
+    },
+    {
+      "date": "2026-11-29",
+      "WIN": 7,
+      "LOSS": 3
+    },
+    {
+      "date": "2026-11-30",
+      "WIN": 8,
+      "DNP": 1,
+      "LOSS": 1
+    },
+    {
+      "date": "2026-12-01",
+      "WIN": 6,
+      "LOSS": 4
+    },
+    {
+      "date": "2026-12-02",
+      "WIN": 7,
+      "LOSS": 2,
+      "DNP": 1
+    },
+    {
+      "date": "2026-12-03",
+      "PENDING": 10
+    }
+  ],
+  "pre_tip_rows_verified": 80,
+  "source_checksums_verified": true,
+  "cutoff_ties": 0,
+  "dashboard_membership_confidence_and_grades_match": true,
+  "ledger": "output\\logged_top10_verified_20261203.csv",
+  "limitations": [
+    "Earlier saved historical daily counts varied; not uniformly ten picks per day.",
+    "Outcome verification uses the saved local final-box-score feed; DNP follows the existing absent-player convention.",
+    "This is performance of logged pregame picks under the stated ranking rule, not a betting-ticket or proof-of-page-view record."
+  ]
+}

@@ -27,6 +27,7 @@ import re
 import subprocess
 import sys
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from typing import Any, Callable
 from xml.etree import ElementTree as ET
@@ -271,6 +272,47 @@ def load_picks(paths: Paths) -> pd.DataFrame:
     return p
 
 
+def dashboard_pick_history(paths: Paths, published: pd.DataFrame) -> pd.DataFrame:
+    """Continue tracked history using the user's logged daily confidence rule."""
+    return confidence_preview_history(paths, published)
+
+
+def confidence_preview_history(paths: Paths, published: pd.DataFrame) -> pd.DataFrame:
+    """Recover logged pre-tip confidence cards; betting-export status is irrelevant."""
+    from top10_record import saved_daily_cards
+    published = published.copy()
+    published['record_source'] = 'published'
+    tracked = saved_daily_cards(paths.root)
+    if tracked.empty:
+        return published
+    tracked = tracked[~tracked.game_date.isin(published.game_date)].copy()
+    # Grade the saved contracts without modifying either original source ledger.
+    from market_probability import normalize_name
+    from run_daily import _prepare_box_score_frame, _grade_candidate_rows
+    for column in ['result','actual','profit_units','graded_at']:
+        tracked[column] = ''
+    boxes = _prepare_box_score_frame(pd.read_csv(paths.data/'nba_data.csv',low_memory=False),normalize_name)
+    today = datetime.now(ZoneInfo('America/Chicago')).strftime('%Y-%m-%d')
+    _grade_candidate_rows(tracked,boxes,set(boxes.game_date.unique()),today,'1900-01-01',
+                          datetime.now(ZoneInfo('America/Chicago')).isoformat(),normalize_name)
+    tracked['result'] = tracked.result.replace('',np.nan)
+    tracked['dec'] = num(tracked.side_decimal_odds)
+    tracked['dec'] = tracked.dec.where(tracked.dec.notna(),tracked.side_price.map(american_to_decimal))
+    tracked['units'] = num(tracked.profit_units)
+    tracked['era'] = assign_era(tracked.game_date)
+    tracked['price_source'] = 'logged'
+    tracked['published_at'] = tracked.card_captured_at
+    tracked['publish_tier'] = 'TOP 10 CONFIDENCE'
+    tracked['l10_avg'] = num(tracked.get('l10_avg',pd.Series(np.nan,index=tracked.index)))
+    tracked = tracked.reindex(columns=list(dict.fromkeys([*tracked.columns,*published.columns]))).copy()
+    for column in ['line','side_price','side_decimal_odds','ev_per_unit','model_side_prob',
+                   'no_vig_side_prob','actual','prediction','confidence','sigma','meta_prob']:
+        if column in tracked:
+            tracked[column] = num(tracked[column])
+    columns = list(dict.fromkeys([*published.columns,'confidence_rank','card_source_sha256','card_captured_at']))
+    return pd.concat([published.reindex(columns=columns),tracked[columns]],ignore_index=True).copy()
+
+
 def summarize(df: pd.DataFrame) -> dict:
     """Record, hit rate (Wilson CI) and flat 1-unit P&L at logged prices for a pick frame."""
     res = df["result"]
@@ -433,25 +475,41 @@ def pick_rows(p: pd.DataFrame) -> list[dict]:
 # ---------------------------------------------------------------------------
 # Today's card, slips, candidates
 # ---------------------------------------------------------------------------
-def build_today(paths: Paths, p: pd.DataFrame, build_date: str) -> dict:
-    pend = p[p["result"].isna()]
-    card_date = pend["game_date"].max() if len(pend) else p["game_date"].max()
+def build_today(paths: Paths, p: pd.DataFrame, build_date: str, tracked_card: bool = False) -> dict:
+    """Show this slate's activity; never relabel the last historical card as today."""
+    from two_sided import operating_status
+    research = operating_status(paths.output)['mode'] == 'research' and not tracked_card
+    card_date = build_date
     card = p[p["game_date"] == card_date].copy()
     latest = None
-    latest_path = paths.output / "picks_latest.csv"
-    if latest_path.exists():
-        latest = read_csv(latest_path)
+    latest_path = paths.output / ('two_sided_latest.csv' if research else 'picks_latest.csv')
+    if tracked_card or latest_path.exists():
+        latest = card.copy() if tracked_card else read_csv(latest_path)
         latest["prop"] = latest["prop"].astype(str).str.upper()
         latest["direction"] = latest["direction"].astype(str).str.upper()
+        if research:
+            latest = latest[latest.game_date.astype(str).eq(build_date)
+                            & latest.selected.astype(str).str.lower().eq('true')].copy()
+            card = latest.copy()
+            card = card.reindex(columns=list(dict.fromkeys([*card.columns, *p.columns])))
+            card['confidence'] = num(card['model_side_prob'])*100
+            card['l10_avg'] = num(card.get('l10', pd.Series(np.nan,index=card.index)))
+            card['publish_tier'] = 'PAPER ONLY'
+            card['result'] = card['result'].replace('',np.nan)
+            card['published_at'] = card.get('captured_at', pd.Series('',index=card.index))
+        elif 'game_date' in latest:
+            latest = latest[latest.game_date.astype(str).eq(build_date)].copy()
         latest_key = {(r.player, r.prop, r.direction): r for r in latest.itertuples(index=False)}
     else:
         latest_key = {}
+    if research and latest is None:
+        card = card.iloc[:0].copy()
     # Provisional outcomes: the CLV report grades from box scores as soon as they exist, while
     # picks_history.csv is graded the next morning (Step 1.5). Shown only as a labelled preview
     # on pending picks; they never enter any record or unit total.
     prov: dict[tuple, tuple] = {}
     clv_path = paths.output / "clv_picks.csv"
-    if clv_path.exists():
+    if clv_path.exists() and not research:
         c = read_csv(clv_path)
         if {"game_date", "player", "stat", "line", "direction", "result", "actual"}.issubset(c.columns):
             for r in c.itertuples(index=False):
@@ -508,7 +566,31 @@ def build_today(paths: Paths, p: pd.DataFrame, build_date: str) -> dict:
         "games": sorted(games.values(), key=lambda g: (g["tip"] is None, g["tip"] or "", g["a"])),
         "pending": int(card["result"].isna().sum()), "picks": rows, "dropped_from_latest": dropped,
         "latest_rows": int(len(latest)) if latest is not None else None,
+        "card_kind": 'tracked' if tracked_card else ('research' if research else 'published'),
+        "empty_reason": ('No frozen morning confidence card is logged for this date yet (normal run: 07:30 Central).' if tracked_card else 'No current research selections are available for this date.' if research
+                         else 'No betting picks were published for this date.') if not rows else None,
     }
+
+
+def paper_record(frame: pd.DataFrame) -> dict:
+    """Summarize one frozen model/runtime's selected pregame paper record by slate."""
+    chosen = frame[frame.selected.astype(str).str.lower().eq('true')].copy()
+    if 'prospective_start' in chosen:
+        chosen = chosen[chosen.game_date.ge(chosen.prospective_start)]
+    daily = []
+    for date, group in chosen.groupby('game_date',sort=True):
+        binary = group[group.result.isin(['WIN','LOSS'])]
+        profit = num(binary.profit_units)
+        if profit.isna().any():
+            raise ValueError('Settled paper selection lacks recorded-price profit')
+        daily.append({'date':date,'w':int(group.result.eq('WIN').sum()),
+                      'l':int(group.result.eq('LOSS').sum()),'push':int(group.result.eq('PUSH').sum()),
+                      'dnp':int(group.result.eq('DNP').sum()),'pending':int(group.result.eq('').sum()),
+                      'n':len(group),'binary':len(binary),'units':float(profit.sum()),
+                      'roi':float(profit.mean()) if len(profit) else None})
+    totals = {name:sum(day[name] for day in daily) for name in ['w','l','push','dnp','pending','n','binary','units']}
+    totals['roi'] = totals['units']/totals['binary'] if totals['binary'] else None
+    return {'daily':daily,'totals':totals,'paper_only':True}
 
 
 def build_two_sided_research(paths: Paths) -> dict:
@@ -538,7 +620,13 @@ def build_two_sided_research(paths: Paths) -> dict:
     latest_path = paths.output/'two_sided_latest.csv'
     latest = pd.read_csv(latest_path,keep_default_na=False) if latest_path.exists() else hist.iloc[:0]
     rows = latest[latest.selected.astype(str).str.lower().eq('true')]
-    return {'versions':versions,'latest':{'date':str(latest.game_date.max()) if len(latest) else None,
+    from two_sided import runtime_sha256
+    artifact = paths.output/'two_sided_model.json'
+    active_hash = hashlib.sha256(artifact.read_bytes()).hexdigest() if artifact.exists() else None
+    active = hist[hist.model_sha256.eq(active_hash) & hist.runtime_sha256.eq(runtime_sha256())]
+    record = paper_record(active)
+    record.update(model_sha256=active_hash,runtime_sha256=runtime_sha256())
+    return {'versions':versions,'record':record,'latest':{'date':str(latest.game_date.max()) if len(latest) else None,
             'offers':latest.direction.value_counts().to_dict(),
             'rejections':latest.rejection_reason.replace('', 'eligible').value_counts().to_dict(),
             'selections':rows[['player','prop','direction','line','side_price','ev_per_unit']].to_dict('records')}}
@@ -1653,13 +1741,15 @@ def build_payload(root: Path, now: datetime | None = None, logo_dir: Path | None
                   wallpaper_dir: Path | None = None, brand_dir: Path | None = None, font_dir: Path | None = None) -> dict:
     paths = Paths(root)
     col = Collector()
-    now = now or datetime.now()
+    now = now or datetime.now(ZoneInfo('America/Chicago')).replace(tzinfo=None)
     build_date = now.strftime("%Y-%m-%d")
     payload: dict[str, Any] = {}
 
     picks = col.run("output/picks_history.csv", lambda: load_picks(paths))
     if picks is None:
         raise SystemExit("picks_history.csv is required to build the dashboard; see warnings above.")
+    published_picks = picks
+    picks = col.run('combined picks record', lambda: dashboard_pick_history(paths, published_picks), published_picks)
 
     payload["teams"] = {k: {"id": v[0], "name": v[1], "color": v[2]} for k, v in TEAMS.items()}
     unknown = sorted((set(picks["team"].dropna()) | set(picks["opponent"].dropna())) - set(TEAMS))
@@ -1683,9 +1773,14 @@ def build_payload(root: Path, now: datetime | None = None, logo_dir: Path | None
         g = picks[picks["era"] == e["key"]]
         payload["eras"].append(dict(e, **summarize(g)))
     payload["scopes"] = {sc: build_scope(picks, sc) for sc in SCOPES}
+    from tracked_record import dashboard_record_health
+    payload['record_status'] = dashboard_record_health(root, picks, now)
     payload["scope_labels"] = SCOPE_LABELS
     payload["picks"] = pick_rows(picks)
-    payload["today"] = col.run("today's card", lambda: build_today(paths, picks, build_date), {})
+    preview = picks
+    payload["today"] = col.run("today's card", lambda: build_today(paths, preview, build_date,
+        tracked_card=((paths.root/'.retained_versions').exists() or (paths.output/'candidates_latest.csv').exists())), {})
+    payload['today']['is_candidate_preview'] = False
     from two_sided import operating_status
     payload['today']['operating_status'] = operating_status(paths.output)
     payload['today']['two_sided'] = col.run('two-sided research', lambda: build_two_sided_research(paths), {})
@@ -1695,7 +1790,7 @@ def build_payload(root: Path, now: datetime | None = None, logo_dir: Path | None
     payload["gates"] = col.run("output/candidates_history.csv", lambda: build_gates(paths), {})
     payload["clv"] = col.run("output/clv_summary.json + clv_picks.csv", lambda: build_clv(paths), {})
     payload["models"] = build_models(paths, col)
-    payload["health"] = build_health(paths, picks, now, col)
+    payload["health"] = build_health(paths, published_picks, now, col)
     orph = (payload["slips"] or {}).get("orphans") or {}
     if orph.get("n"):
         lines = ", ".join(str(x) for x in orph["csv_lines"])
@@ -1711,6 +1806,9 @@ def build_payload(root: Path, now: datetime | None = None, logo_dir: Path | None
         "generated_at": now.isoformat(timespec="seconds"), "build_date": build_date,
         "first_pick": picks["game_date"].min(), "last_pick": picks["game_date"].max(),
         "total_picks": int(len(picks)), "git": payload["health"].get("git"),
+        "record_basis": "saved historical tracked cards plus original-model top-10 confidence from first retained morning pre-tip snapshot at/after 07:30 Chicago; experimental replacement excluded",
+        "last_published_pick": published_picks.game_date.max(),
+        "paper_start": picks.loc[picks.record_source.eq('recovered_top10_confidence'), 'game_date'].min() if 'record_source' in picks else None,
         "logos_embedded": len(payload["logos"]),
         "warnings": col.warnings,
     }
@@ -1727,7 +1825,7 @@ def render_html(payload: dict) -> str:
     app = (ASSET_DIR / "app.js").read_text(encoding="utf-8")
     data = json.dumps(payload, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     data = data.replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
-    for token, value in (("/*__CSS__*/", css), ("/*__DATA__*/", data), ("/*__CHARTS__*/", charts), ("/*__APP__*/", app)):
+    for token, value in (("/*__VERSION__*/", hashlib.sha256(data.encode("utf-8")).hexdigest()), ("/*__CSS__*/", css), ("/*__DATA__*/", data), ("/*__CHARTS__*/", charts), ("/*__APP__*/", app)):
         if token not in tpl:
             raise RuntimeError(f"template token {token} missing")
         tpl = tpl.replace(token, value)

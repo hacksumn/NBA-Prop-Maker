@@ -1,3 +1,4 @@
 @echo off
 cd /d "%~dp0"
-python -m streamlit run vegas_gui.py --server.headless false --browser.gatherUsageStats false
+REM Compatibility launcher: the Streamlit console is retired.
+call run_dashboard.bat

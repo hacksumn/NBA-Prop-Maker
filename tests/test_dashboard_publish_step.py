@@ -216,7 +216,7 @@ class PublishBehaviourTests(unittest.TestCase):
         for part in ("--yes", "pages deploy .", "--project-name my-test-project", "--branch main"):
             self.assertIn(part, r["args"])
         self.assertRegex(r["args"], r"wrangler@\d+\.\d+\.\d+")
-        self.assertEqual(r["files"], ["_headers", "index.html", "robots.txt"])
+        self.assertEqual(r["files"], ["_headers", "index.html", "robots.txt", "version.json"])
         self.assertEqual(r["index"], PAGE)                            # the page, byte for byte
         self.assertIn("X-Robots-Tag: noindex", r["headers"])
         self.assertNotEqual(Path(r["cwd"]).resolve(), Path(r["root"]).resolve())   # not run from the project folder
