@@ -27,7 +27,7 @@
 | 13 | DEC-109 — market probability history | Continue prospective monitoring as written. | Monitoring |
 | 14 | DEC-108 — PRA/PTS bands | Continue per-lane monitoring, both bands frozen. Recheck the PRA offers-per-slate rate in a few weeks (first snapshot had only 3 PRA offers, so 300 outcomes may not be reachable). | Review in a few weeks |
 | 15 | DEC-106 — game-total coverage, scaling OFF | Bundled into the post-run checklist. Game-environment scaling stays OFF; not to be enabled without a separate chronological evaluation. | Jake |
-| 16 | DEC-105 — freeze A at 0.10 | Keep A frozen at 0.10. Review after at least 30 newly completed dates (from 2026-11-21) and 300 new binary candidates, retaining rejected offers, prop splits and date-cluster uncertainty. | Monitoring |
+| 16 | DEC-105 — freeze A at 0.10 | **Amended 2026-12-08, see below.** Originally: keep A frozen at 0.10, review at 30 dates / 300 candidates. | See amendment |
 | 17 | DEC-104 — weekly retrain audit gap | Build a 2026-27 forward comparison of candidate vs production using the same pre-game information. Production unchanged until it shows evidence. The audit currently only scores rows where production OOF exists (ends 2026-05-18). | Code change pending |
 
 ## Post-run checklist (after the 07:30 run on 2026-12-08)
@@ -40,3 +40,40 @@
 
 - Live staking level while calibration is unresolved (item 10).
 - Full text of the truncated source lines listed above.
+
+---
+
+## Amendment 2026-12-08 — DEC-105 gap gate: exempt STL and BLK
+
+- **Status:** Decided by Jake; **not implemented** (the gate code is in the local repo only)
+- **Supersedes:** item 16 above ("keep A frozen at 0.10")
+
+### Evidence reviewed (exploratory, not the DEC-105 review)
+
+269 graded 2026-27 UNDER picks across 33 dates (the 283-pick headline set minus 14 picks missing a field; +13.36u here vs +15.27u headline). Gap = model probability minus no-vig market probability.
+
+- Gap > 0.10 (what the gate blocks): 94 picks, 56-38, +7.03u, ROI 7.5%, date-clustered 95% range −7.3% to +24.6%. Gap <= 0.10: 175 picks, +6.33u.
+- The 0.10-0.15 band is flat (35-27, −0.41u); the gain is in the 32 picks above 0.15 (21-11, +7.44u).
+- Before 2026-11-25 the blocked group was 37-32, −0.07u; since then 19-6, +7.09u (25 picks).
+- By prop above the gap: AST 35-31 (+0.87u), STL 9-1 (+3.41u), BLK 12-6 (+2.75u). STL+BLK above the gap: 21-7, +6.16u (28 picks); at or below: 45-14, +6.87u.
+- The model overstates probability by about 6 points above the gap (65.9% vs 59.6% hit) but the hit rate still beats the price break-even.
+- Other gates: favorite cap (-2.79u), min EV (-7.32u), meta floor (-6.55u) and tier/diversity (-3.66u) each blocked picks that lost since 2026-11-05; volatility blocked +2.80u on 14 picks.
+
+### Decision
+
+Skip the gap check for STL and BLK UNDERs only. AST and every other prop keep A = 0.10. All other gates (favorite cap, min EV, meta floor, volatility, tier/diversity) still apply to STL and BLK.
+
+### Risks accepted
+
+- The exemption rests on 28 picks and a reversal between the pre- and post-Nov-25 results; STL+BLK profit overall is only 1.3-1.9 standard errors from zero.
+- It restarts the DEC-105 prospective clock for STL and BLK. AST keeps the original DEC-105 clock (A = 0.10, review at 30 dates and 300 candidates).
+- STL/BLK picks are priced around -170 to -210, so one loss costs about two to two and a half wins.
+- This changes which picks are published (money is on the line): confirm the new rule in isolation before the morning run, per CLAUDE.md.
+
+### Implementation spec (for the local repo)
+
+1. Find the price-gate rule that produces `price: UNDER model-market gap +X>0.1000` and add a prop check so STL and BLK are not blocked by it. Do not change the threshold for any other prop.
+2. Log, for every candidate, the gap value and whether the exemption was used, so the new rule can be reviewed prospectively.
+3. Record the effective date of the change and keep the old behaviour reproducible for comparison.
+4. Verify on a saved slate: only STL/BLK candidates change status; AST and the other gates are untouched. Run in isolation before `run_morning.bat`.
+5. Review the exempt STL/BLK group at at least 30 new dates and 300 binary outcomes with date-cluster intervals, rejected offers retained.
